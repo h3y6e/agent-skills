@@ -5,6 +5,7 @@ metadata:
     github-path: skills/governance-encoder
     github-ref: refs/tags/v2.0.0
     github-repo: https://github.com/murphytrueman/design-system-ops
+    github-repo-id: "1177176514"
     github-tree-sha: 49d5d3e15079d3695bd3ae73fb02f6479e2eb085
 name: governance-encoder
 references:

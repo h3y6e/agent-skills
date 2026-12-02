@@ -5,6 +5,7 @@ metadata:
     github-path: skills/pattern-documentation
     github-ref: refs/tags/v2.0.0
     github-repo: https://github.com/murphytrueman/design-system-ops
+    github-repo-id: "1177176514"
     github-tree-sha: eff5b4df4352fabb7ae1ff2ce00cbc24d16ef5ff
 name: pattern-documentation
 references:

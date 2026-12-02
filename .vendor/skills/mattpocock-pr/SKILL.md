@@ -7,8 +7,9 @@ metadata:
         skill: show-me
         url: https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md
     github-path: skills/engineering/pr
-    github-ref: refs/tags/v1.3.1
+    github-ref: refs/tags/v1.3.2
     github-repo: https://github.com/mattpocock/skills
+    github-repo-id: "1148788086"
     github-tree-sha: 00b896d811adffad747c7ca30078d909d60c7f93
 name: pr
 ---

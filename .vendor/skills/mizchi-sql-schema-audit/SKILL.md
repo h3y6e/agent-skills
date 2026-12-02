@@ -2,10 +2,10 @@
 description: Index coverage and N+1 review aids for SQLite/D1 schemas with a sqlc catalog. Surfaces unused indexes (with FK CASCADE awareness so cascade-load-bearing indexes are not flagged), queries that scan tables without index help, and `for`-loops calling generated SQL fns.
 metadata:
     github-path: sql-schema-audit
-    github-pinned: main
-    github-ref: refs/heads/main
+    github-ref: refs/tags/waxa-v0.4.1
     github-repo: https://github.com/mizchi/skills
-    github-tree-sha: b9198c9c3bb827e96707755fdc3969264fbb2874
+    github-repo-id: "1220092577"
+    github-tree-sha: 6846f494bd5a4eb9b7d4699d6b20cb5ac581de5b
     hermes:
         engines:
             - sqlite
@@ -94,7 +94,7 @@ The N+1 detector is engine-agnostic, but the `--callee-prefix` heuristic depends
 
 ## Requirements
 
-- Node 22 or newer (uses the built-in `node:sqlite` module).
+- Node 24 or newer (uses the built-in `node:sqlite` module).
 - A sqlc-style query catalog or compatible format.
 
 ## Files

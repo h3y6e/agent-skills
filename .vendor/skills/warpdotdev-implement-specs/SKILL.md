@@ -4,6 +4,7 @@ metadata:
     github-path: .agents/skills/implement-specs
     github-ref: refs/heads/main
     github-repo: https://github.com/warpdotdev/common-skills
+    github-repo-id: "1226053220"
     github-tree-sha: 20b6815171d349fc4b05ee3a55e960c609faaeef
 name: implement-specs
 ---

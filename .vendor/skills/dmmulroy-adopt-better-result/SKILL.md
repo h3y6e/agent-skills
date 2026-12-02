@@ -2,8 +2,9 @@
 description: Adopt better-result in an existing TypeScript codebase. Use for a repository-wide error-handling audit and proposal, or for implementing a named vertical slice with TaggedError and Result.
 metadata:
     github-path: skills/adopt-better-result
-    github-ref: refs/tags/v3.0.0
+    github-ref: refs/tags/v3.0.1
     github-repo: https://github.com/dmmulroy/better-result
+    github-repo-id: "1130779351"
     github-tree-sha: 6fbe7c7b5b568bf67aabc68dd4c54b6026957a9a
 name: adopt-better-result
 ---

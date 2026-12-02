@@ -2,10 +2,10 @@
 description: Meta-skill for auditing and rewriting SKILL.md `description` fields per the agentskills.io optimizing-descriptions framework, layered with mizchi's two-track trigger policy (Meta = explicit-invoke-only, Project = pushy auto-trigger). Invoke ONLY when the user explicitly asks to "optimize a skill description," "audit descriptions," or "rewrite descriptions per agentskills." Do NOT auto-invoke after every SKILL.md edit; description tuning is a deliberate batch, not a per-edit reflex.
 metadata:
     github-path: optimizing-descriptions
-    github-pinned: main
-    github-ref: refs/heads/main
+    github-ref: refs/tags/waxa-v0.4.1
     github-repo: https://github.com/mizchi/skills
-    github-tree-sha: 1d11faa2047b33edb706d398dfcbbd0bab664101
+    github-repo-id: "1220092577"
+    github-tree-sha: 124554c31bf0f7d831992d9cf4ae5fe2e79f9ede
 name: optimizing-descriptions
 ---
 # Optimizing Skill Descriptions
@@ -82,11 +82,10 @@ Distilled from a single-pass audit of mizchi/skills (12 rewrites, 2026-05-12).
 # Before: passive, no trigger
 Reference for the dotenvx environment variable management tool.
 
-# After: imperative + symptom + pushy
-Use when working with the dotenvx env-var tool — encrypting .env, juggling
-.env.production / .env.staging, committing .env.vault / .env.keys, wiring
-into GitHub Actions. Trigger on `.env.vault` / `.env.keys` symptoms even
-when the user does not say "dotenvx".
+# After: capability + actual adoption boundary
+Use when the project already uses dotenvx or the user explicitly selects
+it for environment-variable loading, encryption, or CI. Ordinary .env
+files, multiple environments, or secrets alone do not select dotenvx.
 ```
 
 ```
@@ -194,6 +193,26 @@ If you do run the empirical step by hand, follow agentskills.io's specifics:
 | Description grows past 1024 chars during rewrite | Check length on every edit; cut the least-load-bearing clause first. |
 | Iterating five rounds with no improvement | The query set is the problem, not the description. Look at the query examples — are they too easy / too hard / mislabeled? |
 | Rewriting description and body in the same commit | Hard to review and to revert. Description-tuning is a separate batch. |
+
+## Repository lint
+
+In `mizchi/skills`, `text/description-trigger-policy` checks the semantic
+Meta-versus-Project activation boundary in each maintained `SKILL.md` and
+`SKILL-ja.md`. It reads descriptions and operative bodies as data; it does not
+invoke skills or rewrite them.
+
+```sh
+just --justfile skill-lint.justfile plan
+just --justfile skill-lint.justfile check
+just --justfile skill-lint.justfile replay
+```
+
+The implementation is `.jev-lint/rules/text/description-trigger-policy/` in that
+repository. Its fixtures include false-positive-risk, false-negative-risk and
+unrelated controls, with expected labels outside the model-visible documents.
+This rule covers activation semantics, not the whole checklist, static character
+limits, or the observed trigger rate of an installed agent. See that repository's
+`.jev-lint/README.md` for calibration and known limits.
 
 ## Related
 

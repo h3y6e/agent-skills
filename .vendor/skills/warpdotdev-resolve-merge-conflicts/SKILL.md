@@ -4,6 +4,7 @@ metadata:
     github-path: .agents/skills/resolve-merge-conflicts
     github-ref: refs/heads/main
     github-repo: https://github.com/warpdotdev/common-skills
+    github-repo-id: "1226053220"
     github-tree-sha: f62fff286d3ba22ae59e8c99c3ad0b5c96a5a8e8
 name: resolve-merge-conflicts
 ---

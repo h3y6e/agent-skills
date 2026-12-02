@@ -2,8 +2,9 @@
 description: Azure Verified Modules (AVM) requirements and best practices for developing certified Azure Terraform modules. Use when creating or reviewing Azure modules that need AVM certification.
 metadata:
     github-path: terraform/code-generation/skills/azure-verified-modules
-    github-ref: refs/heads/main
+    github-ref: refs/tags/v1.0.0
     github-repo: https://github.com/hashicorp/agent-skills
+    github-repo-id: "1092101865"
     github-tree-sha: 571ad476a6280c3ef1fc4781d7ee7ae41dfa0917
 name: azure-verified-modules
 ---

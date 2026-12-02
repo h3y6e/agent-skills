@@ -5,6 +5,7 @@ metadata:
     github-path: skills/codemod-generator
     github-ref: refs/tags/v2.0.0
     github-repo: https://github.com/murphytrueman/design-system-ops
+    github-repo-id: "1177176514"
     github-tree-sha: 1419a228f499fe1fa76aeed8e5d62583e3f7a7b5
 name: codemod-generator
 references:

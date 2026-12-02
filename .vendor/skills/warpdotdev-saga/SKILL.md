@@ -4,6 +4,7 @@ metadata:
     github-path: .agents/skills/saga
     github-ref: refs/heads/main
     github-repo: https://github.com/warpdotdev/common-skills
+    github-repo-id: "1226053220"
     github-tree-sha: 9798e16682592cd9d435a37812c262e3bb4719ae
 name: saga
 ---

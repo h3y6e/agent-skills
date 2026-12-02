@@ -4,6 +4,7 @@ metadata:
     github-path: .agents/skills/diagnose-ci-failures
     github-ref: refs/heads/main
     github-repo: https://github.com/warpdotdev/common-skills
+    github-repo-id: "1226053220"
     github-tree-sha: bcea6d2791a949c4ee98fd126cb22c55a512d77a
 name: diagnose-ci-failures
 ---

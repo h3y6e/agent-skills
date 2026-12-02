@@ -5,6 +5,7 @@ metadata:
     github-path: skills/usage-guidelines
     github-ref: refs/tags/v2.0.0
     github-repo: https://github.com/murphytrueman/design-system-ops
+    github-repo-id: "1177176514"
     github-tree-sha: d4367b016f34cd9409826de79938e91b62a5ca5d
 name: usage-guidelines
 references:

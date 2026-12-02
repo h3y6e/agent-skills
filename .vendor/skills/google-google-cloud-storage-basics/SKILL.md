@@ -6,6 +6,7 @@ metadata:
     github-path: skills/cloud/google-cloud-storage-basics
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 9aae81a6bb00935882f74a871c1d9b59ea29fce7
     publisher: google
     support_tier: primary

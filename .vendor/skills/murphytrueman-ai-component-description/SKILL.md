@@ -5,6 +5,7 @@ metadata:
     github-path: skills/ai-component-description
     github-ref: refs/tags/v2.0.0
     github-repo: https://github.com/murphytrueman/design-system-ops
+    github-repo-id: "1177176514"
     github-tree-sha: 544eda38fca93580ebc40ed3500a79dc612f4297
 name: ai-component-description
 references:

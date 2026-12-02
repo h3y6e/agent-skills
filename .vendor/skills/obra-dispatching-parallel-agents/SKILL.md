@@ -2,8 +2,9 @@
 description: Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies
 metadata:
     github-path: skills/dispatching-parallel-agents
-    github-ref: refs/tags/v6.2.0
+    github-ref: refs/tags/v7.0.2
     github-repo: https://github.com/obra/superpowers
+    github-repo-id: "1073224795"
     github-tree-sha: 15697cb0726c26a66bff737494e8b5266667ba0c
 name: dispatching-parallel-agents
 ---

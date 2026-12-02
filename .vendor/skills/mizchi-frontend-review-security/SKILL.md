@@ -2,10 +2,10 @@
 description: Use when conducting a frontend security review — static analysis (risky HTML patterns, env var exposure), authentication/authorization audit (token storage, route guards, logout), and AI self-penetration testing. Runs `scripts/audit-security.sh`. For CVE triage and deprecated library detection, use `frontend-review-deps`.
 metadata:
     github-path: frontend-review-security
-    github-pinned: main
-    github-ref: refs/heads/main
+    github-ref: refs/tags/waxa-v0.4.1
     github-repo: https://github.com/mizchi/skills
-    github-tree-sha: 8cb0b044200507e1aeddf3864d855989a1914a8f
+    github-repo-id: "1220092577"
+    github-tree-sha: 3a4155b8b11a457dbec497e62101d94be2baf9e0
 name: frontend-review-security
 ---
 # Frontend Review — Security
@@ -18,6 +18,8 @@ You are performing a frontend security review. The focus areas are:
 4. **Staging environment** — HTTP headers, auth boundaries, cookie flags
 
 ## Procedure
+
+Collector reports use a versioned envelope: read values under `data`, inspect `status` and `issues`, and keep missing measurements distinct from zero. See the local collection contract.
 
 1. Run `scripts/audit-security.sh --repo <client-repo>`.
 2. Read `raw/security.json`.
@@ -150,6 +152,4 @@ Do NOT execute the `gh issue create` commands yourself — print them for the hu
 
 ## Reference
 
-- Checklist: `10-security.md`, `25-auth-authorization.md`, `26-env-config.md`
-- Phase: `week-3-security-vrt.md`
-- OWASP: https://owasp.org/www-project-top-ten/
+Read the bundled [collection contract](references/collection-contract.md) for report schemas, standalone script paths, partial results and verification limits. The operational guidance above does not require an external checklist bundle.

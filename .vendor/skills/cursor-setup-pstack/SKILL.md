@@ -4,6 +4,7 @@ metadata:
     github-path: pstack/skills/setup-pstack
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: cf3e8c659fce501f1ca6a442080bf0aebef5a4bd
 name: setup-pstack
 ---

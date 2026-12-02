@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/google-cloud-solution-agentic-ai-borderless-data-lakehouse
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 4b3bf7f1bee954e95cf86a2677dbc5f6606794ba
     version: 1.0.1
 name: google-cloud-solution-agentic-ai-borderless-data-lakehouse

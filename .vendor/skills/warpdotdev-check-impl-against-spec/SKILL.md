@@ -4,6 +4,7 @@ metadata:
     github-path: .agents/skills/check-impl-against-spec
     github-ref: refs/heads/main
     github-repo: https://github.com/warpdotdev/common-skills
+    github-repo-id: "1226053220"
     github-tree-sha: 860e4811c61d9bbaea7228083acf6fbba3a0310e
 name: check-impl-against-spec
 ---

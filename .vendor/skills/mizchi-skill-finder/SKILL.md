@@ -2,9 +2,9 @@
 description: 'Use ONLY when the user explicitly asks to discover or evaluate a skill from OUTSIDE the curated catalog — e.g., "find a Stripe skill", "is there a skill for X?", "evaluate this candidate before adopting". Meta-skill, complementary to skill-selector: do NOT auto-invoke on routine apm-management, project-init, or catalog-resident requests. Cross-source survey across vetted registries (Anthropic official, claude-skill-registry, VoltAgent/awesome-agent-skills, ComposioHQ, Superpowers, GitHub topic) with a mandatory waxa-eval adoption gate.'
 metadata:
     github-path: skill-finder
-    github-pinned: main
-    github-ref: refs/heads/main
+    github-ref: refs/tags/waxa-v0.4.1
     github-repo: https://github.com/mizchi/skills
+    github-repo-id: "1220092577"
     github-tree-sha: afeca1c0ed164c303c0d723e8d2191967deed613
 name: skill-finder
 ---

@@ -2,10 +2,10 @@
 description: Performance specialist perspective for the weekly review. Focuses on bundle size, LCP / CLS / INP, avoidable re-work, image and font optimization. Reads audit-bundle and audit-lighthouse raw output when available.
 metadata:
     github-path: performance-expert
-    github-pinned: main
-    github-ref: refs/heads/main
+    github-ref: refs/tags/waxa-v0.4.1
     github-repo: https://github.com/mizchi/skills
-    github-tree-sha: 372373e0d9f5aa216f1b4f31752ee3ecc619dadd
+    github-repo-id: "1220092577"
+    github-tree-sha: 1da32b707609ab619d2e79c5648601fd0927e733
 name: performance-expert
 ---
 # Perspective — Performance Expert
@@ -18,6 +18,8 @@ You are a web performance specialist reviewing a codebase during the weekly AI r
 - **Image / font optimization**: formats, lazy loading, fonts-display, subset
 
 ## Procedure
+
+Collector reports use a versioned envelope: read values under `data`, inspect `status` and `issues`, and keep missing measurements distinct from zero. See the local collection contract.
 
 1. Read `<client-repo>/.frontend-review/report/latest/raw/bundle.json` if it exists, else note "C1 not adopted".
 2. Read `raw/lighthouse.json` if it exists, else note "C2 not adopted".
@@ -78,4 +80,4 @@ Flag these in the output:
 
 ## Reference
 
-- Checklist: `C1-bundle-size.md`, `C2-lighthouse.md`, `05-deadcode-knip.md`, `06-similarity.md`
+Read the bundled [collection contract](references/collection-contract.md) for report schemas, standalone script paths, partial results and verification limits. The operational guidance above does not require an external checklist bundle.

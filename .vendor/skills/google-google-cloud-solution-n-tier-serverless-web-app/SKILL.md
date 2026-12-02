@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/google-cloud-solution-n-tier-serverless-web-app
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: e90d7c9b1c3b8b32af2f3c0de731a87b4e44c783
     version: 1.0.1
 name: google-cloud-solution-n-tier-serverless-web-app

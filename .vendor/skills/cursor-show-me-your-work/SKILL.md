@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/show-me-your-work
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: 80bcb3fb2a32b128b802ba77b6a67134f7070568
 name: show-me-your-work
 ---

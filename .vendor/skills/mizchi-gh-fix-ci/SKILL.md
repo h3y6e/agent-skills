@@ -2,9 +2,9 @@
 description: 'Use when GitHub Actions PR checks are failing on a pull request and need to be diagnosed or fixed. Inspects checks / logs via `gh`, drafts a fix plan, and implements only after explicit approval. Trigger on red checks, failing workflow runs, `pr is failing CI` reports — even if the user does not name a specific check. Out of scope: external CI (e.g. Buildkite) — report only the details URL.'
 metadata:
     github-path: gh-fix-ci
-    github-pinned: main
-    github-ref: refs/heads/main
+    github-ref: refs/tags/waxa-v0.4.1
     github-repo: https://github.com/mizchi/skills
+    github-repo-id: "1220092577"
     github-tree-sha: 8e7e4bb9735aa0dd59c5672fab92cb6b3adce28f
 name: gh-fix-ci
 ---

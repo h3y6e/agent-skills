@@ -2,8 +2,9 @@
 description: Use when implementation is complete, all tests pass, and you need to decide how to integrate the work
 metadata:
     github-path: skills/finishing-a-development-branch
-    github-ref: refs/tags/v6.3.0
+    github-ref: refs/tags/v7.0.2
     github-repo: https://github.com/obra/superpowers
+    github-repo-id: "1073224795"
     github-tree-sha: 3b1205aa5038c71946077dd63b9e71b447729e70
 name: finishing-a-development-branch
 ---

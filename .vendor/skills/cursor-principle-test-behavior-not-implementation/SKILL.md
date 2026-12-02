@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/principle-test-behavior-not-implementation
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: 76d920dd320db21e8e8bc2a316554acfb1d23263
 name: principle-test-behavior-not-implementation
 ---

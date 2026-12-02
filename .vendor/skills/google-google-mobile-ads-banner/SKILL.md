@@ -5,8 +5,9 @@ metadata:
     github-path: skills/ads/google-mobile-ads-banner
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
-    github-tree-sha: 0ee86b8f00a90632aee2b4a25a5d593a6fcb5a93
-    version: 1.1.0
+    github-repo-id: "1197652028"
+    github-tree-sha: 09fad0257c772da8ee322f205804153c4a9dc9c9
+    version: 1.1.1
 name: google-mobile-ads-banner
 ---
 # Google Mobile Ads SDK - Banner Ads

@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/gke-workload-troubleshooting
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 39e7c84dbd09d5465f96805b644778ac94dde60d
     version: 1.0.1
 name: gke-workload-troubleshooting

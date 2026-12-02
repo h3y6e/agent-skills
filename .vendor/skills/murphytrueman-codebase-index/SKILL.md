@@ -5,6 +5,7 @@ metadata:
     github-path: skills/codebase-index
     github-ref: refs/tags/v2.0.0
     github-repo: https://github.com/murphytrueman/design-system-ops
+    github-repo-id: "1177176514"
     github-tree-sha: 696002cf5c15d0e334bee8e0faaf39c8d893b42f
 name: codebase-index
 references:

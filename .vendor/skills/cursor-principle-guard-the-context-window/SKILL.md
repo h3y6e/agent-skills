@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/principle-guard-the-context-window
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: bf09c18e975ded9dc137631c6529db941dda24a2
 name: principle-guard-the-context-window
 ---

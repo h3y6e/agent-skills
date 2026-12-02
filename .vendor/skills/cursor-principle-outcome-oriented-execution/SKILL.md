@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/principle-outcome-oriented-execution
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: 8d87411f36c74111e5e54a804dda727e2c034914
 name: principle-outcome-oriented-execution
 ---

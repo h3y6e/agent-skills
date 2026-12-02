@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/gke-ai-troubleshooting-tpu-performance-degradation
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: e8172480210fbd64147b66ca93d0f0717ac7dabf
     version: 1.0.1
 name: gke-ai-troubleshooting-tpu-performance-degradation

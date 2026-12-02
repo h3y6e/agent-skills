@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/swarm
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: 926ab8108eab72c37e2e841eaf137a7430146910
 name: swarm
 ---

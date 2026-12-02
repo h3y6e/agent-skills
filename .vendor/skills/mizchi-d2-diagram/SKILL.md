@@ -4,6 +4,7 @@ metadata:
     github-path: skills/d2-diagram
     github-ref: refs/heads/main
     github-repo: https://github.com/mizchi/explainer
+    github-repo-id: "1385775186"
     github-tree-sha: 6f793cd3c62eb5de7f947ed7c779af767b05d330
 name: d2-diagram
 ---

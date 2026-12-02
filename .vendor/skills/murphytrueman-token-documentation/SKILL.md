@@ -5,6 +5,7 @@ metadata:
     github-path: skills/token-documentation
     github-ref: refs/tags/v2.0.0
     github-repo: https://github.com/murphytrueman/design-system-ops
+    github-repo-id: "1177176514"
     github-tree-sha: 4ca9e9bbcf12dddfd99b85226f809a9c1567d520
 name: token-documentation
 references:

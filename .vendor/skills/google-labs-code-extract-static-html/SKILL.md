@@ -10,6 +10,7 @@ metadata:
     github-path: plugins/stitch-design/skills/extract-static-html
     github-ref: refs/tags/v1.0
     github-repo: https://github.com/google-labs-code/stitch-skills
+    github-repo-id: "1135847870"
     github-tree-sha: ff0b66b19e32c485ccb4e472ec1d1df74e826a94
 name: stitch::extract-static-html
 ---

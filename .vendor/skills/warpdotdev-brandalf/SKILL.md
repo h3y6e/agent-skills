@@ -4,6 +4,7 @@ metadata:
     github-path: .agents/skills/brandalf
     github-ref: refs/heads/main
     github-repo: https://github.com/warpdotdev/common-skills
+    github-repo-id: "1226053220"
     github-tree-sha: 747d800f2667eb12946af1431cecbd796f040e8d
 name: brandalf
 ---

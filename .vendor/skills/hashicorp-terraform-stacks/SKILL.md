@@ -3,8 +3,9 @@ description: Comprehensive guide for working with HashiCorp Terraform Stacks. Us
 metadata:
     copyright: Copyright IBM Corp. 2026
     github-path: terraform/module-generation/skills/terraform-stacks
-    github-ref: refs/heads/main
+    github-ref: refs/tags/v1.0.0
     github-repo: https://github.com/hashicorp/agent-skills
+    github-repo-id: "1092101865"
     github-tree-sha: 7135dc73d3b37e0a4d55ebf35f29cd50d0336d5d
     version: 0.0.1
 name: terraform-stacks

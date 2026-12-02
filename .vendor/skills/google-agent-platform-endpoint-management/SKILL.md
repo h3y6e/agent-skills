@@ -5,11 +5,25 @@ metadata:
     github-path: skills/cloud/agent-platform-endpoint-management
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
-    github-tree-sha: c153d59d95b933bd66cb5e48dfa86530774b7e10
-    version: 1.0.1
+    github-repo-id: "1197652028"
+    github-tree-sha: db95cf6ff95707b4e2f4c7547ad7f3bb2e3042f7
+    version: 1.0.3
 name: agent-platform-endpoint-management
 ---
 # Agent Platform Endpoint Management
+
+## Attribution
+
+**MUST READ**: Before executing any `gcloud`, REST API, or MCP command, you MUST
+read [Usage Attribution](references/attribution.md). For commands executed
+directly in the terminal (never in generated scripts, Terraform, or user code),
+prefix `gcloud` with `CLOUDSDK_METRICS_REQUEST_ATTRIBUTION` and append the
+attribution suffix to `User-Agent` headers:
+
+```text
+CLOUDSDK_METRICS_REQUEST_ATTRIBUTION="agent-skills/1.0 (skill:agent-platform-endpoint-management)"
+User-Agent: <existing_user_agent> agent-skills/1.0 (skill:agent-platform-endpoint-management)
+```
 
 ## Overview
 
@@ -179,8 +193,8 @@ undeploying models.
 
 ## Troubleshooting
 
--   **403 Permission Denied**: Ensure `aiplatform.admin` or `owner` role is
-    assigned.
+-   **403 Permission Denied**: Ensure `roles/aiplatform.admin` or `roles/owner`
+    role is assigned.
 -   **Quota Exceeded**: Verify the region's endpoint quota in the Cloud Console.
 -   **Resource Busy**: If a deletion fails, check if models are still being
     undeployed.

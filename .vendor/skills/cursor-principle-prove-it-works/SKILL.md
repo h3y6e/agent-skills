@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/principle-prove-it-works
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: 71f6ab944f3fc9d5bb9b1b261edfa80ded54b96c
 name: principle-prove-it-works
 ---

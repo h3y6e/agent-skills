@@ -5,6 +5,7 @@ metadata:
     github-path: skills/accessibility-per-component
     github-ref: refs/tags/v2.0.0
     github-repo: https://github.com/murphytrueman/design-system-ops
+    github-repo-id: "1177176514"
     github-tree-sha: 49fafe569b3602b508326c77b253bf03bafeee6b
 name: accessibility-per-component
 references:

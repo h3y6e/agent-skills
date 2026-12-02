@@ -5,6 +5,7 @@ metadata:
     github-path: skills/ads/google-mobile-ads-interstitial
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 0667f435c543d5e312e7ef8fa483aa37cb698414
     version: 1.1.0
 name: google-mobile-ads-interstitial

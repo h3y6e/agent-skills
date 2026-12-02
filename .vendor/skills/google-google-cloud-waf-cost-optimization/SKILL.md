@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/google-cloud-waf-cost-optimization
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 3b98e5ce36c983a75c29b5bfbd942c99b6a3c25f
     version: 1.0.2
 name: google-cloud-waf-cost-optimization

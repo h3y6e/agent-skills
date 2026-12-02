@@ -4,6 +4,7 @@ metadata:
     github-path: plugins/visual-pr/skills/visual-pr
     github-ref: refs/heads/main
     github-repo: https://github.com/humanlayer/skills
+    github-repo-id: "1184901356"
     github-tree-sha: 2104d685d33ba9594a4dfe13241f0f7f02190401
 name: visual-pr
 ---

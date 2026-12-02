@@ -4,6 +4,7 @@ metadata:
     github-path: .agents/skills/spec-driven-implementation
     github-ref: refs/heads/main
     github-repo: https://github.com/warpdotdev/common-skills
+    github-repo-id: "1226053220"
     github-tree-sha: 9fbd02664e40ca597519fd54b88c9cb82fd70fd2
 name: spec-driven-implementation
 ---

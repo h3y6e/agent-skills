@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/principle-attack-the-premise
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: c82bc65197a802bce740f4a65d39e9c600c79013
 name: principle-attack-the-premise
 ---

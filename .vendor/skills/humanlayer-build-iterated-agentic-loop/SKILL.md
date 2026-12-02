@@ -4,6 +4,7 @@ metadata:
     github-path: plugins/build-iterated-agentic-loop/skills/build-iterated-agentic-loop
     github-ref: refs/heads/main
     github-repo: https://github.com/humanlayer/skills
+    github-repo-id: "1184901356"
     github-tree-sha: fa04a5cc4842e561e7182b3a074b91c18ffbc1df
 name: build-iterated-agentic-loop
 ---

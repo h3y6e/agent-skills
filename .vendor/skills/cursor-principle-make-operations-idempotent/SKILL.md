@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/principle-make-operations-idempotent
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: 8fe8816c3620993245104a14bd83536b4362fda8
 name: principle-make-operations-idempotent
 ---

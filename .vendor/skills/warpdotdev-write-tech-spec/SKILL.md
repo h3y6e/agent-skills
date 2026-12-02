@@ -4,6 +4,7 @@ metadata:
     github-path: .agents/skills/write-tech-spec
     github-ref: refs/heads/main
     github-repo: https://github.com/warpdotdev/common-skills
+    github-repo-id: "1226053220"
     github-tree-sha: 69530fc10b5441eeb178532084fa7a047e28fd3f
 name: write-tech-spec
 ---

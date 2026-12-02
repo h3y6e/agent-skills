@@ -4,6 +4,7 @@ metadata:
     github-path: .agents/skills/write-product-spec
     github-ref: refs/heads/main
     github-repo: https://github.com/warpdotdev/common-skills
+    github-repo-id: "1226053220"
     github-tree-sha: 73e93a06b7ea2a98a0418cfab7592f617f9c5074
 name: write-product-spec
 ---

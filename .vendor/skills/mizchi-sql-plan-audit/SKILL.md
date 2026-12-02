@@ -2,10 +2,10 @@
 description: Run EXPLAIN QUERY PLAN against every query in a sqlc-style catalog and diff the plans against a baseline. Detects new full-table SCANs and TEMP B-TREE sort scans introduced by PRs. SQLite/D1-only today; engine extension noted below.
 metadata:
     github-path: sql-plan-audit
-    github-pinned: main
-    github-ref: refs/heads/main
+    github-ref: refs/tags/waxa-v0.4.1
     github-repo: https://github.com/mizchi/skills
-    github-tree-sha: 8f2fffc1844967b87ac628601dc1f4131c2741e3
+    github-repo-id: "1220092577"
+    github-tree-sha: 81812de4e9447509472c624d39e30d2b4008595a
     hermes:
         engines:
             - sqlite
@@ -126,7 +126,7 @@ The runner is SQLite-specific. To support Postgres / MySQL: swap the `node:sqlit
 
 ## Requirements
 
-- Node 22 or newer (uses the built-in `node:sqlite` module).
+- Node 24 or newer (uses the built-in `node:sqlite` module).
 - A sqlc-style query catalog (`-- name: X :type` markers). Other named-query formats can be supported by adjusting `parseQueryCatalog` in the runner.
 
 ## Files

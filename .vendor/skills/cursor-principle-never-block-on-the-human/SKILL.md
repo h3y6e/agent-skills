@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/principle-never-block-on-the-human
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: d2578043c77706411c48c5b7cfe03dc3d45e3b15
 name: principle-never-block-on-the-human
 ---

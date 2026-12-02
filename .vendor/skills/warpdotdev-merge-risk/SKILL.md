@@ -8,6 +8,7 @@ metadata:
     github-path: .agents/skills/merge-risk
     github-ref: refs/heads/main
     github-repo: https://github.com/warpdotdev/common-skills
+    github-repo-id: "1226053220"
     github-tree-sha: 5c76f952405b020e9a1c9acfa86bcee99645c953
 name: merge-risk
 ---

@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/cloud-logging-query-generation
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 75a8a3a86114c1ade309683b28bbe88166278268
     version: 1.0.2
 name: cloud-logging-query-generation

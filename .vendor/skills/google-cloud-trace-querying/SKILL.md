@@ -5,8 +5,9 @@ metadata:
     github-path: skills/cloud/cloud-trace-querying
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
-    github-tree-sha: 935dd489d415ac92c227c2e95db5d0ce2f0f2468
-    version: 1.0.2
+    github-repo-id: "1197652028"
+    github-tree-sha: 1a42756e4b2737127b573524b842130392b39517
+    version: 1.0.3
 name: cloud-trace-querying
 ---
 # Cloud Trace Querying Skill (`cloud-trace-querying`)

@@ -8,8 +8,9 @@ metadata:
     github-path: skills/cloud/cloud-sql-basics
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
-    github-tree-sha: 3a8cefbb70599a75a720bc581fd3bcaf9f7bdbc4
-    version: 1.0.1
+    github-repo-id: "1197652028"
+    github-tree-sha: 3572f334a85e573fbdac2c2b7c614139a9a8276f
+    version: 1.1.0
 name: cloud-sql-basics
 ---
 # Cloud SQL Basics
@@ -47,6 +48,7 @@ access to Cloud SQL resources.
     ```bash
     gcloud sql instances create INSTANCE_NAME \
       --database-version=POSTGRES_18 \
+      --edition=ENTERPRISE \
       --cpu=2 \
       --memory=7680MiB \
       --region=REGION \

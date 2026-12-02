@@ -3,8 +3,9 @@ description: 'Writing, explore: mine raw fragments, no structure yet.'
 disable-model-invocation: true
 metadata:
     github-path: skills/in-progress/writing-fragments
-    github-ref: refs/tags/v1.3.1
+    github-ref: refs/tags/v1.3.2
     github-repo: https://github.com/mattpocock/skills
+    github-repo-id: "1148788086"
     github-tree-sha: 98e500e0097ec80f52f6a024c5a2ff6d15235bdb
 name: writing-fragments
 ---

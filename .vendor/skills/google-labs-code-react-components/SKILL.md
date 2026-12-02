@@ -10,6 +10,7 @@ metadata:
     github-path: plugins/stitch-build/skills/react-components
     github-ref: refs/tags/v1.0
     github-repo: https://github.com/google-labs-code/stitch-skills
+    github-repo-id: "1135847870"
     github-tree-sha: 20f3c474e2aefc24a615293b800be7b734adb72d
 name: react:components
 ---

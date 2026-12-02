@@ -5,6 +5,7 @@ metadata:
     github-path: skills/pinia
     github-ref: refs/heads/main
     github-repo: https://github.com/antfu/skills
+    github-repo-id: "1143952193"
     github-tree-sha: 43859b58fbef122b18eb62689f6c2f6a082ca443
     source: Generated from https://github.com/vuejs/pinia, scripts located at https://github.com/antfu/skills
     version: 2026.9.25

@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/gke-upgrades
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 2f334e7c648c8a441b9529c2d001895d2df4ea09
     version: 1.1.1
 name: gke-upgrades

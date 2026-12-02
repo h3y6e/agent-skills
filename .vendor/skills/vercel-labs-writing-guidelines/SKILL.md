@@ -4,8 +4,9 @@ metadata:
     argument-hint: <file-or-pattern>
     author: vercel
     github-path: skills/writing-guidelines
-    github-ref: refs/heads/main
+    github-ref: refs/tags/agent-skills-5a37a6329fbad3666c3207392a6a7c0110e92efb
     github-repo: https://github.com/vercel-labs/agent-skills
+    github-repo-id: "1112540808"
     github-tree-sha: 17d954cadfb8dec50bf0c707c9e7634be9ae9fe8
     version: 1.0.0
 name: writing-guidelines

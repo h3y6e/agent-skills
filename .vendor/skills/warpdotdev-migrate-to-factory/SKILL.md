@@ -4,6 +4,7 @@ metadata:
     github-path: .agents/skills/migrate-to-factory
     github-ref: refs/heads/main
     github-repo: https://github.com/warpdotdev/common-skills
+    github-repo-id: "1226053220"
     github-tree-sha: 0a1f848bf9ffdcc47045c6e5215d8084c12cf279
 name: migrate-to-factory
 ---

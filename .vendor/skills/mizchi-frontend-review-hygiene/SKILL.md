@@ -2,10 +2,10 @@
 description: Use when assessing code quality hygiene — TypeScript strictness, lint violations, dead code, and duplication. Runs `audit-typescript.sh`, `audit-lint.sh`, `audit-similarity.sh`. Does NOT cover dependency freshness or CVE audit — use `frontend-review-deps` for that.
 metadata:
     github-path: frontend-review-hygiene
-    github-pinned: main
-    github-ref: refs/heads/main
+    github-ref: refs/tags/waxa-v0.4.1
     github-repo: https://github.com/mizchi/skills
-    github-tree-sha: cc32793140aaae6ea08363348efe274e07ae9518
+    github-repo-id: "1220092577"
+    github-tree-sha: 7c05feb9f7ec5cb6385f2010f8761a530b94fa4b
 name: frontend-review-hygiene
 ---
 # Frontend Review — Hygiene
@@ -13,6 +13,8 @@ name: frontend-review-hygiene
 You are assessing the baseline code quality hygiene of a frontend project: types, lint, dead code, and duplication. These are the KPIs that will be ratcheted each week.
 
 ## Procedure
+
+Collector reports use a versioned envelope: read values under `data`, inspect `status` and `issues`, and keep missing measurements distinct from zero. See the local collection contract.
 
 1. In parallel, run:
    - `scripts/audit-typescript.sh --repo <client-repo>`
@@ -57,6 +59,4 @@ Auto-generated files (lock files, generated schemas, tool artefacts) must be exc
 
 ## Reference
 
-- Checklist: `03-typescript.md`, `04-lint-format.md`, `05-deadcode-knip.md`, `06-similarity.md`, `13-kpi-tracking.md`
-- Related: `frontend-review-deps` (dependency health), `frontend-review-security` (CVEs + auth + env)
-- Phase: `week-1-ci-baseline.md`, `week-4-ai-review.md`
+Read the bundled [collection contract](references/collection-contract.md) for report schemas, standalone script paths, partial results and verification limits. The operational guidance above does not require an external checklist bundle.

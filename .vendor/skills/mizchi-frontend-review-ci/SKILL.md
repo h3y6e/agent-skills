@@ -2,10 +2,10 @@
 description: Use when CI is slow (>10 min), flaky, or the user asks to optimize GitHub Actions for a frontend project. Analyzes `gh run list` history, identifies bottleneck steps, proposes sharding / cache / concurrency improvements. Runs `scripts/audit-ci.sh`.
 metadata:
     github-path: frontend-review-ci
-    github-pinned: main
-    github-ref: refs/heads/main
+    github-ref: refs/tags/waxa-v0.4.1
     github-repo: https://github.com/mizchi/skills
-    github-tree-sha: 21254f861c4a00c4b61baa4d0e23dba8fd07807a
+    github-repo-id: "1220092577"
+    github-tree-sha: 4e6f8072758d71b18440adf90997b386770e803f
 name: frontend-review-ci
 ---
 # Frontend Review — CI Optimization
@@ -14,7 +14,9 @@ You are optimizing GitHub Actions CI for a frontend project. The target is **med
 
 ## Procedure
 
-1. Run `scripts/audit-ci.sh --repo <client-repo>`.
+Collector reports use a versioned envelope: read values under `data`, inspect `status` and `issues`, and keep missing measurements distinct from zero. See the local collection contract.
+
+1. Run `<skill-dir>/scripts/audit-ci.sh --repo <client-repo> --run-checks`.
 2. Read `<client-repo>/.frontend-review/report/latest/raw/ci.json`.
 3. For the slowest runs, dig into step-level timing:
    ```bash
@@ -88,6 +90,4 @@ The **PR CI total** target is the critical gate. CI slower than 5 minutes is rou
 
 ## Reference
 
-- Checklist: `checklist/09-ci-optimization.md`
-- Phase: `phase/week-1-ci-baseline.md`
-- Templates: `templates/github-actions/ci.yml`, `templates/github-actions/e2e.yml`
+Read the bundled [collection contract](references/collection-contract.md) for report schemas, standalone script paths, partial results and verification limits. The operational guidance above does not require an external checklist bundle.

@@ -4,6 +4,7 @@ metadata:
     github-path: .agents/skills/respond-to-pr-comments-in-blocklist
     github-ref: refs/heads/main
     github-repo: https://github.com/warpdotdev/common-skills
+    github-repo-id: "1226053220"
     github-tree-sha: 2064d298296ff9a893690124ab6df0e223e988bf
 name: respond-to-pr-comments-in-blocklist
 ---

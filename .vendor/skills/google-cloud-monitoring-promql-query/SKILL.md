@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/cloud-monitoring-promql-query
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 5aa61580da57eff8b6be832b13ef17f291865101
     version: 1.0.1
 name: cloud-monitoring-promql-query

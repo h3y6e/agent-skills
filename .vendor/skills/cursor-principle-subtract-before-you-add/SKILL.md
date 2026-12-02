@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/principle-subtract-before-you-add
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: 760f5b131e920c0e9914a0ef8cb4b875918af31a
 name: principle-subtract-before-you-add
 ---

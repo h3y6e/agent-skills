@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/reflect
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: e55de8143f337465bbbe2a7320065c4c9e7f14fe
 name: reflect
 ---

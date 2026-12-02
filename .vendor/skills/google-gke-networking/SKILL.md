@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/gke-networking
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: e21a834622a09363f7ed984d457a3406ae9b657b
     version: 1.0.1
 name: gke-networking

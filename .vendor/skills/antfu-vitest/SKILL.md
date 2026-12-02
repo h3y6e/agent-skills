@@ -5,6 +5,7 @@ metadata:
     github-path: skills/vitest
     github-ref: refs/heads/main
     github-repo: https://github.com/antfu/skills
+    github-repo-id: "1143952193"
     github-tree-sha: be4e34bc66369fd35b4de2ed50d9f3e8af5b133a
     source: Generated from https://github.com/vitest-dev/vitest, scripts located at https://github.com/antfu/skills
     version: 2026.10.23

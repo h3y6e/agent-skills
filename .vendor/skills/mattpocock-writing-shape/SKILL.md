@@ -3,8 +3,9 @@ description: 'Writing, exploit: shape raw material into an article, paragraph by
 disable-model-invocation: true
 metadata:
     github-path: skills/in-progress/writing-shape
-    github-ref: refs/tags/v1.3.1
+    github-ref: refs/tags/v1.3.2
     github-repo: https://github.com/mattpocock/skills
+    github-repo-id: "1148788086"
     github-tree-sha: ac92229646fccf7315ae139c37b479b3790617f2
 name: writing-shape
 ---

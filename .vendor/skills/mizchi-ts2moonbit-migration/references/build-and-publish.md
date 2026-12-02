@@ -14,7 +14,7 @@ source = "src"
 preferred_target = "js"
 ```
 
-`preferred_target = "js"` makes `moon check`/`build`/`test` default to the JS backend — necessary since v0.10.9, where the toolchain default target became `wasm`. The JSON form `moon.mod.json` (hyphenated `preferred-target`, `source` and `deps` keys) is deprecated; run `moon fmt` to migrate. It's a default, not a lock — `moon test --target native` still works for code that supports it (relevant when porting onto `mizchi/x`).
+`preferred_target = "js"` makes `moon check`/`build`/`test` default to the JS backend — necessary since v0.10.9, where the toolchain default target became `wasm`. The JSON form `moon.mod.json` (hyphenated `preferred-target`, `source` and `deps` keys) is no longer accepted as of v0.10.19; run `moon fmt` to migrate. It's a default, not a lock — `moon test --target native` still works for code that supports it (relevant when porting onto `mizchi/x`).
 
 ## src/moon.pkg — exports + format
 
@@ -40,13 +40,13 @@ options(
 - **`format`** must match what the package shipped (`esm` / `cjs` / `iife`). Wrong format breaks consumers even when signatures match.
 - Gate any file containing `extern "js"` to `["js"]` via `targets:` (see `moonbit-js-binding`).
 
-> Use the `moon.pkg` DSL form (no `.json`). Do not mix with `moon.pkg.json`, whose support is deprecated and scheduled for removal.
+> Use the `moon.pkg` DSL form (no `.json`). JSON manifests are no longer accepted in v0.10.19; `moon fmt` remains the migration entry point.
 >
 > An executable package declares `pkgtype(kind: "executable")` rather than the legacy `options("is-main": true)`. For a single export, `#export_name("jsName")` on the `pub fn` is now preferred over adding it to `link.js.exports` — but `exports` is still the way to rename many symbols at once with `"moonbit_name:jsName"`.
 
 ## Async exports — return a real Promise
 
-An exported MoonBit `async fn` cannot be awaited by a sync JS caller as-is. Wrap the internal async logic with `mizchi/js/core`'s `promisify*` (or `from_async`) so the export returns `@core.Promise[T]` and JS receives a real `Promise`. Verified pattern (mizchi/js 0.12.1):
+An exported MoonBit `async fn` cannot be awaited by a sync JS caller as-is. Wrap the internal async logic with `mizchi/js_core`'s `promisify*` (or `from_async`) so the export returns `@core.Promise[T]` and JS receives a real `Promise`. Checked pattern (mizchi/js_core 0.13.0, external async 0.22.7, compiler v0.10.20):
 
 ```mbt nocheck
 // internal async logic
@@ -62,6 +62,11 @@ pub fn do_work(x : Int) -> @core.Promise[Int] {
 ```
 
 List `do_work` in `exports`. At runtime JS gets a genuine `Promise` (`p instanceof Promise === true`, `await p` works — verified). **But** the generated `.d.ts` types the return as `any`, not `Promise<number>`, because `@core.Promise[T]` is an external type. If consumers need the precise `Promise<T>` type, ship a small hand-maintained overlay `.d.ts` that re-declares the async exports, or wrap the package in a thin typed `index.ts`.
+
+The [consumer test](../assets/adapter-smoke/smoke.test.mjs) checks `instanceof
+Promise` and the awaited values from the built ESM artifact. The paired
+`cross` package tests x 0.7.0 filesystem/process behavior on JS and Native.
+See [adapter validation](adapter-validation.md) for exact commands and limits.
 
 ## Build
 

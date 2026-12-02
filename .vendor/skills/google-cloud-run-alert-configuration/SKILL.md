@@ -1,15 +1,14 @@
 ---
-allowed-tools:
-    - terraform
-    - gcloud
+allowed-tools: terraform gcloud
 description: Configures best-practice, high-signal alerting policies for Cloud Run resources on Google Cloud (services, jobs, and worker pools) based on seasoned SRE practices. Use when analyzing, recommending, writing, or deploying Terraform PromQL alerting policies to monitor Cloud Run error rates (4xx/5xx), request latency, container instance saturation (warning/critical), container CPU/memory utilization and allocation, billable instance time, job execution status, and worker pool queue backlog. Don't use for GKE workloads (use gke-alert-configuration) or Compute Engine VMs.
 metadata:
     category: Serverless
     github-path: skills/cloud/cloud-run-alert-configuration
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
-    github-tree-sha: 99caf7fd1fdfd0863b7cd6893fc45fdc178eb31c
-    version: 1.0.2
+    github-repo-id: "1197652028"
+    github-tree-sha: 5eaf01e88f3065ff35ce31d9c4c4f2fb1055e017
+    version: 1.0.3
 name: cloud-run-alert-configuration
 ---
 # Cloud Run Alert Configuration

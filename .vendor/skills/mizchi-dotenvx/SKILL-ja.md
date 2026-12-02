@@ -1,11 +1,15 @@
 ---
 name: dotenvx
-description: dotenvx 環境変数管理ツールのリファレンス。暗号化、複数環境対応、GitHub Actions での使用例を提供。
+description: dotenvx をプロジェクトで採用済みか、ユーザーが環境変数の読み込み・暗号化・複数環境・CI に明示的に選んだ場合に使う。.env ファイル、複数環境、秘密情報を扱うという理由だけでは起動せず、dotenvx を標準導入しない。
 ---
 
 # dotenvx Skill
 
 dotenvx は .env ファイルの読み込み・暗号化を行う環境変数管理ツール。言語・フレームワーク非依存。
+
+## 採用の条件
+
+プロジェクトで dotenvx を設定済みか、ユーザーが明示的に選んだ場合に参照する。既存の環境変数・秘密情報の管理方法を維持する。通常の `.env` ファイル、環境の分離、暗号化の必要性だけでは dotenvx を選ばない。インストールや CI テンプレートのコピーは、採用が決まった後に行う。
 
 ## インストール
 
@@ -29,8 +33,8 @@ dotenvx run -- node index.js
 # 特定の .env ファイルを指定
 dotenvx run -f .env.production -- npm start
 
-# 複数ファイル読み込み（後が優先）
-dotenvx run -f .env -f .env.local -- npm start
+# 複数ファイル読み込み（先のファイル優先。既存の環境変数はさらに優先）
+dotenvx run -f .env.local -f .env -- npm start
 
 # 環境変数を取得
 dotenvx get DATABASE_URL
@@ -38,6 +42,9 @@ dotenvx get DATABASE_URL
 # 全環境変数を表示
 dotenvx get
 ```
+
+`--overload` を指定すると、後のファイルが前の値と既存の環境変数を上書きできる。
+[優先順位のテスト](assets/smoke/precedence.test.mjs)で `@dotenvx/dotenvx@2.38.2` の両モードを確認（2026-11-16）。テストのディレクトリで `pnpm install --frozen-lockfile`、`pnpm test` を実行する。
 
 ## 暗号化
 

@@ -5,8 +5,9 @@ metadata:
     github-path: skills/cloud/gke-multitenancy
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
-    github-tree-sha: bd386851455c0a69d3fee2e64a67ad125329216b
-    version: 1.0.1
+    github-repo-id: "1197652028"
+    github-tree-sha: 1e854188f8a9eb9134e77105233ed854a2b07390
+    version: 1.0.2
 name: gke-multitenancy
 ---
 # GKE Multi-Tenancy
@@ -197,4 +198,5 @@ gcloud container clusters update <CLUSTER_NAME> --region <REGION> \
   --enable-cost-allocation
 ```
 
-View in Cloud Billing > GKE Cost Allocation.
+View in the Cloud Billing Reports page or query the Cloud Billing detailed usage
+cost export in BigQuery.

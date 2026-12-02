@@ -15,8 +15,9 @@ metadata:
     github-path: skills/cloud/google-cloud-global-frontend-configuration
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
-    github-tree-sha: 2a9b946ca1e6fc059ecf4a55a132840faa4c011b
-    version: 1.0.1
+    github-repo-id: "1197652028"
+    github-tree-sha: 9c3d9ad82145e76697d017f60855ed142d85ff12
+    version: 1.0.2
 name: google-cloud-global-frontend-configuration
 ---
 # Google Cloud global external Application Load Balancer Configuration Skill
@@ -79,7 +80,9 @@ Propose a "Recommended Configuration" based entirely on the Workload Type from S
 *   **If Workload = Static Images / Objects:**
     *   Cache Mode: Cache All Static
     *   TTL: Client (1 day / 86400s), Default (30 days / 2592000s), Max (365 days / 31536000s) — balances long-term cache offload for static assets with periodic re-validation.
-    *   Cache Key: Protocol + Host + Path (Ignore Query Strings)
+    *   Cache Key: Backend services use Protocol + Host + Path (Ignore Query
+        Strings); Cloud Storage backend buckets omit Protocol and Host (Object
+        Path + Cloud Storage query parameters only)
     *   Compression: Enabled (Brotli & Gzip)
     *   Negative Caching: Enabled
     *   Serve while stale: Enabled

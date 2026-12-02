@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/managed-airflow-migrations
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 0d3f4d0ea59b4c973b7009f13fe49dbb527de817
     version: 1.0.1
 name: managed-airflow-migrations

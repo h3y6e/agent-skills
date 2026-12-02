@@ -1,10 +1,11 @@
 ---
-description: Guides systematic root-cause debugging. Use when tests fail, builds break, something that worked yesterday broke, behavior doesn't match expectations, or you encounter any unexpected error. Use when you need to figure out what broke and why — a systematic approach to finding and fixing the root cause rather than guessing.
+description: Guides systematic root-cause debugging. Use when tests fail, builds break, something that worked yesterday broke, behavior doesn't match expectations, or you encounter any unexpected error. Use when you need to figure out what broke and why — a systematic approach to finding and fixing the root cause rather than guessing. Use when asked what broke, why a test started failing, or why code throws, even when the diff, the function, or the stack trace is pasted inline and the cause looks obvious from reading it, so that the cause is named, the fix is minimal, and the reply says how to confirm it.
 metadata:
     github-path: skills/debugging-and-error-recovery
-    github-ref: refs/tags/0.6.10
+    github-ref: refs/tags/0.6.18
     github-repo: https://github.com/addyosmani/agent-skills
-    github-tree-sha: c3b5c340bae3ac952733213b40035820acfb48a3
+    github-repo-id: "1158722119"
+    github-tree-sha: 257b0d3681738167d15f67d7120291128159ce32
 name: debugging-and-error-recovery
 ---
 # Debugging and Error Recovery
@@ -85,7 +86,7 @@ npm test -- --grep "test name"
 npm test -- --verbose
 
 # Run in isolation (rules out test pollution)
-npm test -- --testPathPattern="specific-file" --runInBand
+npm test -- specific-file --runInBand
 ```
 
 ### Step 2: Localize

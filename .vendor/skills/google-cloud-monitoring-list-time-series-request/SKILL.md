@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/cloud-monitoring-list-time-series-request
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 0cd56e66ebce2ad1c58723a384ee02a0edba1644
     version: 1.0.1
 name: cloud-monitoring-list-time-series-request

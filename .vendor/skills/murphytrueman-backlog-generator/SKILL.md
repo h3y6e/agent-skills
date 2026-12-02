@@ -5,6 +5,7 @@ metadata:
     github-path: skills/backlog-generator
     github-ref: refs/tags/v2.0.0
     github-repo: https://github.com/murphytrueman/design-system-ops
+    github-repo-id: "1177176514"
     github-tree-sha: be34d44538396c4a539c60085efa3b7a3f38b218
 name: backlog-generator
 references:

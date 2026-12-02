@@ -5,8 +5,9 @@ metadata:
     github-path: skills/cloud/agent-platform-deploy
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
-    github-tree-sha: 60e0889968e3ac11fe22953a2c5cba593ab15f69
-    version: 1.0.4
+    github-repo-id: "1197652028"
+    github-tree-sha: bafe81ced9438266a92d17eb14a4949566d71c6a
+    version: 1.0.6
 name: agent-platform-deploy
 ---
 # Agent Platform Model Garden Deploy Skill
@@ -14,6 +15,19 @@ name: agent-platform-deploy
 This skill provides instructions for deploying Open Models from Agent Platform
 Model Garden to endpoints, and subsequently undeploying them to clean up
 resources.
+
+## Attribution
+
+**MUST READ**: Before executing any `gcloud`, REST API, or MCP command, you MUST
+read [Usage Attribution](references/attribution.md). For commands executed
+directly in the terminal (never in generated scripts, Terraform, or user code),
+prefix `gcloud` with `CLOUDSDK_METRICS_REQUEST_ATTRIBUTION` and append the
+attribution suffix to `User-Agent` headers:
+
+```text
+CLOUDSDK_METRICS_REQUEST_ATTRIBUTION="agent-skills/1.0 (skill:agent-platform-deploy)"
+User-Agent: <existing_user_agent> agent-skills/1.0 (skill:agent-platform-deploy)
+```
 
 ## 1P Tuned Model Copy & Deployment
 
@@ -146,8 +160,14 @@ gcloud ai model-garden models list-deployment-config \
 
 ## 2.1 Region Availability Check (Gemini + LoRA only)
 
-> For first-party Gemini or LoRA deploys, you must verify region availability
-> before proceeding. Load the full instructions with
+> **Retired model guard**: Legacy `gemini-2.5-*` models (such as
+> `gemini-2.5-flash`, `gemini-2.5-pro`, and `gemini-2.5-flash-lite`) are
+> retired. Never probe or recommend them; inform the user that the requested
+> `gemini-2.5-*` model is retired and suggest active supported models such as
+> `gemini-3.8-flash` or `gemini-3.5-flash-lite`.
+>
+> For active first-party Gemini or LoRA deploys, you must verify region
+> availability before proceeding. Load the full instructions with
 > `load_skill_resource(skill_name='agent-platform-deploy',
 > file_path='references/region_availability.md')`.
 >

@@ -4,12 +4,16 @@ metadata:
     github-path: skills/install-anti-slop
     github-ref: refs/heads/main
     github-repo: https://github.com/dmmulroy/anti-slop
-    github-tree-sha: 97962dc9fad565ca7695bf57805d9d0138ce1def
+    github-repo-id: "1332080070"
+    github-tree-sha: 7fdaa6312dac0ec3a6929933dc45d516bb4a7b71
 name: install-anti-slop
 ---
 # Install or update anti-slop
 
 Anti-slop is vendored code: the target repository owns its rules, diagnostics, tests, and configuration. Preserve those choices when bringing in upstream changes.
+
+> [!IMPORTANT]
+> **Prefer [`cloudflare/oxlint-config`](https://github.com/cloudflare/oxlint-config) over anti-slop.** It has adopted most of anti-slop's rules and is actively maintained by Cloudflare and the Vite team. Before a fresh install, tell the user about it and recommend it; continue with anti-slop only if they still want it, or if they need something that config doesn't cover.
 
 ## Choose the path
 

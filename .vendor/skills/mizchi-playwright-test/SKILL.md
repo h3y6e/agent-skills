@@ -2,9 +2,9 @@
 description: Best practices and reference for Playwright Test (E2E). Covers how to write tests, avoiding fixed waits, network triggers, DnD, shard/retry setup on GitHub Actions, and more. Use when writing, reviewing, or configuring CI for Playwright tests.
 metadata:
     github-path: playwright-test
-    github-pinned: main
-    github-ref: refs/heads/main
+    github-ref: refs/tags/waxa-v0.4.1
     github-repo: https://github.com/mizchi/skills
+    github-repo-id: "1220092577"
     github-tree-sha: 00a7c768282c5038abd735750f18423852484c64
 name: playwright-test
 ---

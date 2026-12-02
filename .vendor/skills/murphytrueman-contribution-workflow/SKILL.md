@@ -5,6 +5,7 @@ metadata:
     github-path: skills/contribution-workflow
     github-ref: refs/tags/v2.0.0
     github-repo: https://github.com/murphytrueman/design-system-ops
+    github-repo-id: "1177176514"
     github-tree-sha: 3f905181406cc04711e7c41b560d2e16966fa054
 name: contribution-workflow
 references:

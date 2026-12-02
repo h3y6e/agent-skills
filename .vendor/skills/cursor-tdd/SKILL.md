@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/tdd
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: 1064da72ceca07bf7f36bddebada585bb59da7bc
 name: tdd
 ---

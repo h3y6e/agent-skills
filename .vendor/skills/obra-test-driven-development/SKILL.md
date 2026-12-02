@@ -2,8 +2,9 @@
 description: Use when implementing any feature or bugfix, before writing implementation code
 metadata:
     github-path: skills/test-driven-development
-    github-ref: refs/tags/v6.4.1
+    github-ref: refs/tags/v7.0.2
     github-repo: https://github.com/obra/superpowers
+    github-repo-id: "1073224795"
     github-tree-sha: 847144cf0824095922c0d4875648b9fa74877e1a
 name: test-driven-development
 ---

@@ -5,6 +5,7 @@ metadata:
     github-path: skills/developers/finding-google-skills
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 0431b326490629a972bd9a242dba5334e3be786f
     version: 1.1.0
 name: finding-google-skills

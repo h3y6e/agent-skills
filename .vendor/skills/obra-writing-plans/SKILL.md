@@ -2,8 +2,9 @@
 description: Use when you have a spec or requirements for a multi-step task, before touching code
 metadata:
     github-path: skills/writing-plans
-    github-ref: refs/tags/v6.4.2
+    github-ref: refs/tags/v7.0.2
     github-repo: https://github.com/obra/superpowers
+    github-repo-id: "1073224795"
     github-tree-sha: cc97fa00eb2ccd4f283e34eb2ba06a48e1e679f7
 name: writing-plans
 ---

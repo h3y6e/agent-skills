@@ -5,13 +5,14 @@ metadata:
     github-path: skills/cloud/gke-workload-security
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
-    github-tree-sha: 83d814206e3999d7e83128a935de7fa674c126e6
-    version: 1.0.2
+    github-repo-id: "1197652028"
+    github-tree-sha: d184dda13d0d1b1e1739cd5003b8c079a9b7b999
+    version: 1.0.3
 name: gke-workload-security
 ---
 # GKE Workload Security
 
-> **Routing Note:** For Workload Identity KSA/GSA bindings, open `gke-workload-identity/SKILL.md`. For cluster-level security flags (`--database-encryption-key`, `--security-posture`, RBAC, Shielded Nodes, Binary Authorization), open `gke-platform-security/SKILL.md`.
+> **Routing Note:** For Workload Identity IAM and KSA/GSA bindings, use the `gke-workload-identity` skill. For cluster-level security flags (`--database-encryption-key`, `--security-posture`, RBAC, Shielded Nodes, Binary Authorization), use the `gke-platform-security` skill.
 
 This skill provides workflows and best practices for securing GKE workloads. It
 covers security auditing, Identity and Access Management (Workload Identity),
@@ -55,8 +56,10 @@ scripts/audit_cluster.sh <cluster-name> <region> <project-id>
 ### 2. Configure Workload Identity
 
 Workload Identity allows Kubernetes Service Accounts (KSAs) to impersonate
-Google Service Accounts (GSAs). This is the recommended method for workloads to
-access Google Cloud APIs.
+Google Service Accounts (GSAs). Use this method when workloads require a
+dedicated GSA to access Google Cloud APIs; for most workloads, direct IAM
+principal binding (covered in the `gke-workload-identity` skill) is the
+recommended method.
 
 **Steps:**
 

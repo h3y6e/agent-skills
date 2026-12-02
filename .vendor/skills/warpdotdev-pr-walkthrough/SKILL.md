@@ -4,6 +4,7 @@ metadata:
     github-path: .agents/skills/pr-walkthrough
     github-ref: refs/heads/main
     github-repo: https://github.com/warpdotdev/common-skills
+    github-repo-id: "1226053220"
     github-tree-sha: 6c3e2d7fbfe568f5278ce595dac933c8fff97329
 name: pr-walkthrough
 ---

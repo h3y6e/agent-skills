@@ -5,6 +5,7 @@ metadata:
     github-path: skills/unocss
     github-ref: refs/heads/main
     github-repo: https://github.com/antfu/skills
+    github-repo-id: "1143952193"
     github-tree-sha: 482bd8e0d0072722c0a62e703cf72fca8de12c26
     source: Generated from https://github.com/unocss/unocss, scripts located at https://github.com/antfu/skills
     version: 2026.9.25

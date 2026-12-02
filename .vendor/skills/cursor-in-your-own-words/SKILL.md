@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/in-your-own-words
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: e5ff93020dd4ed33b80d9df9a235d1945c676a0d
 name: in-your-own-words
 ---

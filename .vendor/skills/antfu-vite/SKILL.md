@@ -5,14 +5,15 @@ metadata:
     github-path: skills/vite
     github-ref: refs/heads/main
     github-repo: https://github.com/antfu/skills
-    github-tree-sha: 9007774626884249324c5acce3537355a51e937d
+    github-repo-id: "1143952193"
+    github-tree-sha: f2d5f1becc102792babc2d4cc986ab2194c1d654
     source: Generated from https://github.com/vitejs/vite, scripts at https://github.com/antfu/skills
-    version: 2026.9.25
+    version: 2026.11.5
 name: vite
 ---
 # Vite
 
-> Based on Vite v8.3.1 (Rolldown-powered), generated at 2026-09-25. Vite 8 uses the Rolldown bundler and the Oxc transformer instead of esbuild + Rollup.
+> Based on Vite v8.3.5 (Rolldown-powered), generated at 2026-11-05. Vite 8 uses the Rolldown bundler and the Oxc transformer instead of esbuild + Rollup.
 
 Vite is a next-generation frontend build tool with fast dev server (native ESM + HMR) and optimized production builds.
 

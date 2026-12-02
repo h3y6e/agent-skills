@@ -5,13 +5,17 @@ metadata:
     github-path: skills/cloud/gke-inference
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
-    github-tree-sha: 5d622ff4bf489eff7708e04766704c3606f912e6
-    version: 1.0.2
+    github-repo-id: "1197652028"
+    github-tree-sha: b6cc09a720756435d8abfa44364265bfb8eedd3a
+    version: 1.0.3
 name: gke-inference
 ---
 # GKE AI/ML Inference
 
-> **Routing Note:** For migrating existing AI workloads to GKE, open `google-cloud-solution-guided-gke-ai-migration/SKILL.md`. For GKE RAG with Cloud SQL or AlloyDB (`pgvector`), open `google-cloud-solution-rag-enterprise-search-gke-sqldb/SKILL.md`.
+> **Routing Note:** For migrating existing AI workloads to GKE, refer to the
+> `google-cloud-solution-guided-gke-ai-migration` skill. For GKE RAG with Cloud
+> SQL or AlloyDB (`pgvector`), refer to the
+> `google-cloud-solution-rag-enterprise-search-gke-sqldb` skill.
 
 This reference covers deploying AI/ML inference workloads on GKE using Google's
 Inference Quickstart (GIQ) and best practices for LLM serving.

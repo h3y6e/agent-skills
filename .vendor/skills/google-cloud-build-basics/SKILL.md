@@ -5,8 +5,9 @@ metadata:
     github-path: skills/cloud/cloud-build-basics
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
-    github-tree-sha: fbbfa243198cbf25703931e1b4576ec21cc4ec94
-    version: 1.0.2
+    github-repo-id: "1197652028"
+    github-tree-sha: 23ea50c6548317654b8e39f90ca55adec3d092aa
+    version: 1.0.3
 name: cloud-build-basics
 ---
 # Cloud Build Basics

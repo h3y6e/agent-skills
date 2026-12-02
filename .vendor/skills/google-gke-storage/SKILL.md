@@ -5,13 +5,16 @@ metadata:
     github-path: skills/cloud/gke-storage
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
-    github-tree-sha: 8466421dc30efccce5d9fd03d96260418ca02d9b
-    version: 1.0.3
+    github-repo-id: "1197652028"
+    github-tree-sha: d7bde86e99ecc0a4d76ba1f9587c8c89043f37c7
+    version: 1.0.4
 name: gke-storage
 ---
 # GKE Storage
 
-> **Routing Note:** For Cloud Storage FUSE (`gcsfuse`) mounts or the GKE `gcsfuse.csi.storage.gke.io` CSI driver, open `google-cloud-storage-fuse/SKILL.md`.
+> **Routing Note:** For Cloud Storage FUSE (`gcsfuse`) mounts or the GKE
+> `gcsfuse.csi.storage.gke.io` CSI driver, use the `google-cloud-storage-fuse`
+> skill.
 
 This reference covers storage configuration for GKE clusters including
 persistent disks, file storage, and cloud storage integration.
@@ -41,7 +44,7 @@ The golden path Autopilot config enables these CSI drivers:
 : Filestore CSI   :                   :                 : multi-pod access     :
 | Cloud Storage   | Enabled           | ReadWriteMany / | Mount GCS buckets as |
 : FUSE CSI        :                   : ReadOnlyMany    : volumes              :
-| Parallelstore   | Enabled           | ReadWriteMany   | High-performance     |
+| Managed Lustre  | Disabled (opt-in) | ReadWriteMany   | High-performance     |
 : CSI             :                   :                 : parallel file system :
 | Boot disk type  | `pd-balanced`     | N/A             | Node boot disks      |
 
@@ -53,7 +56,7 @@ GKE provides built-in StorageClasses:
 
 StorageClass   | Disk Type             | Use Case
 -------------- | --------------------- | ------------------------------
-`standard-rwo` | `pd-standard`         | Cost-effective, low IOPS
+`standard-rwo` | `pd-balanced`         | Balanced persistent disk (default)
 `premium-rwo`  | `pd-ssd`              | High IOPS, databases
 `standard-rwx` | Filestore (Basic HDD) | Shared NFS
 `premium-rwx`  | Filestore (Basic SSD) | Shared NFS, higher performance
@@ -136,7 +139,7 @@ spec:
 ```
 
 > Requires Workload Identity for the pod's service account to have
-> `storage.objectViewer` on the bucket.
+> `roles/storage.objectViewer` on the bucket.
 
 ## Volume Expansion
 

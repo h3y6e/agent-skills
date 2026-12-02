@@ -6,11 +6,12 @@ metadata:
     github-path: skills/cloud/google-cloud-storage-fuse
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
-    github-tree-sha: 6e81ef207197f70e5b8b825bfc1a7f4a95c99100
+    github-repo-id: "1197652028"
+    github-tree-sha: d31a40421b971e1c4e878a5e0367a96cd7ae4f2a
     publisher: google
     support_tier: primary
     tags: gcs, gcsfuse, fuse, mount, file-system
-    version: 1.0.3
+    version: 1.0.4
 name: google-cloud-storage-fuse
 ---
 # Cloud Storage FUSE

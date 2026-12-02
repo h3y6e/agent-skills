@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cicd-integration
     github-ref: refs/tags/v2.0.0
     github-repo: https://github.com/murphytrueman/design-system-ops
+    github-repo-id: "1177176514"
     github-tree-sha: add804647c1325dba7fbcb18a7284bc143a4500a
 name: cicd-integration
 references:

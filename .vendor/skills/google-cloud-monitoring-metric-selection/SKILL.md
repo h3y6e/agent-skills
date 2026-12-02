@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/cloud-monitoring-metric-selection
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 65f518e9b65c9bfe6a7df73b707184fe729e7485
     version: 1.0.2
 name: cloud-monitoring-metric-selection

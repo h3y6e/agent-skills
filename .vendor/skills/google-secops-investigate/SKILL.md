@@ -6,6 +6,7 @@ metadata:
     github-path: skills/cloud/secops-investigate
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 9d9600a948f04f3a0367b8ca1f096e9f3e8ab527
     status: published
     version: 1.1.3

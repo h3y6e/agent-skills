@@ -1,11 +1,11 @@
 ---
-description: Evaluate the reproducibility of technical articles. Dispatch a subagent to simulate a first-time reader reproducing the work locally and list missing information. Use as the final check on a draft before publication.
+description: Evaluate the reproducibility of technical articles. Dispatch a subagent to simulate a first-time reader reproducing the work locally and list missing information. Use as the final check on a draft before publication or to recheck a published article before responding to reader feedback.
 metadata:
     github-path: tech-article-reproducibility
-    github-pinned: main
-    github-ref: refs/heads/main
+    github-ref: refs/tags/waxa-v0.4.1
     github-repo: https://github.com/mizchi/skills
-    github-tree-sha: 0cb512e16384bc64c45ce554c96345258af07db9
+    github-repo-id: "1220092577"
+    github-tree-sha: d7cda51ccfce6cdc7bc19baceef4985d8e688406
 name: tech-article-reproducibility
 ---
 # Tech Article Reproducibility

@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/gke-ai-troubleshooting-node-unresponsive-timeout
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 079d6b63e356c9c72c18610d320091287d6021c8
     version: 1.0.1
 name: gke-ai-troubleshooting-node-unresponsive-timeout

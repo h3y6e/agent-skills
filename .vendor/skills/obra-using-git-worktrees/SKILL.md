@@ -2,8 +2,9 @@
 description: Use when starting feature work that needs isolation from current workspace or before executing implementation plans - ensures an isolated workspace exists via native tools or git worktree fallback
 metadata:
     github-path: skills/using-git-worktrees
-    github-ref: refs/tags/v6.2.0
+    github-ref: refs/tags/v7.0.2
     github-repo: https://github.com/obra/superpowers
+    github-repo-id: "1073224795"
     github-tree-sha: d2b8357b922667a091bfe967840abf5ae84ce99c
 name: using-git-worktrees
 ---

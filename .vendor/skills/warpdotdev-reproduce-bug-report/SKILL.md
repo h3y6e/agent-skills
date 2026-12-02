@@ -4,6 +4,7 @@ metadata:
     github-path: .agents/skills/reproduce-bug-report
     github-ref: refs/heads/main
     github-repo: https://github.com/warpdotdev/common-skills
+    github-repo-id: "1226053220"
     github-tree-sha: 3857228de929fa3ed232cefd942eae3dc292c5fd
 name: reproduce-bug-report
 ---

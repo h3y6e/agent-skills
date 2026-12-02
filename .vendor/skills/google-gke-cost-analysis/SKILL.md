@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/gke-cost-analysis
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 3530a2d084a87e6646a359538e957bad51a57e5e
     version: 1.0.1
 name: gke-cost-analysis

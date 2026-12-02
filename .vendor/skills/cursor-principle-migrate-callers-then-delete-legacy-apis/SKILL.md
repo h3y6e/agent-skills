@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/principle-migrate-callers-then-delete-legacy-apis
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: cf45195158110569ac6a97d0e8dbed04531373ed
 name: principle-migrate-callers-then-delete-legacy-apis
 ---

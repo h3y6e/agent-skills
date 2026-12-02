@@ -4,6 +4,7 @@ metadata:
     github-path: startup-design
     github-ref: refs/tags/v1.10.0
     github-repo: https://github.com/ferdinandobons/startup-skill
+    github-repo-id: "1174682625"
     github-tree-sha: 740ff2df2909b9c618abc23430725b02bb487a70
 name: startup-design
 ---

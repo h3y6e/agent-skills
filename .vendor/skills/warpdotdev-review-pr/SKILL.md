@@ -4,6 +4,7 @@ metadata:
     github-path: .agents/skills/review-pr
     github-ref: refs/heads/main
     github-repo: https://github.com/warpdotdev/common-skills
+    github-repo-id: "1226053220"
     github-tree-sha: ee744db4e23be67660abd81db265632ca67479b5
 name: review-pr
 ---

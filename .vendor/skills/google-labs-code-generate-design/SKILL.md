@@ -10,6 +10,7 @@ metadata:
     github-path: plugins/stitch-design/skills/generate-design
     github-ref: refs/tags/v1.0
     github-repo: https://github.com/google-labs-code/stitch-skills
+    github-repo-id: "1135847870"
     github-tree-sha: 3662e9fef29629d44a42bc176b8e762cb20966ad
 name: stitch::generate-design
 ---

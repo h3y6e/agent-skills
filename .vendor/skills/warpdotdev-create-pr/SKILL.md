@@ -4,6 +4,7 @@ metadata:
     github-path: .agents/skills/create-pr
     github-ref: refs/heads/main
     github-repo: https://github.com/warpdotdev/common-skills
+    github-repo-id: "1226053220"
     github-tree-sha: 2da7e09e545a77e18237fc5165d9ef48c87e344d
 name: create-pr
 ---

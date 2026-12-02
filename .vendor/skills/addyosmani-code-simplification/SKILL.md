@@ -1,10 +1,11 @@
 ---
-description: Simplifies code for clarity. Use when refactoring code for clarity without changing behavior. Use when code works but is harder to read, maintain, or extend than it should be. Use when reviewing code that has accumulated unnecessary complexity.
+description: Simplifies code for clarity. Use when refactoring code for clarity without changing behavior. Use when code works but is harder to read, maintain, or extend than it should be. Use when reviewing code that has accumulated unnecessary complexity. Use when asked to simplify, clean up, or reduce the nesting of a function or module that already works, even when the code is pasted inline and nothing else needs to change.
 metadata:
     github-path: skills/code-simplification
-    github-ref: refs/tags/0.6.2
+    github-ref: refs/tags/0.6.18
     github-repo: https://github.com/addyosmani/agent-skills
-    github-tree-sha: 15b6e21924188ee46402a8c91963162fd9056c7d
+    github-repo-id: "1158722119"
+    github-tree-sha: 957272f55c03d2aacd8292ee6ee8e74ea33692bb
 name: code-simplification
 ---
 # Code Simplification

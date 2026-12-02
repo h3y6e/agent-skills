@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/gke-golden-path
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 413b038241569c4065dcd6d04580cfba7b580ed8
     version: 1.1.1
 name: gke-golden-path

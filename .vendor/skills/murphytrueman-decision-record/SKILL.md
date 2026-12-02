@@ -5,6 +5,7 @@ metadata:
     github-path: skills/decision-record
     github-ref: refs/tags/v2.0.0
     github-repo: https://github.com/murphytrueman/design-system-ops
+    github-repo-id: "1177176514"
     github-tree-sha: 9dfafba076cab23e6c59aef70333a40d9a1b47a8
 name: decision-record
 references:

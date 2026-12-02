@@ -4,8 +4,9 @@ description: Discover existing cloud resources using Terraform Search queries an
 metadata:
     copyright: Copyright IBM Corp. 2026
     github-path: terraform/code-generation/skills/terraform-search-import
-    github-ref: refs/heads/main
+    github-ref: refs/tags/v1.0.0
     github-repo: https://github.com/hashicorp/agent-skills
+    github-repo-id: "1092101865"
     github-tree-sha: 1a09b6467ff7ccca097a8093e4415e3b65f37537
     version: 0.1.0
 name: terraform-search-import

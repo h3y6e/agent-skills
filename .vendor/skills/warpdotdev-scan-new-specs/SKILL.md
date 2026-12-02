@@ -4,6 +4,7 @@ metadata:
     github-path: .agents/skills/scan-new-specs
     github-ref: refs/heads/main
     github-repo: https://github.com/warpdotdev/common-skills
+    github-repo-id: "1226053220"
     github-tree-sha: c2cffdfccd0cf1c25880ee609033e754cf5567d3
 name: scan-new-specs
 ---

@@ -11,6 +11,7 @@ metadata:
     github-path: plugins/stitch-build/skills/remotion
     github-ref: refs/tags/v1.0
     github-repo: https://github.com/google-labs-code/stitch-skills
+    github-repo-id: "1135847870"
     github-tree-sha: 7699ad3c3e9d80f741b7e46e173f2237957517b0
 name: remotion
 ---

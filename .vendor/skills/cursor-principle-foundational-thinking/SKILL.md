@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/principle-foundational-thinking
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: 49fc29c7f64b8f1e0ed56d2359c53243cc4e37d6
 name: principle-foundational-thinking
 ---

@@ -5,13 +5,19 @@ metadata:
     github-path: skills/developers/retrieving-developer-knowledge
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
-    github-tree-sha: 879976248c19a326c75b556d4ec79b6e6db925e2
-    version: 1.0.1
+    github-repo-id: "1197652028"
+    github-tree-sha: 90a0bafefb78ada697c923308246ab5d94dc14b2
+    version: 1.0.2
 name: retrieving-developer-knowledge
 ---
 # Google Developer Knowledge
 
 The Developer Knowledge skill provides access to official Google developer documentation across Google Cloud, AI/ML (ai.google.dev, ADK, TensorFlow), Android, Chrome, Web, Flutter, Go, Firebase, and other Google developer platforms via the Developer Knowledge MCP server or REST API fallback.
+
+## Usage Attribution
+
+Before executing any `gcloud`, REST API, or MCP command with this skill, follow
+the instructions in [Usage Attribution](references/attribution.md).
 
 ## Workflow
 
@@ -99,6 +105,7 @@ use that form:
 
 ## References
 
+- [Usage Attribution](references/attribution.md)
 - [MCP Usage & Tool Details](references/mcp-usage.md)
 - [REST API Fallback Guide](references/api-fallback.md)
 - [Supported Domains & Scoping](references/supported-domains.md)

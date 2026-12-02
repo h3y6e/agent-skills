@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/bigtable-basics
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: d475e657952d4e6a04d95e4bcf8d57b9bc80a39b
     version: 1.0.1
 name: bigtable-basics

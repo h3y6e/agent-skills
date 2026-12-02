@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/bro
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: 53c3b2c5dc11fe0ee4156468da27505df9239dc6
 name: bro
 ---

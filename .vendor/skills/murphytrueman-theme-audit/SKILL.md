@@ -5,6 +5,7 @@ metadata:
     github-path: skills/theme-audit
     github-ref: refs/tags/v2.0.0
     github-repo: https://github.com/murphytrueman/design-system-ops
+    github-repo-id: "1177176514"
     github-tree-sha: 518da4343e2e77958798cd20a5842accce8b9e71
 name: theme-audit
 references:

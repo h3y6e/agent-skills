@@ -3,8 +3,9 @@ description: 'Turn the current conversation into a spec and publish it to the pr
 disable-model-invocation: true
 metadata:
     github-path: skills/engineering/to-spec
-    github-ref: refs/tags/v1.3.1
+    github-ref: refs/tags/v1.3.2
     github-repo: https://github.com/mattpocock/skills
+    github-repo-id: "1148788086"
     github-tree-sha: 136b9651747cfccbfbb7c50a6b0dfb757e7547d2
 name: to-spec
 ---

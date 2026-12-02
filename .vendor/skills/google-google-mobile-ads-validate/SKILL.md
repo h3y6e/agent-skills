@@ -5,8 +5,9 @@ metadata:
     github-path: skills/ads/google-mobile-ads-validate
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
-    github-tree-sha: 39d90a0ee088a5a098d088cf558a3143465471ad
-    version: 1.0.0
+    github-repo-id: "1197652028"
+    github-tree-sha: bad3bf4071fa9ff33946825e4924ee85c14908dc
+    version: 1.1.1
 name: google-mobile-ads-validate
 ---
 # Validate Google Mobile Ads SDK Integration

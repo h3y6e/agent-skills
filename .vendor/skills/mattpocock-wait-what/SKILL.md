@@ -3,8 +3,9 @@ description: 'Stop. That last message did not land: re-pitch it.'
 disable-model-invocation: true
 metadata:
     github-path: skills/productivity/wait-what
-    github-ref: refs/tags/v1.3.1
+    github-ref: refs/tags/v1.3.2
     github-repo: https://github.com/mattpocock/skills
+    github-repo-id: "1148788086"
     github-tree-sha: c8b050e6b8c711be1a9008ceacb2126914f0763e
 name: wait-what
 ---

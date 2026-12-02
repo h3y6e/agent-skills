@@ -14,6 +14,7 @@ metadata:
     github-path: skills/kamae
     github-ref: refs/tags/v1.4.0
     github-repo: https://github.com/iwasa-kosui/kamae-ts
+    github-repo-id: "1203343168"
     github-tree-sha: 8f461146029b214ceb0dbb00daa368364fbda10c
 name: kamae
 ---

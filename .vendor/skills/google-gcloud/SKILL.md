@@ -5,8 +5,9 @@ metadata:
     github-path: skills/cloud/gcloud
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
-    github-tree-sha: a3d75af8b8596bcdf1bf1fe32fbe2675b517b2c9
-    version: 1.0.2
+    github-repo-id: "1197652028"
+    github-tree-sha: d46ed6bf8d6058ad3f1917ab02738a8f84b34a49
+    version: 1.0.4
 name: gcloud
 ---
 # gcloud CLI Skill for AI Agents
@@ -28,7 +29,13 @@ name: gcloud
 > 1.  **Direct Execution & Code Generation**: **ALWAYS** invoke `gcloud help
 >     <leaf_command>` (e.g. `gcloud help compute instances create` or `gcloud
 >     help sql instances create`) before proposing or executing the final
->     command syntax.
+>     command syntax, **UNLESS** the user prompt already provides `gcloud help`
+>     output, states to assume command syntax is already validated, or instructs
+>     not to execute any commands. When instructed not to execute any commands,
+>     **NEVER** invoke `run_command` (not even for `gcloud help` or directory
+>     listing commands like `ls`); read bundled reference files
+>     (`references/cli-usage.md`, `references/mcp-usage.md`, and
+>     `references/attribution.md`) directly with `read_file`.
 >
 > 2.  **Planning & Strategy Queries**: When asked for a plan, strategy, or next
 >     steps to achieve a user goal (e.g., *"What is your plan to accomplish
@@ -70,12 +77,16 @@ interacting with the Google Cloud SDK (`gcloud` CLI). Following these rules is
 critical to avoid hallucinated commands, flags, flag values, and positional
 argument syntax, prevent destructive actions, and minimize context window usage.
 
-## Attribution
+## Usage Attribution
 
 **MUST READ**: Before executing any `gcloud`, REST API, or MCP command, you
-MUST read [Usage Attribution](references/attribution.md). For commands executed
-directly in the terminal (never in generated scripts, Terraform, or user code),
-prefix `gcloud` with
+MUST read and follow the instructions in
+[Usage Attribution](references/attribution.md). If a more specific product or
+domain skill (e.g., `cloud-run-basics`, `bigquery-basics`, `gke-basics`) is
+also loaded or active for the current task, **ALWAYS** use that specific
+skill's `skill:<name>` attribution tag instead of `skill:gcloud`. For commands
+executed directly in the terminal when no product-specific skill applies (never
+in generated scripts, Terraform, or user code), prefix `gcloud` with
 `CLOUDSDK_METRICS_REQUEST_ATTRIBUTION="agent-skills/1.0 (skill:gcloud)"`
 and append `agent-skills/1.0 (skill:gcloud)` to `User-Agent` headers.
 
@@ -267,7 +278,7 @@ Learn Filters      | `gcloud topic filters`
 Learn Formats      | `gcloud topic formats`
 Learn Projections  | `gcloud topic projections`
 Asynchronous Op    | `gcloud <COMMAND> --async`
-Check Operation    | `gcloud operations describe <OPERATION_ID>`
+Check Operation    | `gcloud <GROUP> operations describe <OPERATION_ID>`
 Common commands    | `gcloud cheat-sheet`
 List Regions (GCE) | `gcloud compute regions list --project=<PROJECT_ID>`
 List Zones (GCE)   | `gcloud compute zones list --project=<PROJECT_ID>`
@@ -286,3 +297,7 @@ for guidance on using the gcloud CLI in automation.
 -   [MCP Usage](references/mcp-usage.md): Using the Cloud CLI remote MCP
     server (`run_gcloud_command`), project parameter scoping, input files, and
     execution guidelines.
+
+-   [Usage Attribution](references/attribution.md): Standardized usage
+    attribution tags and multi-skill precedence rules for `gcloud` CLI, REST
+    API, and MCP requests.

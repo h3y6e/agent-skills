@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/alloydb-basics
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 666e04a085a06f8d2bd65fbc67b34a4f842be5b5
     version: 1.0.1
 name: alloydb-basics

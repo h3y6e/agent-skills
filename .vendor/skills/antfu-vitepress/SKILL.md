@@ -5,6 +5,7 @@ metadata:
     github-path: skills/vitepress
     github-ref: refs/heads/main
     github-repo: https://github.com/antfu/skills
+    github-repo-id: "1143952193"
     github-tree-sha: 28a2918d702b595e992442fef242d27c9704c38b
     source: Generated from https://github.com/vuejs/vitepress, scripts located at https://github.com/antfu/skills
     version: 2026.9.25

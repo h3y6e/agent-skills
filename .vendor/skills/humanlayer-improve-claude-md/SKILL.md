@@ -4,6 +4,7 @@ metadata:
     github-path: plugins/improve-claude-md/skills/improve-claude-md
     github-ref: refs/heads/main
     github-repo: https://github.com/humanlayer/skills
+    github-repo-id: "1184901356"
     github-tree-sha: 742389d936458a62c303c5625232038788a9588f
 name: improve-claude-md
 ---

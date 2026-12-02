@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/gke-custom-golden-image-discovery
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 0ab4232210442c01058f375e22b223b44159bee1
     version: 1.0.1
 name: gke-custom-golden-image-discovery

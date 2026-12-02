@@ -7,6 +7,7 @@ metadata:
     github-path: pstack/skills/poteto-mode
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: 959f29ba207dac9e9f733499a9cd88a9aa4dbae1
 name: poteto-mode
 ---

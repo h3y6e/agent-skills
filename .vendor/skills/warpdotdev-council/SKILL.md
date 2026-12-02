@@ -4,6 +4,7 @@ metadata:
     github-path: .agents/skills/council
     github-ref: refs/heads/main
     github-repo: https://github.com/warpdotdev/common-skills
+    github-repo-id: "1226053220"
     github-tree-sha: b0d73477a8a540d765e57a2440b05485b12a0cda
 name: council
 ---

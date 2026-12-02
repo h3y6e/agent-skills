@@ -5,6 +5,7 @@ metadata:
     github-path: skills/version-bump-advisor
     github-ref: refs/tags/v2.0.0
     github-repo: https://github.com/murphytrueman/design-system-ops
+    github-repo-id: "1177176514"
     github-tree-sha: 997e4732ec6f49db4d93bb42f656b3611e3877e5
 name: version-bump-advisor
 references:

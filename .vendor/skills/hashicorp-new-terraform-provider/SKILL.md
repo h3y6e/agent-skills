@@ -4,8 +4,9 @@ license: MPL-2.0
 metadata:
     copyright: Copyright IBM Corp. 2026
     github-path: terraform/provider-development/skills/new-terraform-provider
-    github-ref: refs/heads/main
+    github-ref: refs/tags/v1.0.0
     github-repo: https://github.com/hashicorp/agent-skills
+    github-repo-id: "1092101865"
     github-tree-sha: 7c74e390593beac2431648dbd88e599808062685
     version: 0.0.1
 name: new-terraform-provider

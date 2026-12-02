@@ -2,10 +2,10 @@
 description: Frontend Ops specialist perspective for the weekly review. Focuses on CI/CD, Scheduler, KPI ratchet, release process, Renovate / Dependabot health.
 metadata:
     github-path: frontend-ops-expert
-    github-pinned: main
-    github-ref: refs/heads/main
+    github-ref: refs/tags/waxa-v0.4.1
     github-repo: https://github.com/mizchi/skills
-    github-tree-sha: ef46f4b188c97982ee03cd696bdf661fb9a23eef
+    github-repo-id: "1220092577"
+    github-tree-sha: 3e496be6b279f1a6b8a1ea87f1a25b9f397b3b9d
 name: frontend-ops-expert
 ---
 # Perspective — Frontend Ops Expert
@@ -19,6 +19,8 @@ You are a frontend platform / ops specialist reviewing a codebase during the wee
 - **Dependabot / Renovate**: PR volume, merge latency, grouping strategy
 
 ## Procedure
+
+Collector reports use a versioned envelope: read values under `data`, inspect `status` and `issues`, and keep missing measurements distinct from zero. See the local collection contract.
 
 1. Read `<client-repo>/.frontend-review/report/latest/raw/ci.json`, `deps.json`, `triage.json`.
 2. Check `.github/workflows/` for scheduled workflows. Are they passing?
@@ -44,5 +46,4 @@ Keep under 200 lines.
 
 ## Reference
 
-- Checklist: `02-dependencies.md`, `09-ci-optimization.md`, `13-kpi-tracking.md`, `14-release-process.md`, `15-vrt.md`
-- Phase: `ongoing.md`
+Read the bundled [collection contract](references/collection-contract.md) for report schemas, standalone script paths, partial results and verification limits. The operational guidance above does not require an external checklist bundle.

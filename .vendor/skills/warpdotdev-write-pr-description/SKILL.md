@@ -4,6 +4,7 @@ metadata:
     github-path: .agents/skills/write-pr-description
     github-ref: refs/heads/main
     github-repo: https://github.com/warpdotdev/common-skills
+    github-repo-id: "1226053220"
     github-tree-sha: a13f8ec1e8f0697fe7836746e6b3b88b998b988a
 name: write-pr-description
 ---

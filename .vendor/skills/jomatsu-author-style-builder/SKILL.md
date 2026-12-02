@@ -6,6 +6,7 @@ metadata:
     github-path: skills/author-style-builder
     github-ref: refs/heads/main
     github-repo: https://github.com/jomatsu/doc-style-skill
+    github-repo-id: "1355716515"
     github-tree-sha: 6b0c90de984d9565d985618293193b1ea3a727de
 name: author-style-builder
 ---

@@ -5,6 +5,7 @@ metadata:
     github-path: skills/antfu
     github-ref: refs/heads/main
     github-repo: https://github.com/antfu/skills
+    github-repo-id: "1143952193"
     github-tree-sha: cff62cc00d1f24ecf24ed4bc2d8ddefe64008434
     version: 2026.09.30
 name: antfu

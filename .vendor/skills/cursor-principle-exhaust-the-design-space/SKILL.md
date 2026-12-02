@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/principle-exhaust-the-design-space
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: 3d93455dc2b3c0d9954e20384ed8569138bd1eb0
 name: principle-exhaust-the-design-space
 ---

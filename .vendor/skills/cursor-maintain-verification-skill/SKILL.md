@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/maintain-verification-skill
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: b6ce4dcdc378492f9acd55a4e56ae111204b4f11
 name: maintain-verification-skill
 ---

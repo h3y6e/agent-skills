@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/sharpen
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: 672ef555c7b4c24b4a5bd016647c5d836a1d6aa6
 name: sharpen
 ---

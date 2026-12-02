@@ -2,8 +2,9 @@
 description: Build Azure managed images and Azure Compute Gallery images with Packer. Use when creating custom images for Azure VMs.
 metadata:
     github-path: packer/builders/skills/azure-image-builder
-    github-ref: refs/heads/main
+    github-ref: refs/tags/v1.0.0
     github-repo: https://github.com/hashicorp/agent-skills
+    github-repo-id: "1092101865"
     github-tree-sha: 5dae54a6382f79b9bbd3fef863c51d20048033ad
 name: azure-image-builder
 ---

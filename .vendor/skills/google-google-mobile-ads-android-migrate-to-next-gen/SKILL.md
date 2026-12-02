@@ -5,6 +5,7 @@ metadata:
     github-path: skills/ads/google-mobile-ads-android-migrate-to-next-gen
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: a563459a389f6c595ebb9d1179f3755eb4ad2d4f
     version: 1.1.0
 name: google-mobile-ads-android-migrate-to-next-gen

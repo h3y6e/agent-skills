@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/gke-ai-troubleshooting-jobset-interruption
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: adfe352d67a8c6f034f9c70f222c3602108f892b
     version: 1.0.1
 name: gke-ai-troubleshooting-jobset-interruption

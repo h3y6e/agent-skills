@@ -4,6 +4,7 @@ metadata:
     github-path: startup-competitors
     github-ref: refs/tags/v1.10.0
     github-repo: https://github.com/ferdinandobons/startup-skill
+    github-repo-id: "1174682625"
     github-tree-sha: 4de0967edbf0cc292ab9a50e265ec347174a5261
 name: startup-competitors
 ---

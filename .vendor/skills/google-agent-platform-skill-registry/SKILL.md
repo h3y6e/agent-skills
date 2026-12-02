@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/agent-platform-skill-registry
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 7bb45151e40b635b68d3368b8ed5764ac9f834ba
     version: 1.0.1
 name: agent-platform-skill-registry

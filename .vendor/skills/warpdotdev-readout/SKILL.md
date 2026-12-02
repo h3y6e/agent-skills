@@ -4,6 +4,7 @@ metadata:
     github-path: .agents/skills/readout
     github-ref: refs/heads/main
     github-repo: https://github.com/warpdotdev/common-skills
+    github-repo-id: "1226053220"
     github-tree-sha: 586f0dc1033199b6ca01e39c52aaf83a62c606dd
 name: readout
 ---

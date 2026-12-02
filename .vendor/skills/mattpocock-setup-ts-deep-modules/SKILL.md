@@ -3,8 +3,9 @@ description: Wire dependency-cruiser into a TypeScript repo so each package is a
 disable-model-invocation: true
 metadata:
     github-path: skills/in-progress/setup-ts-deep-modules
-    github-ref: refs/tags/v1.3.1
+    github-ref: refs/tags/v1.3.2
     github-repo: https://github.com/mattpocock/skills
+    github-repo-id: "1148788086"
     github-tree-sha: b32508a8a7d62c07d32d7c5cff84d357719def7f
 name: setup-ts-deep-modules
 ---

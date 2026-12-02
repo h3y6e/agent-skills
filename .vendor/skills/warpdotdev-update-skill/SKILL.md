@@ -4,6 +4,7 @@ metadata:
     github-path: .agents/skills/update-skill
     github-ref: refs/heads/main
     github-repo: https://github.com/warpdotdev/common-skills
+    github-repo-id: "1226053220"
     github-tree-sha: 84f703bb1c52d3fb9697f3a570c54b5103a3fbf0
 name: update-skill
 ---

@@ -5,6 +5,7 @@ metadata:
     github-path: skills/change-communication
     github-ref: refs/tags/v2.0.0
     github-repo: https://github.com/murphytrueman/design-system-ops
+    github-repo-id: "1177176514"
     github-tree-sha: fa41ea5b3efc407ace1e7fd8c06dc4dc04fb5ba8
 name: change-communication
 references:

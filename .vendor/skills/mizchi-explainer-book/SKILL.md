@@ -4,6 +4,7 @@ metadata:
     github-path: skills/explainer-book
     github-ref: refs/heads/main
     github-repo: https://github.com/mizchi/explainer
+    github-repo-id: "1385775186"
     github-tree-sha: 6172aa34928cd15f66d110b2aa8b99dca12a008a
 name: explainer-book
 ---

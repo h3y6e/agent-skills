@@ -5,6 +5,7 @@ metadata:
     github-path: skills/adoption-report
     github-ref: refs/tags/v2.0.0
     github-repo: https://github.com/murphytrueman/design-system-ops
+    github-repo-id: "1177176514"
     github-tree-sha: 153ca53d4d13a2c147887b4fbe0946a5dc286288
 name: adoption-report
 references:

@@ -2,9 +2,10 @@
 description: Prepares production launches. Use when preparing to deploy to production, or when asking what needs to be in place before shipping. Use when you need a pre-launch checklist, when setting up monitoring, when planning a staged rollout, or when you need a rollback strategy.
 metadata:
     github-path: skills/shipping-and-launch
-    github-ref: refs/tags/0.6.13
+    github-ref: refs/tags/0.6.18
     github-repo: https://github.com/addyosmani/agent-skills
-    github-tree-sha: 566523b5f1b266856c7ba6a89fda272e5cebc4f9
+    github-repo-id: "1158722119"
+    github-tree-sha: 8b70593ab54e58b25c09130a5ba1e606cef7fd1b
 name: shipping-and-launch
 ---
 # Shipping and Launch
@@ -193,7 +194,7 @@ Client metrics:
 
 ```typescript
 // Set up error boundary with reporting
-class ErrorBoundary extends React.Component {
+class ErrorBoundary extends React.Component<React.PropsWithChildren> {
   state = { hasError: false };
 
   static getDerivedStateFromError() {
@@ -288,10 +289,10 @@ Every deployment needs a rollback plan before it happens:
 ```
 ## See Also
 
-- For the project-wide Definition of Done that every change must clear before this checklist, see `../../references/definition-of-done.md`
-- For security pre-launch checks, see `../../references/security-checklist.md`
-- For performance pre-launch checklist, see `../../references/performance-checklist.md`
-- For accessibility verification before launch, see `../../references/accessibility-checklist.md`
+- For the project-wide Definition of Done that every change must clear before this checklist, see `references/shared/definition-of-done.md`
+- For security pre-launch checks, see `references/shared/security-checklist.md`
+- For performance pre-launch checklist, see `references/shared/performance-checklist.md`
+- For accessibility verification before launch, see `references/shared/accessibility-checklist.md`
 - For the alerting rules and SLO-tied thresholds, see `observability-and-instrumentation`
 
 ## Common Rationalizations

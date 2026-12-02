@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/no-comments
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: 6708dc37f8e2695b0063a60e06dcdc451eed5355
 name: no-comments
 ---

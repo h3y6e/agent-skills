@@ -4,6 +4,7 @@ metadata:
     github-path: .agents/skills/suggestion-box
     github-ref: refs/heads/main
     github-repo: https://github.com/warpdotdev/common-skills
+    github-repo-id: "1226053220"
     github-tree-sha: b63c39b7ca78c370f7a4405f3dff6f554a4fc375
 name: suggestion-box
 ---

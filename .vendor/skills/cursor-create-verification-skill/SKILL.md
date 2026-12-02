@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/create-verification-skill
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: 5aa2dae2726d09d219397fbbedc1e9500a239d28
 name: create-verification-skill
 ---

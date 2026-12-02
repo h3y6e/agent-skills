@@ -10,6 +10,7 @@ metadata:
     github-path: plugins/stitch-design/skills/code-to-design
     github-ref: refs/tags/v1.0
     github-repo: https://github.com/google-labs-code/stitch-skills
+    github-repo-id: "1135847870"
     github-tree-sha: 784b67091821eabdda554a5d9fd33963299e55d3
 name: stitch::code-to-design
 ---

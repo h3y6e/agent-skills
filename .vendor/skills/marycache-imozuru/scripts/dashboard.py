@@ -27,7 +27,9 @@ import re
 import shutil
 import sys
 import tempfile
+import unicodedata
 from collections import Counter
+from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -127,12 +129,15 @@ def read(path: Path) -> str:
 
 
 def load_jsonl(path: Path) -> list[dict]:
+    """1行1件の記録を読む。読めない行と、オブジェクトでない行は飛ばす（1行の崩れで一覧ごと落とさない）"""
     rows = []
     for line in read(path).splitlines():
         try:
-            rows.append(json.loads(line))
+            row = json.loads(line)
         except ValueError:
             continue
+        if isinstance(row, dict):
+            rows.append(row)
     return rows
 
 
@@ -192,7 +197,8 @@ def source_hosts(map_text: str) -> list[str]:
 
 
 def topic_info(d: Path, runs: list[dict]) -> dict:
-    map_text, log_text = read(d / "map.md"), read(d / "log.md")
+    # NFD（e と結合アクセントの2文字）の形で記載された題名や読みも、一覧の検索の fold() が前提にする NFC（1文字）へそろえる
+    map_text, log_text = unicodedata.normalize("NFC", read(d / "map.md")), read(d / "log.md")
     info: dict = {"slug": d.name, "has_map": bool(map_text)}
     q = re.search(r"^問い[:：]\s*(.+)$", map_text, re.M)
     info["question"] = q.group(1).strip() if q else ""
@@ -366,6 +372,7 @@ def make_handler(root: Path, runs: list[dict], token: str):
     from urllib.parse import parse_qs, unquote
 
     extra_hosts = {h.strip().lower() for h in os.environ.get("IMOZURU_SERVE_HOSTS", "").split(",") if h.strip()}
+    sw = sw_js().encode()
 
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
@@ -386,6 +393,10 @@ def make_handler(root: Path, runs: list[dict], token: str):
             # アプリとして入れたときのアイコンも同じ。ブラウザは入れるときに cookie を付けずに取りに来ることがある
             if path in APP_ICONS and APP_ICONS[path].is_file():
                 return self.reply(200, "image/png", APP_ICONS[path].read_bytes())
+            # service worker も合言葉なしで返す。ホーム画面のアプリは cookie を分けて持ち、更新の取得に合言葉が付かないことがある。
+            # 中身は代わりの画面とその仕組みだけで、調査の題・中身・合言葉は含まない（sw_js）
+            if path == "/sw.js":
+                return self.reply(200, "text/javascript; charset=utf-8", sw)
             given = parse_qs(query).get("k", [""])[0]
             cookie = dict(c.strip().split("=", 1) for c in self.headers.get("Cookie", "").split(";") if "=" in c)
             # 非 ASCII の鍵も認証失敗として返し、比較の例外で接続を落とさない（2026-10-22 脆弱性レビュー）
@@ -461,10 +472,47 @@ def serve(root: Path, runs: list[dict], port: int) -> int:
     return 0
 
 
+def started_at(d: Path) -> float:
+    """調査を始めた時刻の目安。取得の記録（fetch-log.jsonl）の時刻と、sources/ で一番古いファイル（最初に保存した原文）の
+    早いほう。どちらも無ければ map.md・log.md の古いほう。リンクはたどらない。何も無ければ 0。
+    ファイルの時刻は clone やコピーで新しくなるだけなので、早いほうを取れば記録の時刻が勝つ。
+    2.2.0 より前の記録には時刻が無く、2.1.0 で始めて続きを取った調査はファイルの時刻のほうが早い"""
+    logged = [t for f in load_jsonl(d / "fetch-log.jsonl") if (t := _epoch(f.get("at"))) is not None]
+    times = []
+    try:
+        with os.scandir(d / "sources") as it:
+            times = [e.stat(follow_symlinks=False).st_mtime for e in it if e.is_file(follow_symlinks=False)]
+    except OSError:
+        pass
+    times += logged
+    if not times:
+        for name in ("map.md", "log.md"):
+            try:
+                st = (d / name).lstat()
+            except OSError:
+                continue
+            if not (d / name).is_symlink():
+                times.append(st.st_mtime)
+    return min(times, default=0.0)
+
+
+def _epoch(at: object) -> float | None:
+    """取得の記録の時刻（ISO 8601）を秒にする。読めなければ None"""
+    if not isinstance(at, str):
+        return None
+    try:
+        return datetime.fromisoformat(at).timestamp()
+    except ValueError:
+        return None
+
+
 def collect(root: Path, runs: list[dict]) -> list[dict]:
     topics = [topic_info(d, runs) for d in sorted(root.iterdir())
               if not d.is_symlink() and d.is_dir() and SLUG.fullmatch(d.name)]
-    return sorted(topics, key=lambda t: (t["date"] or "0000", t["slug"]), reverse=True)
+    # 日付は日までしか無い。同じ日に始めた調査は、始めた時刻の新しい順に並べる
+    # （前は slug の逆順で、新しい調査が下に来ることがあった・2026-10-28 かしぇ）
+    started = {t["slug"]: started_at(root / t["slug"]) for t in topics}
+    return sorted(topics, key=lambda t: (t["date"] or "0000", started[t["slug"]], t["slug"]), reverse=True)
 
 
 def main() -> int:
@@ -810,6 +858,35 @@ body.dragging .dochud{transition:none}
  .docview iframe{position:absolute;left:0;right:0;top:calc(max(10px,env(safe-area-inset-top,0px)) + 51px);
   height:calc(100% - max(10px,env(safe-area-inset-top,0px)) - 51px)}}
 @media (min-width:761px){body.doc main{padding:0;height:100vh;overflow:hidden}body.doc .view{max-width:none}.docview iframe{height:100vh}}
+/* 文書の待ちと失敗の札（2026-10-25 かしぇ「詳細レポートとかで白い画面になるときに　読み込み中なのか　それとも鯖が立ってないのか判別つかない」）。
+   止まったサーバーの手前の Tailscale は 502 を中身なしで返し、枠は読み込み中と同じく白いままだった。
+   枠の真ん中に詳細の札と同じ象牙の紙を1枚置き、待ちの文と、失敗したら理由と次の行動を出す。待ちと失敗の間は枠を透かし、
+   前の文書や白い失敗の画面を見せない。札の位置は枠と同じで、スマホは頭の帯の下から（上の .docview iframe と同じ式） */
+.docview iframe{transition:opacity .2s}
+.docview.pend iframe,.docview.fail iframe{opacity:0}
+.docwait{position:absolute;inset:0;z-index:1;display:grid;place-items:center;padding:16px;pointer-events:none}
+.docwait[hidden]{display:none}
+@media (min-width:761px){.docview{position:relative}}
+@media (max-width:760px){.docwait{top:calc(max(10px,env(safe-area-inset-top,0px)) + 51px)}}
+.docwait .in{pointer-events:auto;width:min(26rem,100%);padding:20px 22px 18px;border-radius:3px;background-color:var(--ivory);background-image:@@PAPER@@;
+ color:var(--ivory-ink);box-shadow:0 0 0 1px var(--ivory-line),0 16px 32px -14px color-mix(in oklch,var(--umbra) 85%,transparent);
+ animation:docwait-in .3s cubic-bezier(.2,.8,.2,1);word-break:auto-phrase;line-break:strict}
+@keyframes docwait-in{from{opacity:0;transform:translateY(6px)}}
+.docwait .nm{margin:0 0 2px;font-size:.8rem;line-height:1.6;color:var(--ivory-sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.docwait h2{margin:0;font:600 1.05rem/1.5 var(--head),serif;letter-spacing:.04em}
+.docwait .lead{margin:6px 0 0;font-size:.86rem;line-height:1.7;color:var(--ivory-sub);text-wrap:pretty}
+.docwait .lead:empty{display:none}
+/* 待ちの線。長さの分からない待ちなので、墨の短い線が罫の上を左から右へ流れる（parts/loader.md の線形の indeterminate）。
+   落ち着いた画面なので、点滅や回転にせず、1.6秒のゆっくりした出入りの曲線で流す */
+.docwait .bar{position:relative;display:block;height:2px;margin-top:14px;overflow:hidden;background:var(--ivory-line)}
+.docwait .bar::before{content:"";position:absolute;top:0;bottom:0;left:0;width:32%;background:var(--ivory-ink);animation:docwait-bar 1.6s cubic-bezier(.45,0,.55,1) infinite}
+/* 線の幅（32%）の何倍動かせば罫の端から端まで渡るか: 100% ÷ 32% = 312.5% */
+@keyframes docwait-bar{from{transform:translateX(-100%)}to{transform:translateX(312.5%)}}
+.docwait .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+/* 上の display の指定は .docwait [hidden] と同じ強さで後ろにあり、hidden を付けても線とボタンが残った。強い指定で隠す */
+.docwait .bar[hidden],.docwait .acts[hidden]{display:none}
+/* 動きを減らす設定では、線を真ん中で止める。待ちであることは文で分かる */
+@media (prefers-reduced-motion:reduce){.docview iframe{transition:none}.docwait .in{animation:none}.docwait .bar::before{animation:none;left:34%}}
 /* 項目ごとに下へ細い罫を引いて、行の区切りを見せる（2026-10-22 かしぇ「区分けとかなく並べられてて読みづらい」）。
    罫が項目名と値の間で切れないよう、列の隙間は 0 にして項目名の右の余白で空ける */
 dl.facts{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr);gap:0;margin:8px 0}
@@ -1180,7 +1257,7 @@ body.dragging .docprint{transition:none}
    （2026-10-25 かしぇ「pdf印刷の時　文字以外の余計な要素がついてくる」） */
 @media print{
  html,body,main{background:none!important}
- .side,header,.tools,.inst-bar,.imz-hud,body.doc .dochud,body.doc .docprint,.ptr,.grip,.shade,.frame,.pager{display:none!important}
+ .side,header,.tools,.inst-bar,.docwait,.imz-hud,body.doc .dochud,body.doc .docprint,.ptr,.grip,.shade,.frame,.pager{display:none!important}
  .layout{display:block!important}
  body.doc main{height:auto!important;overflow:visible!important;padding:0!important}
 }
@@ -1234,6 +1311,21 @@ header .menu{background:var(--card2);border-color:var(--line)}
 CSS = CSS.replace("@@DASH_VARS@@", palette.css_vars(palette.DASH))
 CSS += CORK_CSS
 CSS = CSS.replace("@@PAPER@@", texture_url("paper"))
+
+# 文書の待ちと失敗の札の文（見出し・説明）。wait の見出しは文書の名前の後ろに付ける。
+# サーバーに届かないときに service worker が返す代わりの画面（offline_html）も、down・local・nonet の文をここから取る
+DOC_STATES = {
+    "wait": ["を読み込んでいます", ""],
+    "check": ["確かめています", "文書を開けなかったので、サーバーの様子を確かめています。"],
+    "slow": ["時間がかかっています", "PC のサーバーからの返事を待っています。止まっていないかも確かめています。"],
+    "alive": ["まだ読み込んでいます", "サーバーは動いています。大きな文書は時間がかかります。"],
+    "down": ["サーバーが止まっています", "PC には届きましたが、ダッシュボードのサーバー（dashboard.py --serve）が動いていません。起動してから、もう一度読み込んでください。"],
+    "local": ["サーバーが止まっています", "この PC のサーバー（dashboard.py --serve）が動いていません。起動してから、もう一度読み込んでください。"],
+    "nonet": ["PC に届きません", "PC が起動しているか、この端末から PC へつながっているか（Tailscale など）を確かめてから、もう一度読み込んでください。"],
+    "forbidden": ["合言葉を確かめられません", "起動したときに表示された、合言葉つきの URL で開き直してください。"],
+    "missing": ["この文書は見つかりません", "調査のフォルダから消えたか、名前が変わった可能性があります。ページを読み込み直すと、一覧が今の中身に変わります。"],
+    "other": ["文書を読み込めませんでした", "もう一度読み込んでください。"],
+}
 
 
 # 一覧の開閉。広い画面は一覧の右端のつまみをドラッグして幅を変える・畳む（押すだけでも開閉）。
@@ -1293,6 +1385,48 @@ function enter(){if(!RM&&vw.animate)vw.animate([{opacity:0,transform:'translateY
 // 開ける文書は、詳細の札の文書のボタン（data-doc）に在るものだけ。窓口（http）のときは ?embed=1 で戻るボタンを外してもらう
 // 枠の中身を差し替えるときは location.replace で読む。src を書き換えると履歴が1つ積まれ、端末の戻るで枠の中だけが戻った
 var dv=document.getElementById('docview'),fr=dv.querySelector('iframe'),cur='';
+// 文書の待ちと失敗の札。枠が白いままだと、読み込み中とサーバーの停止が見分けられなかった（2026-10-25）。
+// 0.8秒たっても読み終わらなければ待ちの札を出す（1秒未満の待ちに表示は要らない・design-library animations/loading-family.md）。
+// 読み終わったら枠の中身を見て、HTML の文書が入っていなければ失敗とする。窓口の 403・404 は文字だけのページ、
+// 手前の Tailscale は止まったサーバーの代わりに中身の無い 502、つながらなければブラウザの失敗の画面で、どれも文書ではない。
+// 理由は同じ URL を問い合わせ直して状態の番号で分ける。WebKit はつながらなかった枠に load を出さず、待ちの札のまま止まったので、
+// 3秒たっても読み終わらなければ窓口の manifest に黙って問い合わせ、届かなければその時点で失敗の札にする（動いていれば文は替えない）。
+// 10秒たっても読み終わらなければ文を替えて、もう一度確かめる（10秒を超える待ちは様子を伝える・同じ loading-family.md の Nielsen 1993）。
+// 問い合わせは窓口（--serve）で開いたときだけ行う。
+// 束をほかの置き場に載せたページでは CSP が問い合わせを止めるので、理由を分けずに読み直しだけを出す
+var dw=document.getElementById('docwait'),dwn=dw.querySelector('.nm'),dwh=dw.querySelector('h2'),dwl=dw.querySelector('.lead'),
+dwb=dw.querySelector('.bar'),dwa=dw.querySelector('.acts'),dwr=dwa.querySelector('button'),
+dwweb=location.protocol.indexOf('http')===0,dwprb=dwweb&&!!document.querySelector('link[rel=manifest]'),
+dwloc=['127.0.0.1','localhost','[::1]'].indexOf(location.hostname)>=0,dwq=0,dwp=false,dwf=false,dwt1=0,dwt2=0,dwt3=0,dwlb='',
+DWM=@@DOC_STATES@@;
+function dwset(k){var x=DWM[k],busy=k==='wait'||k==='check'||k==='slow'||k==='alive';dwh.textContent=k==='wait'?dwlb+x[0]:x[0];dwl.textContent=x[1];
+dwb.hidden=!busy;dwa.hidden=k==='wait'||k==='check';dwr.textContent=k==='missing'?'ページを読み込み直す':'もう一度読み込む';dwr.setAttribute('data-k',k);dw.hidden=false}
+function dwstop(){clearTimeout(dwt1);clearTimeout(dwt2);clearTimeout(dwt3)}
+function dwfail(k){dwstop();dwf=true;dv.classList.remove('pend');dv.classList.add('fail');dwset(k)}
+// 問い合わせの答えを理由に直す。0 は届かなかった（つながらない・6秒で打ち切り）。
+// mode は、fail＝文書が開けなかったあと、quiet・slow＝読み込み中の確かめ。読み込み中に動いていると分かったら、
+// quiet は何もせず、slow は文だけ替える。確かめている間に文書が読み終わっていたら何もしない
+function dwask(q,url,mode){var c=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(c)c.abort()},6000);
+fetch(url,{cache:'no-store',credentials:'same-origin',signal:c?c.signal:undefined}).then(function(r){return r.status},function(){return 0}).then(function(st){clearTimeout(tm);
+if(q!==dwq||mode!=='fail'&&(!dwp||dwf))return;
+var k=st===0?(dwloc?'local':'nonet'):st===403?'forbidden':st===404?'missing':st>=500?'down':mode==='fail'?'other':'alive';
+if(k!=='alive')dwfail(k);else if(mode==='slow')dwset(k)})}
+function dwgo(u,doc){var a=document.querySelector('a[data-doc="'+CSS.escape(doc)+'"]'),t=document.getElementById('t-'+doc.split('/')[0]),h=t&&t.querySelector('h2'),q=++dwq;
+dwlb=a?a.textContent:'文書';dwn.textContent=h?h.textContent:'';
+dwstop();dwp=true;dwf=false;dw.hidden=true;dv.classList.remove('fail');dv.classList.add('pend');
+dwt1=setTimeout(function(){if(q===dwq&&dwp)dwset('wait')},800);
+dwt3=setTimeout(function(){if(q===dwq&&dwp&&dwprb)dwask(q,'manifest.webmanifest','quiet')},3000);
+dwt2=setTimeout(function(){if(q!==dwq||!dwp||dwf)return;dwset('slow');if(dwprb)dwask(q,'manifest.webmanifest','slow')},10000);
+try{if(cur)fr.contentWindow.location.replace(u);else fr.src=u}catch(x){fr.src=u}cur=u}
+// Safari は枠を置いたときの about:blank でも load を出すので、読み込みを頼んだあと（dwp）だけ見る。
+// ファイルを直接開いたページは枠の中を読めないので、読み終わったら成功とする
+fr.addEventListener('load',function(){if(!dwp)return;dwp=false;var d=null,q=dwq;try{d=fr.contentDocument}catch(x){}
+if(!dwweb||d&&d.contentType==='text/html'&&d.body&&d.body.firstElementChild){dwstop();dwf=false;dv.classList.remove('pend','fail');dw.hidden=true;return}
+if(!dwprb){dwfail('other');return}
+dwstop();if(!dw.hidden)dwset('check');else dwt1=setTimeout(function(){if(q===dwq&&!dwf)dwset('check')},400);dwask(q,cur,'fail')});
+// 読み直しは同じ URL でも頼み直す（show は同じ文書なら何もしないので、ここから直接呼ぶ）
+dwr.addEventListener('click',function(){if(dwr.getAttribute('data-k')==='missing'){location.reload();return}
+dwgo(cur,decodeURIComponent(location.hash.slice(5)))});
 // ページの中を移るリンク（調査・ヘルプ・ホーム・文書）は、行き先を data-href へ移して href を外す。href があると、
 // マウスを乗せたときにブラウザが左下に行き先を出し、そこに合言葉つきの URL も見えた（2026-10-22 かしぇ「offれない？」）。
 // スクリプトが動かないときは href のまま普通のリンクとして動く。外したリンクはキーボードで選べるよう tabindex を付ける
@@ -1305,7 +1439,8 @@ else el=h.length>1&&document.getElementById(decodeURIComponent(h.slice(1)));
 document.querySelectorAll('.topic.on').forEach(function(t){if(t!==el)t.classList.remove('on')});if(el&&el.classList.contains('topic'))el.classList.add('on');
 dv.classList.toggle('on',!!doc);b.classList.toggle('doc',!!doc);
 if(doc)document.querySelector('.dochud').setAttribute('data-href','#t-'+doc.split('/')[0]);
-if(doc){var u=doc+(location.protocol.indexOf('http')===0?'?embed=1':'');if(u!==cur){try{if(cur)fr.contentWindow.location.replace(u);else fr.src=u}catch(x){fr.src=u}cur=u}}}
+// 失敗した文書は、もう一度開いたときに頼み直す
+if(doc){var u=doc+(dwweb?'?embed=1':'');if(u!==cur||dwf)dwgo(u,doc)}}
 b.classList.add('js');show();
 function swap(hash,after){var apply=function(){if(location.hash!==hash){ours=true;location.hash=hash}show();top0();marks();if(after)after();enter()};
 if(RM||!vw.animate){apply();return}if(busy)busy.cancel();
@@ -1398,9 +1533,13 @@ an.onfinish=function(){if(dt.classList.contains('closing')){dt.open=false;dt.cla
 // 根拠は ~/research/ja-incremental-search（2026-10-22）。1ページの件数は決めず、一覧の高さに収まるまで項目の実際の高さを積んで区切る
 var as=s.querySelector('aside'),ol=as.querySelector('ol'),fi=document.getElementById('find'),fl=fi.parentNode,
 none=as.querySelector('.find-none'),live=document.getElementById('find-n'),pgs=[].slice.call(document.querySelectorAll('.pager'));
-// 文字の畳み方。大文字小文字・カタカナとひらがな・全角と半角の英数を同じにする。1文字を1文字に直すので、当たった位置がそのまま元の文の位置になる
-function fold(v){v=String(v).toLowerCase();var o='';for(var i=0;i<v.length;i++){var c=v.charCodeAt(i);
-if(c>=0x30a1&&c<=0x30f6)c-=0x60;else if(c>=0xff01&&c<=0xff5e)c-=0xfee0;o+=String.fromCharCode(c)}return o}
+// 文字の畳み方。大文字小文字・カタカナとひらがな・全角と半角の英数・欧文のアクセント（é→e・ü→u・ñ→n）を同じにする。元の文を1コード単位ずつ見て1文字を必ず1文字に直す（İ のように小文字化で2文字になるものも1文字にする）ため、当たった位置がそのまま元の文の位置になる
+// アクセントは1文字ずつ NFD に分けて結合アクセント（U+0300〜036F）だけを外す。外した結果が1文字にならないもの（濁点・半濁点つきのかな、ハングルの音節）は元のまま残す
+function fold(v){var s=String(v),o='';for(var i=0;i<s.length;i++){var ch=s.charAt(i),c=s.charCodeAt(i),l,d;
+if(c>=0x30a1&&c<=0x30f6){o+=String.fromCharCode(c-0x60);continue}
+if(c>=0xff01&&c<=0xff5e){o+=String.fromCharCode(c-0xfee0).toLowerCase();continue}
+l=ch.toLowerCase();d=l.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');
+o+=d.length===1?d:(l.length===1?l:ch)}return o}
 // ローマ字の表。ヘボン式・訓令式・IME の打ち方（Google 日本語入力・MS-IME）を同じかなへ寄せる（Migemo もヘボン式と訓令式の両方を展開する）
 var RK={};("a:あ i:い u:う e:え o:お ka:か ki:き ku:く ke:け ko:こ ca:か cu:く co:こ sa:さ si:し shi:し su:す se:せ so:そ ta:た ti:ち chi:ち tu:つ tsu:つ te:て to:と "+
 "na:な ni:に nu:ぬ ne:ね no:の ha:は hi:ひ hu:ふ fu:ふ he:へ ho:ほ ma:ま mi:み mu:む me:め mo:も ya:や yu:ゆ yo:よ ra:ら ri:り ru:る re:れ ro:ろ "+
@@ -1512,7 +1651,7 @@ addEventListener('hashchange',follow);
 filter();paginate(current());
 if(window.ResizeObserver)new ResizeObserver(function(){var k=current()||(pages[pi]||[])[0];paginate(k)}).observe(as);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){paginate(current()||(pages[pi]||[])[0])});
-})();"""
+})();""".replace("@@DOC_STATES@@", json.dumps(DOC_STATES, ensure_ascii=False))
 
 # アプリとして入れる・感想と要望を送る・文書を PDF で保存する（2026-10-25 かしぇ）。SIDE_JS とは別に置き、同じくハッシュで許す
 FEATURE_JS = r"""(function(){var b=document.body,RM=matchMedia('(prefers-reduced-motion:reduce)');
@@ -1531,12 +1670,19 @@ d.addEventListener('close',function(){var f=d._from;d._from=null;if(f&&f.focus)f
 d.addEventListener('click',function(e){if(e.target!==d)return;var r=d.getBoundingClientRect();
 if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeD(d)});
 d.querySelectorAll('[data-close]').forEach(function(x){x.addEventListener('click',function(){closeD(d)})})});
+// 窓口（--serve）で開いたときだけ service worker を入れる。次からはサーバーに届かないとき、白い画面の代わりに理由の札を出す（sw_js）。
+// ファイルや束のページには manifest が無いので入れない。入れられなくても本体は動くので、失敗は黙って捨てる
+if(document.querySelector('link[rel=manifest]')&&navigator.serviceWorker)navigator.serviceWorker.register('sw.js').catch(function(){});
 // アプリとして入れる。窓口（http・https）で開いていて、まだアプリとして開いていないときだけ出す。ファイルを直接開いたページは入れられない
 var ib=document.getElementById('inst'),bar=document.getElementById('inst-bar'),idl=document.getElementById('inst-dlg'),K='imozuru-install',ev=null,
 web=/^https?:$/.test(location.protocol),ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),
 plat=ios?'ios':/Android/.test(ua)?'android':/Firefox\//.test(ua)?'firefox':(/Safari\//.test(ua)&&!/Chrome\/|Chromium|Edg\//.test(ua))?'safari':'chromium';
+// アプリの窓は body.app（standalone）に加えて minimal-ui も見る。manifest が無いうちに Edge の「このサイトをアプリとしてインストール」で入れた窓は
+// minimal-ui で開き、standalone だけを見ると窓の中に入れる案内が残った（2026-10-25・Edge の記録の effective_display_mode が 2）。
+// body.app はホーム画面の見た目にも使うので広げない。fullscreen は F11 の全画面のタブにも当たりうるので入れない
+var inapp=b.classList.contains('app')||matchMedia('(display-mode: minimal-ui)').matches;
 function gone(){ib.hidden=true;bar.hidden=true}
-if(!web||b.classList.contains('app'))gone();
+if(!web||inapp)gone();
 else{ib.hidden=false;idl.querySelectorAll('[data-plat]').forEach(function(p){p.hidden=p.getAttribute('data-plat')!==plat});
 var seen=null;try{seen=localStorage.getItem(K)}catch(x){}
 if(!seen)setTimeout(function(){bar.hidden=false;rise(bar,false)},1200)}
@@ -1567,6 +1713,91 @@ var op=[];d.querySelectorAll('details.s:not([open]),details.ans:not([open])').fo
 w.addEventListener('afterprint',function(){op.forEach(function(x){x.open=false})},{once:true});
 w.focus();w.print()});
 })();""".replace("@@PRINT_CSS@@", json.dumps(skin.PRINT_CSS))
+
+# サーバーに届かないとき、service worker（sw_js）が本体の代わりに返す1枚（2026-10-25 かしぇ「止まっているときの代わりの画面を端末に置いておく仕組み　ほしいね」）。
+# 起動したときにサーバーが止まっていると、手前の Tailscale が中身の無い 502 を返し、本体ごと白い画面になった。
+# 見た目は文書の札と同じ象牙の紙をコルク板に1枚置く。5秒ごとに窓口の manifest へ問い合わせ、返事があれば読み直す
+# （かしぇが「自動でつなぎ直す」を選んだ）。service worker は合言葉なしで配るので、調査の題・中身・合言葉は入れない
+OFFLINE_JS = ("(function(){var b=document.querySelector('.acts button'),busy=false;"
+              "b.addEventListener('click',function(){location.reload()});"
+              # 眠っている PC は接続を拒まず黙るので、1回の問い合わせは4秒で打ち切り、重ねて出さない。
+              # 問い合わせ先は service worker の置き場所（data-scope）の下。文書のページ（/調査/digest.html）で出たときも窓口の manifest を見る
+              "function check(){if(busy)return;busy=true;var c=window.AbortController?new AbortController():null,"
+              "t=setTimeout(function(){if(c)c.abort()},4000);"
+              "fetch(document.body.getAttribute('data-scope')+'manifest.webmanifest',{cache:'no-store',credentials:'same-origin',signal:c?c.signal:undefined})"
+              ".then(function(r){if(r.status<500)location.reload()},function(){}).then(function(){clearTimeout(t);busy=false})}"
+              "setInterval(check,5000)})();")
+
+
+def offline_html() -> str:
+    """代わりの画面。見出しと説明は @@H@@・@@LEAD@@、窓口の置き場所は @@SCOPE@@ のまま返し、service worker が入れる"""
+    js_hash = "'sha256-" + base64.b64encode(hashlib.sha256(OFFLINE_JS.encode()).digest()).decode() + "'"
+    csp = ("default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; "
+           f"img-src data:; connect-src 'self'; script-src {js_hash}")
+    css = (f':root{{{palette.css_vars(palette.DASH)}--head:{THEME["head"]},"Hiragino Mincho ProN","Yu Mincho",serif;'
+           '--serif:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;color-scheme:dark}'
+           "*{box-sizing:border-box}html,body{margin:0}"
+           "body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;"
+           "padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));"
+           f"background-color:var(--cork);background-image:{texture_url('cork')};background-size:240px 240px;font-family:var(--serif);color:var(--ivory-ink)}}"
+           # 札は本体の .docwait .in と同じ紙・影・入りの動き
+           f".in{{width:min(26rem,100%);padding:22px 22px 18px;border-radius:3px;background-color:var(--ivory);background-image:{texture_url('paper')};"
+           "box-shadow:0 0 0 1px var(--ivory-line),0 16px 32px -14px color-mix(in oklch,var(--umbra) 85%,transparent);"
+           # 文節で折る指定（auto-phrase）は Safari に無いので、長音や小書きのかなを行頭に置かない指定（strict）も付ける
+           "animation:in .3s cubic-bezier(.2,.8,.2,1);word-break:auto-phrase;line-break:strict}"
+           "@keyframes in{from{opacity:0;transform:translateY(6px)}}"
+           ".nm{margin:0 0 2px;font-size:.8rem;line-height:1.6;color:var(--ivory-sub)}"
+           "h1{margin:0;font:600 1.15rem/1.5 var(--head);letter-spacing:.04em}"
+           # 最後の行に「い。」だけが残る折り返しを避ける（WebKit の幅 390 で出た）
+           ".lead{margin:6px 0 0;font-size:.88rem;line-height:1.7;color:var(--ivory-sub);text-wrap:pretty}"
+           ".bar{position:relative;display:block;height:2px;margin-top:14px;overflow:hidden;background:var(--ivory-line)}"
+           ".bar::before{content:\"\";position:absolute;top:0;bottom:0;left:0;width:32%;background:var(--ivory-ink);animation:bar 1.6s cubic-bezier(.45,0,.55,1) infinite}"
+           "@keyframes bar{from{transform:translateX(-100%)}to{transform:translateX(312.5%)}}"
+           ".poll{margin:10px 0 0;font-size:.8rem;line-height:1.6;color:var(--ivory-sub)}"
+           ".acts{margin-top:16px}"
+           ".btn{min-height:40px;padding:0 18px;border-radius:99px;border:1px solid var(--side-bg);background:var(--side-bg);color:var(--ivory);"
+           "font:600 .92rem/1 var(--head);letter-spacing:.06em;cursor:pointer;transition:transform .15s}"
+           ".btn:active{transform:scale(.96)}.btn:focus-visible{outline:2px solid var(--beni);outline-offset:2px}"
+           "@media (prefers-reduced-motion:reduce){.in{animation:none}.bar::before{animation:none;left:34%}.btn{transition:none}}")
+    return (f'<!doctype html>\n<html lang="ja"><head><meta charset="utf-8">'
+            f'<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
+            f'<meta http-equiv="Content-Security-Policy" content="{csp}">\n'
+            f'<title>imozuru 調査記録</title>{skin.HEAD_META}'
+            f'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&family={THEME["font"]}&display=swap">'
+            f'<style>{css}</style></head>\n<body data-scope="@@SCOPE@@">'
+            '<div class="in" role="status"><p class="nm">imozuru 調査記録</p><h1>@@H@@</h1><p class="lead">@@LEAD@@</p>'
+            '<span class="bar" aria-hidden="true"></span><p class="poll">5秒ごとに確かめています。戻ったら自動で開きます。</p>'
+            '<div class="acts"><button class="btn" type="button">もう一度読み込む</button></div></div>'
+            f"<script>{OFFLINE_JS}</script></body></html>\n")
+
+
+# 窓口が /sw.js で配る service worker。サーバーに届かないときだけ、最上位の画面に代わりの画面（offline_html）を返す
+SW_JS = r"""// imozuru の調査記録の service worker。サーバーに届かないときだけ、本体の代わりの画面を返す。
+// 調査のページは端末に置かない（窓口は no-store で返し、ここでも保存しない）。代わりの画面はこのファイルの中に持つので、
+// 入れるときに取りに行くものは無い（ホーム画面のアプリは cookie を分けて持ち、合言葉の要る取得が通らないことがある）
+var PAGE=@@PAGE@@,STATES=@@STATES@@,LOCAL=['127.0.0.1','localhost','[::1]'];
+self.addEventListener('install',function(){self.skipWaiting()});
+self.addEventListener('activate',function(e){e.waitUntil(self.clients.claim())});
+// 横取りするのは最上位の画面の読み込みだけ。枠（iframe）の文書は本体の札が見分けるので、ここで代わりの画面を返すと
+// 札が「文書が読めた」と取り違える。問い合わせ（manifest）・書体・アイコンは素通りさせる
+self.addEventListener('fetch',function(e){var r=e.request;if(r.mode!=='navigate'||r.destination!=='document')return;e.respondWith(load(r))});
+// 10秒たっても応答の頭が来なければ届かないとみなす（眠っている PC は接続を拒まず黙る）。応答の頭は中身より先に来るので、
+// 窓口が動いていれば大きいページでも10秒はかからない。502・503・504 は手前の中継（Tailscale）がサーバーに届かなかった答え
+function load(r){var t,late=new Promise(function(res){t=setTimeout(function(){res(null)},10000)});
+return Promise.race([fetch(r).catch(function(){return null}),late]).then(function(x){clearTimeout(t);
+if(x&&[502,503,504].indexOf(x.status)<0)return x;
+var k=x?'down':LOCAL.indexOf(self.location.hostname)>=0?'local':'nonet',s=STATES[k];
+return new Response(PAGE.replace('@@H@@',s[0]).replace('@@LEAD@@',s[1]).replace('@@SCOPE@@',self.registration.scope),
+{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}})})}
+"""
+
+
+def sw_js() -> str:
+    """service worker の本文。代わりの画面の文は文書の札と同じ表（DOC_STATES）から取る。
+    代わりの画面が変われば本文のバイトも変わり、ブラウザが新しい版に入れ替える"""
+    states = {k: DOC_STATES[k] for k in ("down", "local", "nonet")}
+    return (SW_JS.replace("@@PAGE@@", json.dumps(offline_html(), ensure_ascii=False))
+            .replace("@@STATES@@", json.dumps(states, ensure_ascii=False)))
 
 
 def bars(rows: list[tuple[str, int]], cls: str = "", head: str = "", unit: str = "", colors: dict | None = None) -> str:
@@ -1956,15 +2187,19 @@ def render(topics: list[dict], root: Path, served: bool = False) -> str:
             '<button class="shade" type="button" aria-label="サイドバーを閉じる" tabindex="-1"></button><div class="frame" aria-hidden="true"></div>',
             '<main><div class="view">', home_html(topics), *[topic_html(t) for t in topics],
             f'<section class="topic guide" id="guide">{guide_html(topics)}</section>',
-            '<section class="docview" id="docview" aria-label="文書"><iframe title="文書"></iframe></section>',
+            '<section class="docview" id="docview" aria-label="文書"><iframe title="文書"></iframe>'
+            # 文書の待ちと失敗の札。文と押せるものはスクリプトが入れ替える
+            '<div class="docwait" id="docwait" hidden><div class="in" role="status"><p class="nm"></p><h2></h2><p class="lead"></p>'
+            '<span class="bar" aria-hidden="true"></span><div class="acts" hidden><button class="btn pri" type="button"></button></div></div></div></section>',
             "</div></main></div>", install_html(), feedback_html(form) if form else ""]
     # スクリプトは中身のハッシュで許可する。'unsafe-inline' にすると、調査の記録から紛れ込んだ文字列も動きうる
     hashes = " ".join("'sha256-" + base64.b64encode(hashlib.sha256(js.encode()).digest()).decode() + "'" for js in (SIDE_JS, FEATURE_JS))
     # フォームの送り先は感想のフォームだけに絞る（form-action は default-src を引き継がないので、書かないと全部の宛先へ送れる）。
-    # アプリとして入れる指定は窓口のときだけ読む
+    # アプリとして入れる指定と、文書が開けなかったときに窓口へ様子を問い合わせる fetch と、サーバーに届かないときの
+    # 代わりの画面を出す service worker は、窓口のときだけ許す
     csp = (f"default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; "
            f"frame-src 'self' file:; script-src {hashes}; form-action {'https://docs.google.com' if form else chr(39) + 'none' + chr(39)}"
-           + ("; manifest-src 'self'" if served else ""))
+           + ("; manifest-src 'self'; connect-src 'self'; worker-src 'self'" if served else ""))
     # ホーム画面のアイコン。画面の高さの数え方を変える apple-mobile-web-app-* の指定とは別物で、見た目の大きさには触れない
     # （apple-mobile-web-app-capable などを足したら、ホーム画面から開いたとき下に帯が出た・2026-10-22）
     icon_link = '<link rel="apple-touch-icon" href="apple-touch-icon.png">' if ICON.is_file() else ""

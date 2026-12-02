@@ -5,6 +5,7 @@ metadata:
     github-path: skills/component-api-validator
     github-ref: refs/tags/v2.0.0
     github-repo: https://github.com/murphytrueman/design-system-ops
+    github-repo-id: "1177176514"
     github-tree-sha: c7f79bf31ea999c4dcb57dd1b0a8e63a0a6116a6
 name: component-api-validator
 references:

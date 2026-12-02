@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/typescript-best-practices
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: 1ccca3c7c0d358c0cd5edd313cd03a31fc75ee5f
 name: typescript-best-practices
 paths:

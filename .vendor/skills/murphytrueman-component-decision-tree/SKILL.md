@@ -5,6 +5,7 @@ metadata:
     github-path: skills/component-decision-tree
     github-ref: refs/tags/v2.0.0
     github-repo: https://github.com/murphytrueman/design-system-ops
+    github-repo-id: "1177176514"
     github-tree-sha: 2c9e364b41200530e62e5cfe6938408f1cfe9c61
 name: component-decision-tree
 references:

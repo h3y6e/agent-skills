@@ -1,5 +1,7 @@
 # Gotchas & Troubleshooting
 
+> **Legacy CLI/config examples:** Wrangler commands and JSON/TOML settings below are migration input only. Use [cf commands](../cf/api.md), [typed configuration](../cf/configuration.md) and [migration guidance](../cf/patterns.md) for current operations; do not execute or copy the legacy setup. Runtime/SDK examples remain product references.
+
 Common problems → causes → solutions.
 
 ## Permission Errors
@@ -159,8 +161,8 @@ logging.basicConfig(level=logging.DEBUG)
 
 ## Resources
 
-- [Cloudflare Community](https://community.cloudflare.com/c/developers/workers/40)
-- [Cloudflare Discord](https://discord.cloudflare.com) - #r2 channel
+- [Basin Catalog documentation](https://developers.cloudflare.com/basin-catalog/)
+- [Cloudflare Discord](https://discord.cloudflare.com) - #basin-catalog channel
 - [PyIceberg GitHub](https://github.com/apache/iceberg-python/issues)
 - [Apache Iceberg Slack](https://iceberg.apache.org/community/)
 

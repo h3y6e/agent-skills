@@ -4,6 +4,7 @@ metadata:
     github-path: .agents/skills/validate-changes-match-specs
     github-ref: refs/heads/main
     github-repo: https://github.com/warpdotdev/common-skills
+    github-repo-id: "1226053220"
     github-tree-sha: 56a6c8187c1472a98e312912b7017d20efa974cd
 name: validate-changes-match-specs
 ---

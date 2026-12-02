@@ -4,6 +4,7 @@ metadata:
     github-path: .agents/skills/complain
     github-ref: refs/heads/main
     github-repo: https://github.com/warpdotdev/common-skills
+    github-repo-id: "1226053220"
     github-tree-sha: 76a68a88b9a3c4ec60fd3dedd44193c39f93b8b3
 name: complain
 ---

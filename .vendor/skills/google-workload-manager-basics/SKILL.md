@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/workload-manager-basics
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: dcea9e9bc10059003b998f6ea3b78c154bf02d7b
     version: 1.0.1
 name: workload-manager-basics

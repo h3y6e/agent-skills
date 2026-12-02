@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/gke-ai-troubleshooting-handle-disruption-gpu-tpu
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: b89178654d68b01b74279b4b16bf5e034950f21f
     version: 1.0.1
 name: gke-ai-troubleshooting-handle-disruption-gpu-tpu

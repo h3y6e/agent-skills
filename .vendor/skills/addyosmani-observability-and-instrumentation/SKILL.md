@@ -2,9 +2,10 @@
 description: Instruments code so production behavior is visible and diagnosable. Use when adding logging, metrics, tracing, or alerting. Use when shipping any feature that runs in production and you need evidence it works. Use when production issues are reported but you can't tell what happened from the available data.
 metadata:
     github-path: skills/observability-and-instrumentation
-    github-ref: refs/tags/0.6.10
+    github-ref: refs/tags/0.6.18
     github-repo: https://github.com/addyosmani/agent-skills
-    github-tree-sha: 1e8f1c0144e2b8f7859f5870329a31f8abc58193
+    github-repo-id: "1158722119"
+    github-tree-sha: 4bc76abba5f1da6938e3c9026dbd27dc33db053f
 name: observability-and-instrumentation
 ---
 # Observability and Instrumentation
@@ -239,4 +240,4 @@ After instrumenting a feature, confirm:
 - [ ] Every new alert is symptom-based, has a runbook link, and was test-fired once
 - [ ] An induced failure in staging was located via telemetry alone, without reading the source
 
-For the at-a-glance version of this list, including the pre-launch instrumentation gate, see `../../references/observability-checklist.md`.
+For the at-a-glance version of this list, including the pre-launch instrumentation gate, see `references/shared/observability-checklist.md`.

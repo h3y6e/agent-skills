@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/cloud-run-basics
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 03d252816fc8e4d2444d2574ad53f0522ab744b2
     version: 1.0.1
 name: cloud-run-basics

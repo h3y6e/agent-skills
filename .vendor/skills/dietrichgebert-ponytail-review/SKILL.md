@@ -2,8 +2,9 @@
 description: 'Quality review of a change: is the logic right, is it safe, does it hold under real load, is risky code tested, is it fast enough, and is every line needed. Reads the connected code, not only the diff. Each finding is explained in plain English. Use for "review this", "code review", "review the last commit", "review my PR", "is this over-engineered", /ponytail-review.'
 metadata:
     github-path: skills/ponytail-review
-    github-ref: refs/tags/v5.1.0
+    github-ref: refs/tags/v5.3.3
     github-repo: https://github.com/DietrichGebert/ponytail
+    github-repo-id: "1266797999"
     github-tree-sha: 8ad8430c42a6f8cd18758dddb70cfee399725de6
 name: ponytail-review
 ---

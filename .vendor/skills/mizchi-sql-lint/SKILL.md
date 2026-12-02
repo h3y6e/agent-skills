@@ -2,10 +2,10 @@
 description: Static lint for sqlc-style SQL catalogs. Catches duplicate query names, missing semicolons, SELECT *, double-wildcard LIKE, and other cheap-but-easy-to-miss mistakes. Optional sqlfluff integration for full style coverage.
 metadata:
     github-path: sql-lint
-    github-pinned: main
-    github-ref: refs/heads/main
+    github-ref: refs/tags/waxa-v0.4.1
     github-repo: https://github.com/mizchi/skills
-    github-tree-sha: c3ee2d03d7703807659842886c90f2d4bdae3c09
+    github-repo-id: "1220092577"
+    github-tree-sha: e1b75fd9cb91aed646ff6ad0cef7a0fa99b86138
     hermes:
         engines:
             - sqlite
@@ -35,7 +35,7 @@ This skill ships **two** linters, with different cost / coverage trade-offs.
 
 ### Layer 1: catalog-lint (built-in, zero deps)
 
-`scripts/catalog-lint.mjs` is a Node 20+ script with no dependencies. It catches:
+`scripts/catalog-lint.mjs` is a Node 24+ script with no dependencies. It catches:
 
 - **duplicate-name**: two queries with the same `-- name: X` header. Some codegens silently shadow; others break.
 - **missing-semicolon**: queries that omit the trailing `;`. sqlc rejects these at build time, but catalog-lint surfaces them in fmt-time.
@@ -97,7 +97,7 @@ For full sqlfluff in CI, run a separate `sql-lint-style` step so the cheap catal
 
 ## Requirements
 
-- Node 20 or newer for `scripts/catalog-lint.mjs`.
+- Node 24 or newer for `scripts/catalog-lint.mjs`.
 - (Optional) `uv` / `pipx` / `pip` for sqlfluff.
 
 ## Files

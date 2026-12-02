@@ -7,6 +7,7 @@ metadata:
     github-path: skills/ads/ima-sdk-client-side
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: e0c6883c2aa4174772624b5f6d2ae6080adbd1fb
     version: 1.0.2
 name: ima-sdk-client-side

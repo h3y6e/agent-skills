@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/figure-it-out
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: cf79a57fddc5869cda3cf8a4e18e2d0fd041a447
 name: figure-it-out
 ---

@@ -4,6 +4,7 @@ metadata:
     github-path: .agents/skills/fix-errors
     github-ref: refs/heads/main
     github-repo: https://github.com/warpdotdev/common-skills
+    github-repo-id: "1226053220"
     github-tree-sha: 6c8c6f7e07a2d99809c40cb52747d8af30d3cf6d
 name: fix-errors
 ---

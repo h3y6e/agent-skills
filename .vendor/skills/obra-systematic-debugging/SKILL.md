@@ -2,9 +2,10 @@
 description: Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes
 metadata:
     github-path: skills/systematic-debugging
-    github-ref: refs/tags/v7.0.0
+    github-ref: refs/tags/v7.0.2
     github-repo: https://github.com/obra/superpowers
-    github-tree-sha: 108961c080a6837ad8a188a553e593cc5e6df62d
+    github-repo-id: "1073224795"
+    github-tree-sha: 774f23e27e35cb0a89ede39156e7b079fbb84190
 name: systematic-debugging
 ---
 # Systematic Debugging

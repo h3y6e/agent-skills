@@ -2,8 +2,9 @@
 description: Set up Claude Code hooks to block dangerous git commands (push, reset --hard, clean, branch -D, etc.) before they execute. Use when user wants to prevent destructive git operations, add git safety hooks, or block git push/reset in Claude Code.
 metadata:
     github-path: skills/misc/git-guardrails-claude-code
-    github-ref: refs/tags/v1.3.1
+    github-ref: refs/tags/v1.3.2
     github-repo: https://github.com/mattpocock/skills
+    github-repo-id: "1148788086"
     github-tree-sha: ceed97af09633b300826d0ca0b1464c527ec9a35
 name: git-guardrails-claude-code
 ---

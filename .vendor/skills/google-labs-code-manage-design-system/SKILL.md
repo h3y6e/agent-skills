@@ -10,6 +10,7 @@ metadata:
     github-path: plugins/stitch-design/skills/manage-design-system
     github-ref: refs/tags/v1.0
     github-repo: https://github.com/google-labs-code/stitch-skills
+    github-repo-id: "1135847870"
     github-tree-sha: be31fe3ab771d4bbf0d99243e1ade27ca7efe07c
 name: stitch::manage-design-system
 ---

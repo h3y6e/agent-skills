@@ -5,8 +5,9 @@ metadata:
     github-path: skills/cloud/google-cloud-solution-hybrid-search-alloydb
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
-    github-tree-sha: becdd73f25b7595695b9d5c3a321b7358ba483d0
-    version: 1.0.1
+    github-repo-id: "1197652028"
+    github-tree-sha: 2942266560bfc8c12c98662a99060669fa5b56b9
+    version: 1.0.2
 name: google-cloud-solution-hybrid-search-alloydb
 ---
 # Dynamic Hybrid Search using AlloyDB
@@ -265,8 +266,8 @@ in this phase.
 - [ ] **Step 1**: Generate guidance to deploy the solution, including the
   following:
   - AlloyDB DDL & SQL setup scripts for extensions (`google_ml_integration`,
-    `alloydb_scan`), tables, B-Tree indexes, ScaNN vector indexes, hybrid search
-    SQL, and Gemini validation CTEs.
+    `alloydb_scann`), tables, B-Tree indexes, ScaNN vector indexes, hybrid
+    search SQL, and Gemini validation CTEs.
   - MCP Toolbox deployment configuration on Cloud Run.
   - Python Cloud Run Function shim deployment command.
   - Application deployment command (`gcloud run deploy {app_name}`).

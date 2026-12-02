@@ -4,6 +4,7 @@ metadata:
     github-path: .agents/skills/cross-critique
     github-ref: refs/heads/main
     github-repo: https://github.com/warpdotdev/common-skills
+    github-repo-id: "1226053220"
     github-tree-sha: e6b304505f788cd12b7174938ee2b5ccd4e7afec
 name: cross-critique
 ---

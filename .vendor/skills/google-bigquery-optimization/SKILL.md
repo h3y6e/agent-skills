@@ -7,6 +7,7 @@ metadata:
     github-path: skills/cloud/bigquery-optimization
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 6f406a47d36137a476661ab16763b9eb32c5ddf2
     version: 1.1.1
 name: bigquery-optimization

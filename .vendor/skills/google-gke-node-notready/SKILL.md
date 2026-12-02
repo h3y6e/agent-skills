@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/gke-node-notready
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: d0a81da272efe4e03caa76761f9d39b5971b235b
     version: 1.0.1
 name: gke-node-notready

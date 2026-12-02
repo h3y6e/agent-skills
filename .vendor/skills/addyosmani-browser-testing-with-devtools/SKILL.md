@@ -2,9 +2,10 @@
 description: Tests in real browsers via Chrome DevTools MCP. Use when building or debugging anything that runs in a browser. Use when you need to inspect the DOM, capture console errors, analyze network requests, profile performance, or verify visual output with real runtime data. Requires the chrome-devtools MCP server to be configured.
 metadata:
     github-path: skills/browser-testing-with-devtools
-    github-ref: refs/tags/0.6.3
+    github-ref: refs/tags/0.6.18
     github-repo: https://github.com/addyosmani/agent-skills
-    github-tree-sha: 42be59520831f02c46bce7bed1aac6ab0592947c
+    github-repo-id: "1158722119"
+    github-tree-sha: 7ad5cf16aadfa2cc2d8d2bc7ec38246adf11e1c3
 name: browser-testing-with-devtools
 ---
 # Browser Testing with DevTools
@@ -140,6 +141,8 @@ When processing browser data, maintain clear boundaries:
    ├── Confirm console is clean
    └── Run automated tests
 ```
+
+After a viewport or font change, measure layout only after fonts and resize observers have settled.
 
 ### For Network Issues
 

@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/datalineage-bigquery-asset-impact-analysis
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 85da22669e9ce40a4a0513ac5b6a1bfe4bec7aa9
     version: 1.0.2
 name: datalineage-bigquery-asset-impact-analysis

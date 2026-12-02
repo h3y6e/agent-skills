@@ -3,8 +3,9 @@ description: Move issues and external PRs through a state machine of triage role
 disable-model-invocation: true
 metadata:
     github-path: skills/engineering/triage
-    github-ref: refs/tags/v1.3.1
+    github-ref: refs/tags/v1.3.2
     github-repo: https://github.com/mattpocock/skills
+    github-repo-id: "1148788086"
     github-tree-sha: 4cb951d62ecccaed601cdc5f9a1b7b3d8a799635
 name: triage
 ---

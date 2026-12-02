@@ -4,6 +4,7 @@ metadata:
     github-path: .agents/skills/write-feature-docs
     github-ref: refs/heads/main
     github-repo: https://github.com/warpdotdev/common-skills
+    github-repo-id: "1226053220"
     github-tree-sha: adc49d7bb3a4189e143c0cc16c8674c611c27482
 name: write-feature-docs
 ---
