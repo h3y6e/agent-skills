@@ -5,6 +5,7 @@ metadata:
     github-path: skills/ads/google-mobile-ads-rewarded
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 6541248e6ae415629c43bc7ed1544e92b29e43fb
     version: 1.1.0
 name: google-mobile-ads-rewarded

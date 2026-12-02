@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/correct
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: 5ebee6f7fe9cd7f97b1c698dbbf4f19ed8c4c5f4
 name: correct
 ---

@@ -3,8 +3,9 @@ description: Comprehensive guide for writing and running Terraform tests. Use wh
 metadata:
     copyright: Copyright IBM Corp. 2026
     github-path: terraform/code-generation/skills/terraform-test
-    github-ref: refs/heads/main
+    github-ref: refs/tags/v1.0.0
     github-repo: https://github.com/hashicorp/agent-skills
+    github-repo-id: "1092101865"
     github-tree-sha: e24dc7d3c72d1208736b329434667d43c7bfcfa4
     version: 0.0.2
 name: terraform-test

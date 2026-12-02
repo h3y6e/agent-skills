@@ -5,6 +5,7 @@ metadata:
     github-path: skills/component-audit
     github-ref: refs/tags/v2.0.0
     github-repo: https://github.com/murphytrueman/design-system-ops
+    github-repo-id: "1177176514"
     github-tree-sha: 6ba9860b5e98167ef392d0358f2e0771a6c92f55
 name: component-audit
 references:

@@ -2,8 +2,9 @@
 description: Use for Vercel cost and performance optimization on deployed projects, especially Next.js, SvelteKit, Nuxt, and limited Astro apps. Collect Vercel metrics, usage, project config, and code scan results first; investigate only metric-backed candidates; produce ranked recommendations grounded in verified files and version-aware Vercel/framework docs. Trigger for Vercel bill reduction, slow or expensive routes, caching opportunities, Function Invocations, Build Minutes, Fast Data Transfer, Core Web Vitals, Bot Management, Fluid compute, or cost breakdown requests.
 metadata:
     github-path: skills/vercel-optimize
-    github-ref: refs/heads/main
+    github-ref: refs/tags/agent-skills-5a37a6329fbad3666c3207392a6a7c0110e92efb
     github-repo: https://github.com/vercel-labs/agent-skills
+    github-repo-id: "1112540808"
     github-tree-sha: 0901aa3667db7a6e5cc40b213327290bf6556373
     version: 1.2.0
 name: vercel-optimize

@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/technical-writing
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: 545f2339fc1812c1b8343dec8937054a0dc29155
 name: technical-writing
 ---

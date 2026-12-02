@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/google-cloud-waf-sustainability
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 94571f44c2c3525d9b6e588bf3c9515546f22744
     version: 1.0.2
 name: google-cloud-waf-sustainability

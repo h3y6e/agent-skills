@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/bigquery-basics
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: de6ab5e07db729fb6907c449df5b612613e6355b
     version: 1.0.2
 name: bigquery-basics

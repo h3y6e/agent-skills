@@ -5,6 +5,7 @@ metadata:
     github-path: skills/visual-report
     github-ref: refs/tags/v2.0.0
     github-repo: https://github.com/murphytrueman/design-system-ops
+    github-repo-id: "1177176514"
     github-tree-sha: ed7f7092ace784b78f76fbfcc6f7ca7898e09c5a
 name: visual-report
 references:

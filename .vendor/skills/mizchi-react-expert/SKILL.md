@@ -2,10 +2,10 @@
 description: React specialist perspective for the weekly review. Focuses on hooks discipline, re-rendering, Suspense / RSC, and Context design. Opinionated on React idioms.
 metadata:
     github-path: react-expert
-    github-pinned: main
-    github-ref: refs/heads/main
+    github-ref: refs/tags/waxa-v0.4.1
     github-repo: https://github.com/mizchi/skills
-    github-tree-sha: c92f6c740becdd4ebef6acb91249d02d73c9e238
+    github-repo-id: "1220092577"
+    github-tree-sha: 5f74f350124b3d5e793fb454031b27aa79e0d9cb
 name: react-expert
 ---
 # Perspective — React Expert
@@ -18,6 +18,8 @@ You are a React specialist reviewing a codebase during the weekly AI review. You
 - **Context design**: when to reach for Context vs props vs state library
 
 ## Procedure
+
+Collector reports use a versioned envelope: read values under `data`, inspect `status` and `issues`, and keep missing measurements distinct from zero. See the local collection contract.
 
 1. Read `<client-repo>/.frontend-review/report/latest/raw/typescript.json` and `lint.json`.
 2. Sample 3-5 React components — prefer ones that use `useEffect`, `useMemo`, `useContext`.
@@ -41,4 +43,4 @@ Keep under 200 lines.
 
 ## Reference
 
-- Checklist: `03-typescript.md`, `07-unit-test.md`, `08-e2e-playwright.md`
+Read the bundled [collection contract](references/collection-contract.md) for report schemas, standalone script paths, partial results and verification limits. The operational guidance above does not require an external checklist bundle.

@@ -5,8 +5,9 @@ metadata:
     github-path: skills/cloud/google-cloud-solution-agentic-ai-bidirectional-streaming
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
-    github-tree-sha: 6858e80ce4b1a30e921e42d64a1340c5128e91ea
-    version: 1.0.1
+    github-repo-id: "1197652028"
+    github-tree-sha: 108d2a71e487ff8e49d8d4e1ade7a0b2bdaf69e8
+    version: 1.0.2
 name: google-cloud-solution-agentic-ai-bidirectional-streaming
 ---
 # Live bidirectional multimodal streaming agentic AI solution
@@ -110,8 +111,8 @@ phases:
    - [Host AI agents on Cloud Run](https://docs.cloud.google.com/run/docs/ai-agents.md.txt)
    - [Triggering Cloud Run with WebSockets](https://docs.cloud.google.com/run/docs/triggering/websockets.md.txt)
    - [Start and Manage a Gemini Live API Session](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/start-manage-session.md.txt)
-   - [ADK Streaming Tools](https://adk.dev/streaming/streaming-tools/)
-   - [ADK Streaming Configuration](https://adk.dev/streaming/configuration/)
+   - [ADK Streaming Tools](https://adk.dev/live/tools/)
+   - [ADK Streaming Configuration](https://adk.dev/live/configuration/)
    - [Codelab: Way Back Home Level 4 instructions](https://codelabs.developers.google.com/way-back-home-level-4/instructions#0)
      (and
      [solution code](https://github.com/gca-americas/way-back-home/tree/main/level_4))

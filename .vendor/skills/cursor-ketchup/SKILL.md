@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/ketchup
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: 01c36585506764e9b40b2bfb165a9943b403b158
 name: ketchup
 ---

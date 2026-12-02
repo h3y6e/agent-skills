@@ -3,8 +3,9 @@ description: Implement Terraform Provider resources and data sources using the P
 metadata:
     copyright: Copyright IBM Corp. 2026
     github-path: terraform/provider-development/skills/provider-resources
-    github-ref: refs/heads/main
+    github-ref: refs/tags/v1.0.0
     github-repo: https://github.com/hashicorp/agent-skills
+    github-repo-id: "1092101865"
     github-tree-sha: 56905fc58fc182a14e2e753dcb644479b398d7ee
     version: 0.0.1
 name: provider-resources

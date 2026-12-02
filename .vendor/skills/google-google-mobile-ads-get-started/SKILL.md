@@ -5,8 +5,9 @@ metadata:
     github-path: skills/ads/google-mobile-ads-get-started
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
-    github-tree-sha: 0bc3dfce1c92ecbac1431433d35254e17e684032
-    version: 1.2.0
+    github-repo-id: "1197652028"
+    github-tree-sha: aada9f1c90609a2a464ff44a207f9678771ccc04
+    version: 1.2.1
 name: google-mobile-ads-get-started
 ---
 # Google Mobile Ads SDK - Install

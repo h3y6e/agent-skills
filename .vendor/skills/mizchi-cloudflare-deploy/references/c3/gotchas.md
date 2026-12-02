@@ -1,5 +1,7 @@
 # C3 Troubleshooting
 
+> **Legacy CLI/config examples:** Wrangler commands and JSON/TOML settings below are migration input only. Use [cf commands](../cf/api.md), [typed configuration](../cf/configuration.md) and [migration guidance](../cf/patterns.md) for current operations; do not execute or copy the legacy setup. Runtime/SDK examples remain product references.
+
 ## Deployment Issues
 
 ### Placeholder IDs
@@ -78,7 +80,7 @@ env:
 ## Node.js Version
 
 **"Node.js version not supported"**  
-**Fix:** Install Node.js 18+ (`nvm install 20`)
+**Fix:** Use Node.js 24 or newer (`nvm install 24`), with a supported patch release satisfying the installed CLI's `engines`.
 
 ## Quick Reference
 

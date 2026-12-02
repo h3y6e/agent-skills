@@ -5,6 +5,7 @@ metadata:
     github-path: skills/stakeholder-brief
     github-ref: refs/tags/v2.0.0
     github-repo: https://github.com/murphytrueman/design-system-ops
+    github-repo-id: "1177176514"
     github-tree-sha: a673e9db90bb6fc0cf15e2a8dee34e0f105dc9b0
 name: stakeholder-brief
 references:

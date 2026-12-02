@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/gke-app-onboarding
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 044623166667f178d8903d2108bc62d120cfc983
     version: 1.0.1
 name: gke-app-onboarding

@@ -3,14 +3,17 @@ description: Ask which skill or flow fits your situation. A router over the skil
 disable-model-invocation: true
 metadata:
     github-path: skills/engineering/ask-matt
-    github-ref: refs/tags/v1.3.1
+    github-ref: refs/tags/v1.3.2
     github-repo: https://github.com/mattpocock/skills
-    github-tree-sha: da068f2392e1144469cbc602ffff96ef47881a88
+    github-repo-id: "1148788086"
+    github-tree-sha: d6a0d9bf3cdc78cbfcbd6466ac5fd3deffb52877
 name: ask-matt
 ---
 # Ask Matt
 
 You don't remember every skill, so ask.
+
+Before stating what a skill does or recommending a step be skipped, read that skill's SKILL.md: the summaries here are for orientation only.
 
 A **flow** is a path through the skills. Most paths run along one **main flow**, and two **on-ramps** merge onto it. Everything else is standalone, or a vocabulary layer that runs underneath.
 

@@ -2,9 +2,10 @@
 description: Grounds every implementation decision in official documentation. Use when you want to verify an approach against the official docs before implementing it, or when you want authoritative, source-cited code free from outdated patterns. Use when building with any framework or library where correctness matters.
 metadata:
     github-path: skills/source-driven-development
-    github-ref: refs/tags/0.6.10
+    github-ref: refs/tags/0.6.18
     github-repo: https://github.com/addyosmani/agent-skills
-    github-tree-sha: 29e1dcc180d54898aa7c5f4c466864c59ac2ee41
+    github-repo-id: "1158722119"
+    github-tree-sha: 80f7db00d09fde82ceb383a5b11bb00781a4d4dc
 name: source-driven-development
 ---
 # Source-Driven Development
@@ -162,8 +163,9 @@ form submission state. React 19 replaced the manual
 isPending/setIsPending pattern with this hook.
 
 Source: https://react.dev/blog/2024/12/05/react-19#actions
-"useTransition now supports async functions [...] to handle
-pending states automatically"
+"In React 19, we're adding support for using async functions in
+transitions to handle pending states, errors, forms, and optimistic
+updates automatically."
 ```
 
 **Citation rules:**

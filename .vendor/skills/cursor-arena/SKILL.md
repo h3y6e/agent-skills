@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/arena
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: 817d869a7b0080e9c13871da8fa7166a70ff496a
 name: arena
 ---

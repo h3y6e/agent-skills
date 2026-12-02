@@ -1,12 +1,13 @@
 ---
-description: Guides developers through client library installation and authentication setup steps for the Data Manager API. Use this skill when a user is getting started with the Data Manager API and needs to setup their local environment, install the client library, or setup access to the API. Don't use for implementing audience or event ingestion logic (use the data-manager-api-audience-ingestion or data-manager-api-event-ingestion skills instead).
+description: Guides developers through client library installation and authentication setup steps for the Data Manager API. Use this skill when a user is getting started with the Data Manager API and needs to setup their local environment, install the client library, or setup access to the API. Don't use for implementing audience or event ingestion logic (use the data-manager-api-audience-ingestion or data-manager-api-event-ingestion skills instead), or for debugging UNAUTHENTICATED, PERMISSION_DENIED, or other errors from requests after setup (use the data-manager-api-troubleshooting skill).
 metadata:
     category: GoogleAds
     github-path: skills/ads/data-manager-api-setup
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
-    github-tree-sha: 1c9aa4bdac6f553222a019d3e4986446f7cd3e17
-    version: 1.1.0
+    github-repo-id: "1197652028"
+    github-tree-sha: 804c6236f7e69c6c2dd90d893d42f918699d12d1
+    version: 1.1.1
 name: data-manager-api-setup
 ---
 # Data Manager API Setup
@@ -25,7 +26,7 @@ role. If `gcloud` isn't installed, prompt the user to install it first.
 
 ```shell
 gcloud services enable datamanager.googleapis.com --project={project_id}
-gcloud services list --enabled --project=PROJECT_ID --filter="datamanager.googleapis.com"
+gcloud services list --enabled --project={project_id} --filter="datamanager.googleapis.com"
 ```
 
 ### 2. Generate Application Default Credentials (ADC)

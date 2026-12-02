@@ -2,8 +2,9 @@
 description: Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always
 metadata:
     github-path: skills/verification-before-completion
-    github-ref: refs/tags/v6.2.0
+    github-ref: refs/tags/v7.0.2
     github-repo: https://github.com/obra/superpowers
+    github-repo-id: "1073224795"
     github-tree-sha: a4cb0b69aaefeab540947a7f1642bdaad810e37a
 name: verification-before-completion
 ---

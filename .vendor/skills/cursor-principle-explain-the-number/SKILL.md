@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/principle-explain-the-number
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: 8461455edc3b13feef93aba9a600b3af16f4a2f9
 name: principle-explain-the-number
 ---

@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/google-cloud-slo-alert-configuration
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 388715c6b951940e4279648ef1999501487cd498
     version: 1.0.2
 name: google-cloud-slo-alert-configuration

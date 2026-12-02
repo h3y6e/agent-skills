@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/google-cloud-solution-guided-gke-ai-migration
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 2e934dff4c895f4f47569a71ec88fdc28d48fdf9
     version: 1.0.1
 name: google-cloud-solution-guided-gke-ai-migration

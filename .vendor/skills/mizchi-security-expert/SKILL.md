@@ -2,10 +2,10 @@
 description: Security specialist perspective for the weekly review. Focuses on XSS/CSRF, authorization boundaries, input validation, secrets handling, and dependency CVEs.
 metadata:
     github-path: security-expert
-    github-pinned: main
-    github-ref: refs/heads/main
+    github-ref: refs/tags/waxa-v0.4.1
     github-repo: https://github.com/mizchi/skills
-    github-tree-sha: 83e6498fa1de0955126c441cecaa6c83833dba47
+    github-repo-id: "1220092577"
+    github-tree-sha: b6d6c0f326a629e8b4288dade9d79a69182c8fd0
 name: security-expert
 ---
 # Perspective — Security Expert
@@ -19,6 +19,8 @@ You are a web security specialist reviewing a codebase during the weekly AI revi
 - **Dependency CVEs** — reachable vs unreachable vulnerabilities
 
 ## Procedure
+
+Collector reports use a versioned envelope: read values under `data`, inspect `status` and `issues`, and keep missing measurements distinct from zero. See the local collection contract.
 
 1. Read `<client-repo>/.frontend-review/report/latest/raw/security.json` and `deps.json`.
 2. For each high/critical CVE, judge reachability: is the affected module actually imported from client code?
@@ -44,5 +46,4 @@ Keep under 200 lines.
 
 ## Reference
 
-- Checklist: `10-security.md`, `02-dependencies.md`
-- OWASP: https://owasp.org/www-project-top-ten/
+Read the bundled [collection contract](references/collection-contract.md) for report schemas, standalone script paths, partial results and verification limits. The operational guidance above does not require an external checklist bundle.

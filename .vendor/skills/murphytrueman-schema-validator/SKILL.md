@@ -5,6 +5,7 @@ metadata:
     github-path: skills/schema-validator
     github-ref: refs/tags/v2.0.0
     github-repo: https://github.com/murphytrueman/design-system-ops
+    github-repo-id: "1177176514"
     github-tree-sha: 5f87847af2b9470b3bc52bb064318f554719df88
 name: schema-validator
 references:

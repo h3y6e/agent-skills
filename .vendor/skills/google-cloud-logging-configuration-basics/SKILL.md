@@ -5,8 +5,9 @@ metadata:
     github-path: skills/cloud/cloud-logging-configuration-basics
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
-    github-tree-sha: b7108d395150a4fafc5aea14c4989e4d447d1a1c
-    version: 1.0.2
+    github-repo-id: "1197652028"
+    github-tree-sha: e16bcd153ef9bfd6554026cf2bb35a6860ac4fdf
+    version: 1.0.3
 name: cloud-logging-configuration-basics
 ---
 # Configuring Cloud Logging
@@ -106,8 +107,8 @@ gcloud logging buckets create {bucket_id} \
 ```
 
 *   `{bucket_id}`: for example, `my-custom-bucket`
-*   `{region}`: for example, `us-central1`. You must use a regional log bucket
-    to also use Observability Analytics.
+*   `{region}`: for example, `global` or `us-central1`. Observability Analytics
+    is supported in both global and regional log buckets.
 *   `{retention_days}`: for example, `365`
 
 A log bucket incurs no storage or ingestion charges until logs are routed to it

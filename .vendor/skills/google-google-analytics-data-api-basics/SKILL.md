@@ -5,6 +5,7 @@ metadata:
     github-path: skills/analytics/google-analytics-data-api-basics
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: ef34a306ac108dc9be2236c07e8386d86a163969
     version: 1.0.0
 name: google-analytics-data-api-basics

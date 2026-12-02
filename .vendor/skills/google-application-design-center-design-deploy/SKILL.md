@@ -6,9 +6,10 @@ metadata:
     github-path: skills/cloud/application-design-center-design-deploy
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
-    github-tree-sha: ab5350854be59a5f5d87c5515c6e53697de58c80
+    github-repo-id: "1197652028"
+    github-tree-sha: 335ca03152752a4ec385be1e64632f42c0d274ee
     publisher: google
-    version: 1.0.1
+    version: 1.0.2
 name: application-design-center-design-deploy
 ---
 # Designing and Deploying GCP Infrastructure with Application Design Center
@@ -139,7 +140,7 @@ native ADC plan assessment API.
     command directly in your terminal:
 
     ```bash
-    gcloud design-center spaces generate-terraform-assessment-report <space_id> \
+    gcloud alpha design-center spaces generate-terraform-assessment-report <space_id> \
         --location=<location> \
         --project=<project_id> \
         --terraform-plan="<scratch_directory_path>/tfplan.json" \

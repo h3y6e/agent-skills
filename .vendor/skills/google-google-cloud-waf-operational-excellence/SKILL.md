@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/google-cloud-waf-operational-excellence
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 7fd3291dbb7e3eed1870def63c3dc6f8473b8565
     version: 1.1.1
 name: google-cloud-waf-operational-excellence

@@ -4,6 +4,7 @@ metadata:
     github-path: skills/make-interfaces-feel-better
     github-ref: refs/heads/main
     github-repo: https://github.com/jakubkrehel/make-interfaces-feel-better
+    github-repo-id: "1180346677"
     github-tree-sha: e880ad90e8a0a8384f5cfae2cdd6a854e2de5d89
 name: make-interfaces-feel-better
 ---

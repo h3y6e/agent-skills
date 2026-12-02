@@ -5,8 +5,9 @@ metadata:
     github-path: skills/cloud/google-cloud-solution-build-deploy-agents
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
-    github-tree-sha: 935cca769d17c11f69ac16150f6a44749ec1f5a8
-    version: 1.0.1
+    github-repo-id: "1197652028"
+    github-tree-sha: f3d37c2c75ecfb92cedf5e98c3d2338b74791655
+    version: 1.0.2
 name: google-cloud-solution-build-deploy-agents
 ---
 # Build and deploy AI agents on Google Cloud
@@ -184,9 +185,12 @@ the four phases:
     Cloud resources.
 
     -   Where appropriate, alongside or instead of raw infrastructure scripts,
-        instruct the user to use Agents CLI commands (`agents-cli scaffold
-        create` or `agents-cli scaffold enhance`) to set up or enhance the
-        project structure, deployment configuration, and CI/CD pipelines.
+        instruct the user to set up or enhance the project structure, deployment
+        configuration, and CI/CD pipelines by using Agents CLI commands:
+        -   To create a new project, use `agents-cli create`. Don't use
+            `agents-cli scaffold create`.
+        -   To add deployment and CI/CD scaffolding to an existing repository,
+            use `agents-cli scaffold enhance`.
 
 4.  **Write deployment instructions**: Draft sequential, step-by-step deployment
     instructions to execute the IaC and initialize the workload components.

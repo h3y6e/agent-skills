@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/managed-airflow-dag-troubleshooting
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: b917066981f443c92e0c4844364fc4ef766123a3
     version: 1.0.1
 name: managed-airflow-dag-troubleshooting

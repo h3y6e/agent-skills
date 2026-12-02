@@ -1,5 +1,7 @@
 # Cloudflare Email Workers
 
+> **Legacy CLI/config examples:** Wrangler commands and JSON/TOML settings below are migration input only. Use [cf commands](../cf/api.md), [typed configuration](../cf/configuration.md) and [migration guidance](../cf/patterns.md) for current operations; do not execute or copy the legacy setup. Runtime/SDK examples remain product references.
+
 Process incoming emails programmatically using Cloudflare Workers runtime.
 
 ## Overview
@@ -98,7 +100,7 @@ const buffer = await new Response(message.raw).arrayBuffer();
 const email = await PostalMime.parse(buffer);
 ```
 
-See [gotchas.md](./gotchas.md#readablestream-can-only-be-consumed-once) for details.
+See [gotchas.md](./gotchas.md#readablestream-single-use) for details.
 
 ### Verified Destinations
 
@@ -125,7 +127,7 @@ See [gotchas.md](./gotchas.md#readablestream-can-only-be-consumed-once) for deta
 | CPU time (free tier) | 10ms |
 | CPU time (paid tier) | 50ms |
 
-See [gotchas.md](./gotchas.md#limits-reference) for complete limits table.
+See [gotchas.md](./gotchas.md#limits) for complete limits table.
 
 ## Prerequisites
 

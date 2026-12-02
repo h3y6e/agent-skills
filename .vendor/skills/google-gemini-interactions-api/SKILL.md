@@ -5,8 +5,9 @@ metadata:
     github-path: skills/cloud/gemini-interactions-api
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
-    github-tree-sha: e2cbcb88bf9aba335bc1e0bd5b27daba6a9d6b90
-    version: 2.0.1
+    github-repo-id: "1197652028"
+    github-tree-sha: 6cb9f6258a949597d0654f5e6ccf645fe94f324e
+    version: 2.0.2
 name: gemini-interactions-api
 ---
 # Gemini Interactions API Skill
@@ -40,9 +41,9 @@ The Interactions API is the modern, recommended way to execute Generative AI age
 > `gemini-3.8-flash` instead and note the substitution. * **Model & Agent
 > Targeting**: Target foundation models directly using
 > `model="gemini-3.8-flash"`, or target autonomous managed/custom agents
-> (`antigravity-preview-05-2026`, `deep-research-preview-04-2026`, or custom
+> (`antigravity-preview-09-2026`, `deep-research-preview-04-2026`, or custom
 > agents provisioned via `client.agents.create()`) using `agent="<AGENT_ID>"`.
-> Managed agents (`antigravity-preview-05-2026` and custom agents) require
+> Managed agents (`antigravity-preview-09-2026` and custom agents) require
 > `environment="remote"` to provision a sandbox. * **Turn-Scoped Parameters**:
 > Parameters like `tools`, `system_instruction`, and `generation_config` are
 > turn-scoped. They **MUST** be passed with each interaction request.
@@ -437,7 +438,10 @@ if (fcStep && fcStep.name === "getStockPrice") {
 
 Beyond foundation models, the Interactions API provides access to specialized, autonomous agents via the `agent` parameter:
 
-*   **`antigravity-preview-05-2026`**: Antigravity Agent — general-purpose managed agent with code execution, file management, and web browsing in a secure sandboxed Linux environment (pass `environment="remote"` to provision a sandbox).
+*   **`antigravity-preview-09-2026`**: Antigravity Agent — general-purpose
+    managed agent with code execution, file management, and web browsing in a
+    secure sandboxed Linux environment (pass `environment="remote"` to
+    provision a sandbox).
 *   **`deep-research-preview-04-2026`**: Deep Research Agent — executes multi-step web research tasks, synthesizing information from multiple sources into comprehensive reports.
 *   **Custom agents**: Configured and managed via `client.agents.create()`, `list()`, `get()`, and `delete()` (pass `environment="remote"` when invoking).
 

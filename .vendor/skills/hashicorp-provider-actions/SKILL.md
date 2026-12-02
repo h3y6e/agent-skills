@@ -3,8 +3,9 @@ description: Implement Terraform Provider actions using the Plugin Framework. Us
 metadata:
     copyright: Copyright IBM Corp. 2026
     github-path: terraform/provider-development/skills/provider-actions
-    github-ref: refs/heads/main
+    github-ref: refs/tags/v1.0.0
     github-repo: https://github.com/hashicorp/agent-skills
+    github-repo-id: "1092101865"
     github-tree-sha: ea74a9265b81b262c1fe72a68ede409e6f6e5d84
     version: 0.0.1
 name: provider-actions

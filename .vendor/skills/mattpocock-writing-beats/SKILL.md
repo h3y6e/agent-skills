@@ -3,8 +3,9 @@ description: Writing, exploit; assemble raw material into a journey of beats, gr
 disable-model-invocation: true
 metadata:
     github-path: skills/in-progress/writing-beats
-    github-ref: refs/tags/v1.3.1
+    github-ref: refs/tags/v1.3.2
     github-repo: https://github.com/mattpocock/skills
+    github-repo-id: "1148788086"
     github-tree-sha: 3a28fb076fdaaec0927080718abb98fc0f340011
 name: writing-beats
 ---

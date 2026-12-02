@@ -10,6 +10,7 @@ metadata:
     github-path: plugins/stitch-design/skills/upload-to-stitch
     github-ref: refs/tags/v1.0
     github-repo: https://github.com/google-labs-code/stitch-skills
+    github-repo-id: "1135847870"
     github-tree-sha: 16f30f19e46fa075bd1f5bbe5a1af5cefc1c54fd
 name: stitch::upload-to-stitch
 ---

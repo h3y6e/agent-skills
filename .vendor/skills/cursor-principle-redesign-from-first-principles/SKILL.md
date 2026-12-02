@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/principle-redesign-from-first-principles
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: 20822072ed14c75eed7f527f734c5d347c43845e
 name: principle-redesign-from-first-principles
 ---

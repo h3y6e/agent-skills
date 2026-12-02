@@ -2,8 +2,9 @@
 description: Build Amazon Machine Images (AMIs) with Packer using the amazon-ebs builder. Use when creating custom AMIs for EC2 instances.
 metadata:
     github-path: packer/builders/skills/aws-ami-builder
-    github-ref: refs/heads/main
+    github-ref: refs/tags/v1.0.0
     github-repo: https://github.com/hashicorp/agent-skills
+    github-repo-id: "1092101865"
     github-tree-sha: fce382924e5a3a407ac97648e8e7aeee6fe54c7f
 name: aws-ami-builder
 ---

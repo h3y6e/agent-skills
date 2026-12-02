@@ -3,8 +3,9 @@ description: Turn a decision you can't fully answer into a questionnaire for som
 disable-model-invocation: true
 metadata:
     github-path: skills/productivity/to-questionnaire
-    github-ref: refs/tags/v1.3.1
+    github-ref: refs/tags/v1.3.2
     github-repo: https://github.com/mattpocock/skills
+    github-repo-id: "1148788086"
     github-tree-sha: 46dfbeeba12a9e52eef446676f42e7551023d9a9
 name: to-questionnaire
 ---

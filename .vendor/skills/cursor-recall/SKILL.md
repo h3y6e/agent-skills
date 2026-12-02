@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/recall
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: 77a2d24005b6faec04b0e3f3ec88aff401366da0
 name: recall
 ---

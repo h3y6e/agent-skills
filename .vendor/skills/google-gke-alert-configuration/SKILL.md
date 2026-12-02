@@ -6,8 +6,9 @@ metadata:
     github-path: skills/cloud/gke-alert-configuration
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
-    github-tree-sha: f0698f68d8859415570dfbecc9bf565a7775cb47
-    version: 1.0.2
+    github-repo-id: "1197652028"
+    github-tree-sha: e61698693621342063e3b015d9c6663d14f413f5
+    version: 1.0.3
 name: gke-alert-configuration
 ---
 # GKE Alert Configuration
@@ -404,6 +405,6 @@ configurations when working in a repository:
 *   [Google Cloud Managed Service for Prometheus Documentation](https://docs.cloud.google.com/stackdriver/docs/managed-prometheus.md.txt)
 *   [GKE Observability and Monitoring Concepts](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/observability.md.txt)
 *   [Google Cloud Alerting Policies in Terraform](https://docs.cloud.google.com/monitoring/alerts/terraform.md.txt)
-*   [Google Cloud Monitoring Pricing](https://docs.cloud.google.com/monitoring/pricing.md.txt
+*   [Google Cloud Monitoring Pricing](https://cloud.google.com/products/observability/pricing)
 *   [Google SRE Workbook: Alerting on SLOs](https://sre.google/workbook/alerting-on-slos/)
 *   [Awesome Prometheus Alerts Repository](https://github.com/samber/awesome-prometheus-alerts)

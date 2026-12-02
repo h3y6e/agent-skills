@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/unslop
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: 3319d5baa095167501a128703a008446dd099d0c
 name: unslop
 ---

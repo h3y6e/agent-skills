@@ -4,6 +4,7 @@ metadata:
     github-path: skills/d2-slides
     github-ref: refs/heads/main
     github-repo: https://github.com/mizchi/explainer
+    github-repo-id: "1385775186"
     github-tree-sha: 1f45605eb0994490581cb37e8aef6eeee15e7382
 name: d2-slides
 ---

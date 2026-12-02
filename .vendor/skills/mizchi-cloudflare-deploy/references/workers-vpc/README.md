@@ -1,5 +1,7 @@
 # Workers VPC Connectivity
 
+> **Legacy CLI/config examples:** Wrangler commands and JSON/TOML settings below are migration input only. Use [cf commands](../cf/api.md), [typed configuration](../cf/configuration.md) and [migration guidance](../cf/patterns.md) for current operations; do not execute or copy the legacy setup. Runtime/SDK examples remain product references.
+
 Connect Cloudflare Workers to private networks and internal infrastructure using TCP Sockets.
 
 ## Overview
@@ -123,5 +125,5 @@ See [gotchas.md](./gotchas.md) for complete limits and troubleshooting.
 ## Reference
 
 - [TCP Sockets API Documentation](https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/)
-- [Connect to databases guide](https://developers.cloudflare.com/workers/tutorials/connect-to-postgres/)
+- [Connect to databases guide](https://developers.cloudflare.com/workers/tutorials/postgres/)
 - [Cloudflare Tunnel setup](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/)

@@ -5,8 +5,9 @@ metadata:
     github-path: skills/cloud/google-cloud-solution-agentic-analytics-spark-knowledge-catalog
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
-    github-tree-sha: 7622ab6e51067c8644cff183c0e318c6289f87c0
-    version: 1.0.1
+    github-repo-id: "1197652028"
+    github-tree-sha: d6687da709d724a6fa54fd417658f78d2c2a8b66
+    version: 1.0.2
 name: google-cloud-solution-agentic-analytics-spark-knowledge-catalog
 ---
 # Agentic analytics across cloud providers and data types

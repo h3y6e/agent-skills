@@ -10,6 +10,7 @@ metadata:
     github-path: plugins/stitch-design/skills/extract-design-md
     github-ref: refs/tags/v1.0
     github-repo: https://github.com/google-labs-code/stitch-skills
+    github-repo-id: "1135847870"
     github-tree-sha: 35e72eb853c63ed6a364b2ff6fce63bb508dbfac
 name: stitch::extract-design-md
 ---

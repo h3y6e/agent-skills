@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/google-cloud-solution-multi-agent-security
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 378ec0f39c6508a2cce42e15c04333e617d5645b
     version: 1.0.1
 name: google-cloud-solution-multi-agent-security

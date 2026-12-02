@@ -4,8 +4,9 @@ license: MIT
 metadata:
     author: vercel
     github-path: skills/react-native-skills
-    github-ref: refs/heads/main
+    github-ref: refs/tags/agent-skills-5a37a6329fbad3666c3207392a6a7c0110e92efb
     github-repo: https://github.com/vercel-labs/agent-skills
+    github-repo-id: "1112540808"
     github-tree-sha: 8b4c6a51914e2111ab6f4f00cb81778652aa241d
     version: 1.0.0
 name: vercel-react-native-skills

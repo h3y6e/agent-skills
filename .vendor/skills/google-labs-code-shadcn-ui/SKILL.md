@@ -11,6 +11,7 @@ metadata:
     github-path: plugins/stitch-build/skills/shadcn-ui
     github-ref: refs/tags/v1.0
     github-repo: https://github.com/google-labs-code/stitch-skills
+    github-repo-id: "1135847870"
     github-tree-sha: def8b780a6f3857ca964d1a02c144ef6f86fb21c
 name: shadcn-ui
 ---

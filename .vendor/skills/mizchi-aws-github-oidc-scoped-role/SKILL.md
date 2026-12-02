@@ -1,11 +1,11 @@
 ---
-description: OpenTofu/Terraform pattern for GitHub Actions OIDC trust with AWS IAM. Covers the non-obvious `job_workflow_ref` condition (vs just `sub` for repo+branch), the Bedrock inference profile ARN patterns, required `aws-marketplace` permissions alongside Bedrock, and the ReadOnlyAccess + explicit Deny pattern for AI agent roles. Use when wiring GitHub Actions to AWS via OIDC.
+description: Configure GitHub Actions OIDC trust in AWS IAM using audience and exact subject conditions, including custom subjects for reusable workflows, Bedrock inference-profile permissions and explicit Deny guardrails. Use when designing or reviewing AWS roles assumed by GitHub Actions.
 metadata:
     github-path: aws-github-oidc-scoped-role
-    github-pinned: main
-    github-ref: refs/heads/main
+    github-ref: refs/tags/waxa-v0.4.1
     github-repo: https://github.com/mizchi/skills
-    github-tree-sha: 1c336548359300341e84446baadec913b26f4192
+    github-repo-id: "1220092577"
+    github-tree-sha: 9436a7efc84da84279167c574a8a03367973db62
 name: aws-github-oidc-scoped-role
 ---
 # AWS GitHub Actions OIDC — Scoped IAM Role
@@ -26,36 +26,16 @@ resource "aws_iam_openid_connect_provider" "github" {
 
 One provider per AWS account. If it already exists, use a `data` source instead.
 
-## Scope: `sub` (repo+branch) vs `job_workflow_ref` (specific workflow file)
+## Scope trust through `aud` and `sub`
 
-Most tutorials scope the OIDC trust to a repo+branch using the `sub` claim:
+AWS IAM does not expose GitHub's custom JWT claims as arbitrary condition keys.
+Use `token.actions.githubusercontent.com:aud` and an exact
+`token.actions.githubusercontent.com:sub`; a direct `:job_workflow_ref` condition
+is not a supported way to scope AWS trust. Checked against the
+[GitHub AWS guide](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws)
+on 2026-11-16.
 
-```hcl
-# Minimal scope — any workflow in the repo on main can assume this role
-condition {
-  test     = "StringLike"
-  variable = "token.actions.githubusercontent.com:sub"
-  values   = ["repo:ORG/REPO:ref:refs/heads/main"]
-}
-```
-
-For privileged roles (e.g., AI agents, deploy roles), scope to a **specific workflow file** using `job_workflow_ref`. This prevents any new workflow added to the repo from assuming the role:
-
-```hcl
-# Tight scope — only the specific workflow file from main can assume this role
-condition {
-  test     = "StringLike"
-  variable = "token.actions.githubusercontent.com:sub"
-  values   = ["repo:ORG/REPO:*"]  # AWS requires sub to be non-empty; use wildcard here
-}
-condition {
-  test     = "StringEquals"
-  variable = "token.actions.githubusercontent.com:job_workflow_ref"
-  values   = ["ORG/REPO/.github/workflows/my-workflow.yml@refs/heads/main"]
-}
-```
-
-The `aud` condition is always required:
+For a repository using the legacy default subject, a branch-bound policy is:
 
 ```hcl
 condition {
@@ -63,7 +43,36 @@ condition {
   variable = "token.actions.githubusercontent.com:aud"
   values   = ["sts.amazonaws.com"]
 }
+condition {
+  test     = "StringEquals"
+  variable = "token.actions.githubusercontent.com:sub"
+  values   = ["repo:ORG/REPO:ref:refs/heads/main"]
+}
 ```
+
+The exact subject is repository-specific. New repositories using immutable
+subjects include owner/repository IDs. Environment jobs use an environment
+subject rather than the branch subject. Check the repository's subject settings
+and the actual claim format; preserve environment protection rules.
+
+To bind a reusable workflow, first configure GitHub to include
+`job_workflow_ref` inside the **subject**, then compare that complete subject in
+AWS. For the legacy-name format, a corresponding example is:
+
+```hcl
+condition {
+  test     = "StringEquals"
+  variable = "token.actions.githubusercontent.com:sub"
+  values   = ["repo:ORG/REPO:environment:production:job_workflow_ref:ORG/REPO/.github/workflows/deploy.yml@refs/heads/main"]
+}
+# Keep the aud condition above as well.
+```
+
+This requires the matching GitHub subject template; it does not work with the
+default subject. `job_workflow_ref` describes the called reusable workflow, not
+an arbitrary normal workflow. Do not broaden `sub` to `repo:ORG/REPO:*` to make
+an absent claim pass. Read [subject customization and migration](references/oidc-subjects.md)
+before changing an existing trust configuration.
 
 ## AI Agent Role Pattern (ReadOnlyAccess + Bedrock + Deny overrides)
 
@@ -93,8 +102,6 @@ resource "aws_iam_role_policy" "ai_agent_bedrock" {
         Action = [
           "bedrock:InvokeModel",
           "bedrock:InvokeModelWithResponseStream",
-          "bedrock:Converse",
-          "bedrock:ConverseStream",
         ]
         Resource = [
           # Direct foundation model ARNs
@@ -103,24 +110,12 @@ resource "aws_iam_role_policy" "ai_agent_bedrock" {
           "arn:aws:bedrock:*:*:inference-profile/*anthropic.*",
         ]
       },
-      # Anthropic models on Bedrock are AWS Marketplace SaaS products.
-      # Even when already subscribed at the account level, the *assuming role*
-      # must have Marketplace view/subscribe permissions or Bedrock returns
-      # AccessDenied regardless of the subscription status.
-      {
-        Effect = "Allow"
-        Action = [
-          "aws-marketplace:ViewSubscriptions",
-          "aws-marketplace:Subscribe",
-        ]
-        Resource = "*"
-      },
     ]
   })
 }
 
-# ReadOnlyAccess includes secretsmanager:GetSecretValue and kms:Decrypt.
-# Deny these explicitly so the agent cannot read secrets or tfstate.
+# ReadOnlyAccess permits broad data reads, including S3.
+# Explicit Deny also limits sensitive permissions added by other policies.
 resource "aws_iam_role_policy" "ai_agent_deny" {
   name = "deny-sensitive-reads"
   role = aws_iam_role.ai_agent.id
@@ -145,6 +140,24 @@ resource "aws_iam_role_policy" "ai_agent_deny" {
 }
 ```
 
+## Bedrock permissions and activation
+
+`Converse` uses `bedrock:InvokeModel`; streaming uses
+`bedrock:InvokeModelWithResponseStream`. API operation names are not additional
+IAM action names. See the [Converse API reference](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html).
+
+Model activation has separate account, provider and Marketplace prerequisites.
+Check [model access](https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html)
+for the selected model and activation principal before granting subscription
+permissions to a runtime role. A successful subscription alone does not establish
+all model access. The example above grants inference permissions, not activation.
+
+Current ReadOnlyAccess (v191, checked 2026-11-16) does not grant
+`secretsmanager:GetSecretValue` or `kms:Decrypt`. It still allows broad data
+reads, so review its [actual policy document](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/ReadOnlyAccess.html).
+The explicit sensitive-action Deny above protects against additional grants
+from other policies; it does not imply those actions came from ReadOnlyAccess.
+
 ## GitHub Actions Workflow Side
 
 ```yaml
@@ -165,12 +178,13 @@ jobs:
 
 ## Common Pitfalls
 
-- **Missing `aws-marketplace` permissions with Bedrock**: Even if the Bedrock subscription is active at the account level, the *assumed role* needs `aws-marketplace:ViewSubscriptions` (and sometimes `Subscribe`) or Bedrock API calls return `AccessDenied`. This is not mentioned in most Bedrock IAM documentation.
-
-- **Cross-region inference profile ARNs**: Bedrock cross-region inference uses `inference-profile` resource type with region-prefixed model IDs (`jp.anthropic.*`, `us.anthropic.*`, `global.anthropic.*`). The standard `foundation-model/anthropic.*` ARN only covers same-region invocations. You need **both** ARNs.
-
-- **`sub` condition must not be empty**: AWS OIDC validation requires at least one `sub` condition even when using `job_workflow_ref`. Use a wildcard (`repo:ORG/REPO:*`) as a fallback — the real scoping comes from `job_workflow_ref`.
-
-- **`job_workflow_ref` includes the full ref**: the value is `ORG/REPO/.github/workflows/FILE.yml@refs/heads/main` — not just the file path. Omitting the `@refs/heads/main` suffix means any branch can trigger the assume.
-
-- **ReadOnlyAccess includes sensitive read actions**: `secretsmanager:GetSecretValue`, `kms:Decrypt`, `s3:GetObject` are all included in ReadOnlyAccess. For agent roles that only need infrastructure inspection, add explicit Deny statements to prevent credential leakage.
+- Match the full subject to the repository's configured template. A wildcard
+  repository subject authorizes a wider set of jobs; it does not compensate for
+  a missing workflow claim. Embed `job_workflow_ref` in `sub` when required.
+- Include the complete reusable-workflow ref in that customized subject, such
+  as `@refs/heads/main`, and validate the exact resulting string.
+- Check inference-profile and underlying-model resource requirements for the
+  chosen model and region. Do not infer access from a different model's ARN.
+- Diagnose subscription/activation and inference authorization separately.
+- ReadOnlyAccess allows data retrieval. Use the narrow inspection permissions
+  and explicit data restrictions appropriate to the actual agent task.

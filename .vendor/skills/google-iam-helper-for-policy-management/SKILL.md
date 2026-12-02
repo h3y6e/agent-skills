@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/iam-helper-for-policy-management
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: d9246ed9d6e17e775d16371a25f2266bfdd312ca
     version: 1.0.1
 name: iam-helper-for-policy-management

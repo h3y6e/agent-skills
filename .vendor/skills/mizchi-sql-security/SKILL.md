@@ -2,10 +2,10 @@
 description: 'SQL injection screening for host code (MoonBit / TS / Rust) plus secretlint setup notes. Flags single-line template-literal or string-concat SQL builders, regardless of value source — the scanner is line-based and does NOT trace data flow, so a clean scan is not proof of safety (multi-line template literals are missed) and every hit needs a manual review or an explicit `// sql-security: ok` opt-out.'
 metadata:
     github-path: sql-security
-    github-pinned: main
-    github-ref: refs/heads/main
+    github-ref: refs/tags/waxa-v0.4.1
     github-repo: https://github.com/mizchi/skills
-    github-tree-sha: 7defc2a804e2bd133109eb9be499dab4b1ef80d5
+    github-repo-id: "1220092577"
+    github-tree-sha: edc4f87f88ac66740219d21e5f3b66d508824c34
     hermes:
         engines:
             - sqlite
@@ -120,7 +120,7 @@ The scanner regex is engine-agnostic. The SQL-keyword set works for SQLite / Pos
 
 ## Requirements
 
-- Node 20 or newer.
+- Node 24 or newer.
 
 ## Files
 

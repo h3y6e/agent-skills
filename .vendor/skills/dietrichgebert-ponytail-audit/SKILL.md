@@ -2,8 +2,9 @@
 description: 'Quality audit of a whole repo: bugs, security holes, what breaks under real load, risky code without tests, slow paths, and what to delete, merge or split. Ranked, each finding explained in plain English. One-shot report, changes nothing. Use for "audit this codebase", "review the whole repo", "find bloat", "what can I delete", /ponytail-audit.'
 metadata:
     github-path: skills/ponytail-audit
-    github-ref: refs/tags/v5.1.0
+    github-ref: refs/tags/v5.3.3
     github-repo: https://github.com/DietrichGebert/ponytail
+    github-repo-id: "1266797999"
     github-tree-sha: 0c1468092a2b011b7acd369becea098f0c17f1c0
 name: ponytail-audit
 ---

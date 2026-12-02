@@ -5,6 +5,7 @@ metadata:
     github-path: skills/nitro
     github-ref: refs/heads/main
     github-repo: https://github.com/antfu/skills
+    github-repo-id: "1143952193"
     github-tree-sha: adbd64c5be4af7342fa7928a5f95643e6589b8c4
     source: Generated from https://github.com/nitrojs/nitro, scripts located at https://github.com/antfu/skills
     version: 2026.9.25

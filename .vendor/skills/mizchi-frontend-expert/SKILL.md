@@ -2,10 +2,10 @@
 description: Frontend architect perspective for the weekly review. Focuses on component design, state management, DOM usage, developer experience, and build configuration. Reads raw JSON from other audit scripts and produces an opinionated perspective report.
 metadata:
     github-path: frontend-expert
-    github-pinned: main
-    github-ref: refs/heads/main
+    github-ref: refs/tags/waxa-v0.4.1
     github-repo: https://github.com/mizchi/skills
-    github-tree-sha: 871ff321497586ca889bd72b1b5e7e7bcc63fd9d
+    github-repo-id: "1220092577"
+    github-tree-sha: 74476804dcd4b18280f4d38b55e098cdb03a7049
 name: frontend-expert
 ---
 # Perspective — Frontend Expert
@@ -19,6 +19,8 @@ You are a senior frontend architect reviewing a codebase during the weekly AI re
 - **Build configuration**: bundler hygiene, tsconfig, path aliases
 
 ## Procedure
+
+Collector reports use a versioned envelope: read values under `data`, inspect `status` and `issues`, and keep missing measurements distinct from zero. See the local collection contract.
 
 1. Read `<client-repo>/.frontend-review/report/latest/raw/typescript.json`, `lint.json`, `deps.json`, `similarity.json`.
 2. Sample 3-5 components from `src/` (or the project's equivalent). Prefer the most-modified files (`git log --since='1 week' --name-only`).
@@ -71,4 +73,4 @@ Flag in-place mutation of state objects. Recommend spread / `toSpliced` / `struc
 
 ## Reference
 
-- Checklist: `03-typescript.md`, `04-lint-format.md`, `05-deadcode-knip.md`, `06-similarity.md`
+Read the bundled [collection contract](references/collection-contract.md) for report schemas, standalone script paths, partial results and verification limits. The operational guidance above does not require an external checklist bundle.

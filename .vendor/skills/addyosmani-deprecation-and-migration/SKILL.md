@@ -2,9 +2,10 @@
 description: Manages deprecation and migration. Use when removing old systems, APIs, or features. Use when migrating users from one implementation to another. Use when migrating a database schema in production, such as renaming or dropping a column without downtime (expand/contract). Use when deciding whether to maintain or sunset existing code.
 metadata:
     github-path: skills/deprecation-and-migration
-    github-ref: refs/tags/0.6.9
+    github-ref: refs/tags/0.6.18
     github-repo: https://github.com/addyosmani/agent-skills
-    github-tree-sha: 452a130309afc52a26beceb21f1467936e53a37c
+    github-repo-id: "1158722119"
+    github-tree-sha: ec16987cde352dc79e2e291aebec4756040fa30d
 name: deprecation-and-migration
 ---
 # Deprecation and Migration
@@ -149,6 +150,11 @@ class LegacyTaskService implements OldTaskAPI {
     const task = this.newService.findById(String(id));
     return this.toOldFormat(task);
   }
+
+  // Translate the new shape back into what old consumers expect
+  private toOldFormat(task: Task): OldTask {
+    return { id: Number(task.id), title: task.title, done: task.status === 'done' };
+  }
 }
 ```
 
@@ -161,7 +167,7 @@ function getTaskService(userId: string): TaskService {
   if (featureFlags.isEnabled('new-task-service', { userId })) {
     return new NewTaskService();
   }
-  return new LegacyTaskService();
+  return new OldTaskService();
 }
 ```
 

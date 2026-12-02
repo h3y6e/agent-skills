@@ -4,8 +4,9 @@ license: MIT
 metadata:
     author: vercel
     github-path: skills/react-best-practices
-    github-ref: refs/heads/main
+    github-ref: refs/tags/agent-skills-5a37a6329fbad3666c3207392a6a7c0110e92efb
     github-repo: https://github.com/vercel-labs/agent-skills
+    github-repo-id: "1112540808"
     github-tree-sha: 343db72180d05814949fef7d46be96b5c6ee86b3
     version: 1.0.0
 name: vercel-react-best-practices

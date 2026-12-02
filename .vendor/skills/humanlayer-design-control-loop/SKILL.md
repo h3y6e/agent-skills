@@ -4,6 +4,7 @@ metadata:
     github-path: plugins/design-control-loop/skills/design-control-loop
     github-ref: refs/heads/main
     github-repo: https://github.com/humanlayer/skills
+    github-repo-id: "1184901356"
     github-tree-sha: a8a023f8f62a384a76297b31d9f844c5ad3adf95
 name: design-control-loop
 ---

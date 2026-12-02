@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/gke-productionize
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: fd55fa0bafc09f6bfff51fd6b49bb58c0d0ab336
     version: 1.0.1
 name: gke-productionize

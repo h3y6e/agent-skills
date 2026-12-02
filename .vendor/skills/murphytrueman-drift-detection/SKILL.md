@@ -5,6 +5,7 @@ metadata:
     github-path: skills/drift-detection
     github-ref: refs/tags/v2.0.0
     github-repo: https://github.com/murphytrueman/design-system-ops
+    github-repo-id: "1177176514"
     github-tree-sha: b7415abfa9fb5bace42e96c7094e92d21bb02fd1
 name: drift-detection
 references:

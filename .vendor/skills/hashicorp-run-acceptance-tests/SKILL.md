@@ -4,8 +4,9 @@ license: MPL-2.0
 metadata:
     copyright: Copyright IBM Corp. 2026
     github-path: terraform/provider-development/skills/run-acceptance-tests
-    github-ref: refs/heads/main
+    github-ref: refs/tags/v1.0.0
     github-repo: https://github.com/hashicorp/agent-skills
+    github-repo-id: "1092101865"
     github-tree-sha: d03a2e4d86e071a2652507c185f151aacc477309
     version: 0.0.1
 name: run-acceptance-tests

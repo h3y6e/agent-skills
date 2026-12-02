@@ -5,8 +5,9 @@ description: |
 license: MIT
 metadata:
     github-path: skills/ponytail
-    github-ref: refs/tags/v5.3.2
+    github-ref: refs/tags/v5.3.3
     github-repo: https://github.com/DietrichGebert/ponytail
+    github-repo-id: "1266797999"
     github-tree-sha: e8d3fa76e7ff9223a784dbd4bcfc9ff46b3fa55d
 name: ponytail
 ---

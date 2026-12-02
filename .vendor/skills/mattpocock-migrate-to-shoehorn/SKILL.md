@@ -2,8 +2,9 @@
 description: Migrate test files from `as` type assertions to @total-typescript/shoehorn. Use when user mentions shoehorn, wants to replace `as` in tests, or needs partial test data.
 metadata:
     github-path: skills/misc/migrate-to-shoehorn
-    github-ref: refs/tags/v1.2.3
+    github-ref: refs/tags/v1.3.2
     github-repo: https://github.com/mattpocock/skills
+    github-repo-id: "1148788086"
     github-tree-sha: 0aea91a3599a4bf7aeec17e3262d4cbcfcbeec23
 name: migrate-to-shoehorn
 ---

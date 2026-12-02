@@ -5,6 +5,7 @@ metadata:
     github-path: skills/system-pitch
     github-ref: refs/tags/v2.0.0
     github-repo: https://github.com/murphytrueman/design-system-ops
+    github-repo-id: "1177176514"
     github-tree-sha: 8f49e780ad3287fee335a60c80bae2d745a4796e
 name: system-pitch
 references:

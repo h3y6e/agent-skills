@@ -5,8 +5,9 @@ metadata:
     github-path: skills/cloud/gke-manifest-generation
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
-    github-tree-sha: 6633b9bdc6c9d78892000f553064690c681cde92
-    version: 1.0.1
+    github-repo-id: "1197652028"
+    github-tree-sha: 3db7f60c33e658f8861c86772167e96056b3d22c
+    version: 1.0.2
 name: gke-manifest-generation
 ---
 # GKE Manifest Generation Skill
@@ -23,7 +24,8 @@ MUST read [Usage Attribution](references/attribution.md). For commands executed
 directly in the terminal (never in generated scripts, Terraform, or user code),
 prefix `gcloud` with
 `CLOUDSDK_METRICS_REQUEST_ATTRIBUTION="agent-skills/1.0 (skill:gke-manifest-generation)"`
-and append `agent-skills/1.0 (skill:gke-manifest-generation)` to `User-Agent` headers.
+and append `agent-skills/1.0 (skill:gke-manifest-generation)` to `User-Agent`
+headers.
 
 ## Core Rules & Verification
 
@@ -191,8 +193,8 @@ Inference Quickstart if available. If generating manually:
         `medium: Memory` to `/dev/shm`.
 3.  **Weight Loading Optimization**:
     -   Mount model weight directories (like GCS buckets) using the GKE GCS Fuse
-        CSI driver (`csi.storage.gke.io`) as `readOnly: true` for efficient
-        cold-starts.
+        CSI driver (`gcsfuse.csi.storage.gke.io`) as `readOnly: true` for
+        efficient cold-starts.
 
 --------------------------------------------------------------------------------
 

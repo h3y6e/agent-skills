@@ -2,10 +2,10 @@
 description: Meta-skill for mizchi's chezmoi dotfiles. Invoke ONLY when the user explicitly asks to manage / diff / apply chezmoi sources, add a skill to dotfiles, audit the APM vs chezmoi boundary, or initialize a new machine. Covers source location, diff/apply flow, skill addition, pre-push (pkfire + secretlint). Do NOT auto-invoke when the task only happens to touch a path under ~/.claude/, ~/.config/, or ~/.zshrc — consult only on explicit dotfile-management intent.
 metadata:
     github-path: chezmoi-management
-    github-pinned: main
-    github-ref: refs/heads/main
+    github-ref: refs/tags/waxa-v0.4.1
     github-repo: https://github.com/mizchi/skills
-    github-tree-sha: 983f673d20abbf30b434f80d492c0fa3e0142014
+    github-repo-id: "1220092577"
+    github-tree-sha: e2edf5eff1c25c48556181d0fc297489ae36cd00
 name: chezmoi-management
 ---
 # chezmoi Management (mizchi personal)
@@ -130,7 +130,7 @@ cd $(chezmoi source-path)
 pkf hooks install   # writes .git/hooks/pre-push (secretlint over outgoing diff)
 
 # 5. apm install -g already fired via run_after_apm-install.sh during step 2.
-#    To pick up upstream updates later: apm install -g --update
+#    To pick up upstream updates later: apm update -g <requested-package> --yes
 ```
 
 ## Skill-addition flow (my personal routine)

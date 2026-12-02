@@ -5,10 +5,18 @@ metadata:
     github-path: skills/cloud/firebase-basics
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
-    github-tree-sha: 3b8e91dd3f24b511c92a23246bad949bbfe6fcae
+    github-repo-id: "1197652028"
+    github-tree-sha: ebe6a03411d41d7aff8251a1e1c56885fd8e7f4c
+    version: 1.0.1
 name: firebase-basics
 ---
 # Firebase Basics
+
+## Usage Attribution
+
+**MUST READ**: Before executing any `gcloud`, REST API, or MCP command, you
+MUST read and follow the instructions in
+[Usage Attribution](references/attribution.md).
 
 ## Prerequisites
 

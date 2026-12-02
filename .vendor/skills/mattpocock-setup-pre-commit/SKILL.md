@@ -2,8 +2,9 @@
 description: Set up Husky pre-commit hooks with lint-staged (Prettier), type checking, and tests in the current repo. Use when user wants to add pre-commit hooks, set up Husky, configure lint-staged, or add commit-time formatting/typechecking/testing.
 metadata:
     github-path: skills/misc/setup-pre-commit
-    github-ref: refs/tags/v1.3.1
+    github-ref: refs/tags/v1.3.2
     github-repo: https://github.com/mattpocock/skills
+    github-repo-id: "1148788086"
     github-tree-sha: 5b63f9f665bacc9be04cae51982e9ef1469d6699
 name: setup-pre-commit
 ---

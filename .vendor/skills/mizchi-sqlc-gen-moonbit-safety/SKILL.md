@@ -2,10 +2,10 @@
 description: Post-generation safety checks for sqlc-gen-moonbit + Cloudflare D1. Use when a MoonBit Worker uses sqlc-gen-moonbit and you need to gate against BigInt-bind hangs (D1 1101) and SQL placeholder mix.
 metadata:
     github-path: sqlc-gen-moonbit-safety
-    github-pinned: main
-    github-ref: refs/heads/main
+    github-ref: refs/tags/waxa-v0.4.1
     github-repo: https://github.com/mizchi/skills
-    github-tree-sha: 4cf7a2511441eb63afa2aa0df9a63048a622897a
+    github-repo-id: "1220092577"
+    github-tree-sha: 29d615f7b53098f33233e00c0ab322605fcb8121
 name: sqlc-gen-moonbit-safety
 ---
 # sqlc-gen-moonbit safety gates
@@ -62,9 +62,13 @@ Reference test pattern: spins up a tmpdir project with synthetic `sqlc_types.mbt
 
 `db:verify` should fire in CI (and ideally in the build pipeline) so a regen drift can't ship.
 
+## Compiler upgrades
+
+With [MoonBit v0.10.19](https://www.moonbitlang.com/updates/2026/11/05/index), also inspect the generated JS boundary: `Array` in JS FFI is deprecated and the next release changes its layout. A D1 bind argument collection must reach JS as a native array; convert an internal collection to `FixedArray` at that boundary. These scripts check scalar bind conversion and SQL placeholder styles; they do not verify array ABI compatibility. Keep this check in the generator or its typed adapter and test the generated Worker against D1.
+
 ## References
 
-- [`references/d1-bind-hang.md`](references/d1-bind-hang.md) — the BigInt → 1101 chain in detail, including how to recognize it from a `wrangler tail` session.
+- [`references/d1-bind-hang.md`](references/d1-bind-hang.md) — the BigInt → 1101 chain in detail, including how to recognize it from a `Workers Logs` session.
 
 ## Source
 

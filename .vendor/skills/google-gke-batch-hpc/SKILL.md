@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/gke-batch-hpc
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 6419665cbe169720679de5cde1a58042ff0a8aa3
     version: 1.0.1
 name: gke-batch-hpc

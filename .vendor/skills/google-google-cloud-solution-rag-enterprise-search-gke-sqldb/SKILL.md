@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/google-cloud-solution-rag-enterprise-search-gke-sqldb
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 6aba35afeae09f4041604fb0acd1f71c966c6581
     version: 1.0.1
 name: google-cloud-solution-rag-enterprise-search-gke-sqldb

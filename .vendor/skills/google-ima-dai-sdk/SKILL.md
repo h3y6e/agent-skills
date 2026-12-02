@@ -7,8 +7,9 @@ metadata:
     github-path: skills/ads/ima-dai-sdk
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
-    github-tree-sha: 3473f789a03815294e77a174edaf3d53b344333f
-    version: 1.0.0
+    github-repo-id: "1197652028"
+    github-tree-sha: afac3e75f10d934e29febeb9a8d760eaefc550c3
+    version: 1.0.1
 name: ima-dai-sdk
 ---
 # IMA DAI SDK

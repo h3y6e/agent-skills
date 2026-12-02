@@ -4,6 +4,7 @@ metadata:
     github-path: startup-positioning
     github-ref: refs/tags/v1.10.0
     github-repo: https://github.com/ferdinandobons/startup-skill
+    github-repo-id: "1174682625"
     github-tree-sha: 36696ccbe2be8bf3a1ea3eee017c00e0c6eb6812
 name: startup-positioning
 ---

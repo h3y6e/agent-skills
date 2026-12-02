@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/gke-reliability
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 209c3a0bd9bfe0183d4945f7b021b6610effab2d
     version: 1.0.2
 name: gke-reliability

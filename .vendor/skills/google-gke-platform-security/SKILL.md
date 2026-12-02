@@ -5,8 +5,9 @@ metadata:
     github-path: skills/cloud/gke-platform-security
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
-    github-tree-sha: 57220e48a5fbee2421c4a3a9f292d6c55609a433
-    version: 1.0.2
+    github-repo-id: "1197652028"
+    github-tree-sha: 4690f3eaabb5b6d4ff7197276e025fd3e025e6dc
+    version: 1.0.3
 name: gke-platform-security
 ---
 # GKE Platform Security
@@ -57,6 +58,7 @@ gcloud container clusters describe <CLUSTER_NAME> --region <REGION> \
 # Enable if not already (Day-1 change)
 gcloud container clusters update <CLUSTER_NAME> --region <REGION> \
   --enable-secret-manager \
+  --enable-secret-manager-rotation \
   --secret-manager-rotation-interval=120s \
   --quiet
 ```
@@ -115,9 +117,11 @@ gcloud container clusters update <CLUSTER_NAME> --region <REGION> \
   --enable-shielded-nodes \
   --quiet
 
-# Enable GKE Sandbox (gVisor) runtime on an existing cluster
-gcloud container clusters update <CLUSTER_NAME> --region <REGION> \
-  --enable-gke-sandbox \
+# Enable GKE Sandbox (gVisor) runtime on a Standard cluster node pool
+gcloud container node-pools create <NODE_POOL_NAME> \
+  --cluster=<CLUSTER_NAME> \
+  --region=<REGION> \
+  --sandbox=type=gvisor \
   --quiet
 ```
 
@@ -191,6 +195,7 @@ gcloud projects add-iam-policy-binding <PROJECT_ID> \
   --member "serviceAccount:<GSA_NAME>@<PROJECT_ID>.iam.gserviceaccount.com" \
   --role "roles/pubsub.subscriber" \
   --quiet
+```
 
 ## Resources
 
@@ -200,4 +205,3 @@ gcloud projects add-iam-policy-binding <PROJECT_ID> \
 - [Binary Authorization on GKE](https://cloud.google.com/binary-authorization/docs/setting-up)
 - [Shielded GKE Nodes](https://cloud.google.com/kubernetes-engine/docs/how-to/shielded-gke-nodes)
 - [GKE Sandbox (gVisor)](https://cloud.google.com/kubernetes-engine/docs/how-to/sandbox-pods)
-```

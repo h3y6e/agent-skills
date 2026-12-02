@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/gke-ai-troubleshooting-tpu-mxla-hang
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: ee7386ee81dcdb3cc8e69d89e746e5a76a02bddd
     version: 1.0.1
 name: gke-ai-troubleshooting-tpu-mxla-hang

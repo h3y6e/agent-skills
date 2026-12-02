@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/architect
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: c251a8599b9d9bb90d366eae92f542ba3fe5c773
 name: architect
 ---

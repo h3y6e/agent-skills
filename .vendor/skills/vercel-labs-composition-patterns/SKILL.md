@@ -4,8 +4,9 @@ license: MIT
 metadata:
     author: vercel
     github-path: skills/composition-patterns
-    github-ref: refs/heads/main
+    github-ref: refs/tags/agent-skills-5a37a6329fbad3666c3207392a6a7c0110e92efb
     github-repo: https://github.com/vercel-labs/agent-skills
+    github-repo-id: "1112540808"
     github-tree-sha: bf90d0a4b83ea054653350f9c67f6de235d3a368
     version: 1.0.0
 name: vercel-composition-patterns

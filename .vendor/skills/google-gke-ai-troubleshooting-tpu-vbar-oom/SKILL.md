@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/gke-ai-troubleshooting-tpu-vbar-oom
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: d5d2d05f2421d6b4af3ba4619843f70dfbc3a147
     version: 1.0.1
 name: gke-ai-troubleshooting-tpu-vbar-oom

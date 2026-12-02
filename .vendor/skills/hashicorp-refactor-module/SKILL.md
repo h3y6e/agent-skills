@@ -3,8 +3,9 @@ description: Transform monolithic Terraform configurations into reusable, mainta
 metadata:
     copyright: Copyright IBM Corp. 2026
     github-path: terraform/module-generation/skills/refactor-module
-    github-ref: refs/heads/main
+    github-ref: refs/tags/v1.0.0
     github-repo: https://github.com/hashicorp/agent-skills
+    github-repo-id: "1092101865"
     github-tree-sha: 3b4f5f862b4c27a3fe3d4702c37ac3a8e11e03f7
     version: 0.0.1
 name: refactor-module

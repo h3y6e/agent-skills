@@ -2,8 +2,9 @@
 description: Generate Terraform HCL code following HashiCorp's official style conventions and best practices. Use when writing, reviewing, or generating Terraform configurations.
 metadata:
     github-path: terraform/code-generation/skills/terraform-style-guide
-    github-ref: refs/heads/main
+    github-ref: refs/tags/v1.0.0
     github-repo: https://github.com/hashicorp/agent-skills
+    github-repo-id: "1092101865"
     github-tree-sha: 6479909cfba618b042f2272d160d68af1a48f96b
 name: terraform-style-guide
 ---

@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/principle-laziness-protocol
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: cb8aa817489838fe615d0dfe321d263e8a3f1faa
 name: principle-laziness-protocol
 ---

@@ -2,9 +2,9 @@
 description: Operate ast-grep as a project lint tool. Covers sgconfig.yml, fix/rewrite rules, constraints, transform, testing, and CI. Use when writing rules ast-grep can express but general-purpose linters cannot.
 metadata:
     github-path: ast-grep-practice
-    github-pinned: main
-    github-ref: refs/heads/main
+    github-ref: refs/tags/waxa-v0.4.1
     github-repo: https://github.com/mizchi/skills
+    github-repo-id: "1220092577"
     github-tree-sha: 390a01a6ee32fa2a79c68e7e92ec2cc117a09076
 name: ast-grep-practice
 ---

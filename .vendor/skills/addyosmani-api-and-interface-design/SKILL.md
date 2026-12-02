@@ -2,9 +2,10 @@
 description: Guides stable API and interface design. Use when designing APIs, module boundaries, or any public interface. Use when creating REST or GraphQL endpoints, defining type contracts between modules, or establishing boundaries between frontend and backend.
 metadata:
     github-path: skills/api-and-interface-design
-    github-ref: refs/tags/0.6.12
+    github-ref: refs/tags/0.6.18
     github-repo: https://github.com/addyosmani/agent-skills
-    github-tree-sha: 3234ce9609d7ce2fc49b2a51fb64e118d20c7e85
+    github-repo-id: "1158722119"
+    github-tree-sha: f5d5abdf47ee8817f71a481eaaff9484bccdeda7
 name: api-and-interface-design
 ---
 # API and Interface Design
@@ -200,7 +201,9 @@ The unique constraint *is* the mechanism. A store that cannot enforce uniqueness
 
 ```typescript
 if (existing.requestHash !== hash(req.body)) {
-  return res.status(422).json({ error: 'idempotency key reused with a different payload' });
+  return res.status(422).json({
+    error: { code: 'IDEMPOTENCY_KEY_REUSED', message: 'Idempotency key reused with a different payload' },
+  });
 }
 ```
 

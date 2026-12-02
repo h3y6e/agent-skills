@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/how
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: 9c370cd686f570877a24997e9ccfba0f49096f00
 name: how
 ---

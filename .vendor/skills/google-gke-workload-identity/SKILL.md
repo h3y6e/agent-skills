@@ -5,8 +5,9 @@ metadata:
     github-path: skills/cloud/gke-workload-identity
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
-    github-tree-sha: 92fc8bfbed9f8c682d1ec9f33c5f1b776fbfdc94
-    version: 1.0.2
+    github-repo-id: "1197652028"
+    github-tree-sha: 23078b1bd2c40dc9186da08b98eecfcec617100f
+    version: 1.0.3
 name: gke-workload-identity
 ---
 # GKE Workload Identity Federation Troubleshooting Skill
@@ -146,8 +147,9 @@ gcloud container node-pools describe "{node_pool}" --cluster "{cluster}" \
     the GKE metadata server; this is the usual cause of "runs as the node
     default service account". Remediation: enable
     `--workload-metadata=GKE_METADATA` on the node pool (propose to a human;
-    recreates nodes). This is a **node-pool configuration** problem — not a KSA
-    annotation or IAM binding problem — so do not change KSA annotations or IAM
+    immediately affects running workloads and might disrupt workloads using the
+    node service account). This is a **node-pool configuration** problem — not a
+    KSA annotation or IAM binding problem — so do not change KSA annotations or
     bindings to fix it. When the symptom is "runs as the node default service
     account", say so explicitly: the root cause is the node pool's
     `workloadMetadataConfig.mode`, and the KSA annotation and IAM bindings are
@@ -367,7 +369,7 @@ This skill is derived from public Google Cloud documentation:
     — node-pool `--workload-metadata=GKE_METADATA`, the direct-binding
     `principal://...` identifier, and the legacy
     `serviceAccount:PROJECT_ID.svc.id.goog[NAMESPACE/KSA_NAME]` member format.
--   [Search IAM policies (Cloud Asset Inventory)](https://cloud.google.com/asset-inventory/docs/searching-iam-policies)
+-   [Search IAM policies (Cloud Asset Inventory)](https://docs.cloud.google.com/asset-inventory/docs/search-allow-policies)
     — `gcloud asset search-all-iam-policies` for auditing a principal's
     bindings.
 -   [View GKE logs](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/view-logs.md.txt)

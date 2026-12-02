@@ -6,6 +6,7 @@ metadata:
     github-path: skills/cloud/agent-platform-alert-configuration
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: cd152e0bbc1e7ae32d429cb6504016386e53ed29
     version: 1.0.1
 name: agent-platform-alert-configuration

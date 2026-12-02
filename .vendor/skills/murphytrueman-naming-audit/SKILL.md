@@ -5,6 +5,7 @@ metadata:
     github-path: skills/naming-audit
     github-ref: refs/tags/v2.0.0
     github-repo: https://github.com/murphytrueman/design-system-ops
+    github-repo-id: "1177176514"
     github-tree-sha: e0c5568a772688a8f28db3f72ae4cc282b613f07
 name: naming-audit
 references:

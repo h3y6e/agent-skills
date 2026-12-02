@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/google-cloud-recipe-onboarding
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 7734d0c82a97791a3e668dd1c6d33a929052e1cc
     version: 1.0.1
 name: google-cloud-recipe-onboarding

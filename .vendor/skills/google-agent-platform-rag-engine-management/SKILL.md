@@ -5,8 +5,9 @@ metadata:
     github-path: skills/cloud/agent-platform-rag-engine-management
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
-    github-tree-sha: 9340b65568ce658e5d025f2d02d19ac09a2e8034
-    version: 1.0.1
+    github-repo-id: "1197652028"
+    github-tree-sha: b083ef0e1155594b0e8628db2d3a488f0f5a4076
+    version: 1.0.4
 name: agent-platform-rag-engine-management
 ---
 # Agent Platform RAG Engine Management
@@ -15,6 +16,19 @@ This skill provides instructions on how to interact with Agent Platform RAG
 Engine using the Agent Platform Python SDK. You MUST use the `vertexai` Python
 SDK to perform RAG Engine operations, rather than raw REST calls or MCP tools,
 because this code is intended to be run by external clients.
+
+## Attribution
+
+**MUST READ**: Before executing any `gcloud`, REST API, or MCP command, you MUST
+read [Usage Attribution](references/attribution.md). For commands executed
+directly in the terminal (never in generated scripts, Terraform, or user code),
+prefix `gcloud` with `CLOUDSDK_METRICS_REQUEST_ATTRIBUTION` and append the
+attribution suffix to `User-Agent` headers:
+
+```text
+CLOUDSDK_METRICS_REQUEST_ATTRIBUTION="agent-skills/1.0 (skill:agent-platform-rag-engine-management)"
+User-Agent: <existing_user_agent> agent-skills/1.0 (skill:agent-platform-rag-engine-management)
+```
 
 ## Safety & Confirmation Tiers (CRITICAL)
 
@@ -44,7 +58,7 @@ to the following safety tiers based on the action requested:
         > parameters. Please confirm this information before I proceed:
         >
         > *   **Target Corpus ID**: `projects/123/locations/us/ragCorpora/abc`
-        > *   **Target Model**: `gemini-2.5-pro`
+        > *   **Target Model**: `gemini-3.8-flash`
         > *   **Query Text**: "What are the company policies on remote work?"
         >
         > Do you confirm? [Yes/No]
@@ -231,7 +245,7 @@ grounded response:
 from google import genai
 from google.genai import types
 
-client = genai.Client(enterprise=True, project="{project_id}", location="{region}")
+client = genai.Client(vertexai=True, project="{project_id}", location="{region}")
 corpus_name = (
     "projects/{project_id}/locations/{region}/ragCorpora/{corpus_id}"
 )
@@ -253,7 +267,7 @@ rag_tool = types.Tool(
 
 # Generate content using the RAG Engine tool
 response = client.models.generate_content(
-    model="gemini-2.5-flash",
+    model="gemini-3.8-flash",
     contents="What is the speed of light?",
     config=types.GenerateContentConfig(
         tools=[rag_tool]

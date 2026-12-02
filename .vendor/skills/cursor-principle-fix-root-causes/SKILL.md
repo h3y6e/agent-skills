@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/principle-fix-root-causes
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: 6edd70a10872c757a49aac1d0b7a34e696901ac3
 name: principle-fix-root-causes
 ---

@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/managed-airflow-dag-authoring
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 3f54ce22cdd746eb58e6406c50c844feb713fe8c
     version: 1.0.1
 name: managed-airflow-dag-authoring

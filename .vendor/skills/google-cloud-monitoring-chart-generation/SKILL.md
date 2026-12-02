@@ -14,6 +14,7 @@ metadata:
     github-path: skills/cloud/cloud-monitoring-chart-generation
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: b7779592355f6f302a34c759e0e5c16a30b50108
     version: 1.0.2
 name: cloud-monitoring-chart-generation

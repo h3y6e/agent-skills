@@ -5,6 +5,7 @@ metadata:
     github-path: skills/system-health
     github-ref: refs/tags/v2.0.0
     github-repo: https://github.com/murphytrueman/design-system-ops
+    github-repo-id: "1177176514"
     github-tree-sha: 25b251195c445d51635deb657277d759067d3877
 name: system-health
 references:

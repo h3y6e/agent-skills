@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/automate-me
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: de8885f352a7d778a560ea34d203fc3ab5b7055a
 name: automate-me
 ---

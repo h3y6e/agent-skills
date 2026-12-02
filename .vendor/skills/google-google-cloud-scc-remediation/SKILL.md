@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/google-cloud-scc-remediation
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: cb75a6bba4fd780828072da1e65bda7ec6353a19
     version: 1.0.1
 name: google-cloud-scc-remediation

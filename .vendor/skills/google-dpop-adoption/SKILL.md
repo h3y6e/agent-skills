@@ -5,8 +5,9 @@ metadata:
     github-path: skills/identity/dpop-adoption
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
-    github-tree-sha: 8d2c0ff3aad88a8bc875e01a7d99b3d3dd4673d9
-    version: 1.0.0
+    github-repo-id: "1197652028"
+    github-tree-sha: 6826d91d1fc2042a8cb801dc50934923c8a6431c
+    version: 1.0.1
 name: dpop-adoption
 ---
 # DPoP Adoption & Identity Security Architecture
@@ -37,9 +38,14 @@ following strict security invariants:
     name: 'ECDSA', namedCurve: 'P-256' }`.
 -   **CRITICAL SECURITY GUARDRAIL:** The private key MUST be configured as
     **non-extractable** (`extractable: false`). This guarantees the private key
-    can never leave the hardware cryptographic boundary (Secure Enclave, Android
-    KeyStore, or JS sandbox memory), thwarting XSS and dependency token theft
-    attacks.
+    can never leave the platform's cryptographic boundary (Secure Enclave,
+    Android KeyStore, or JS sandbox memory), thwarting XSS and dependency token
+    theft attacks.
+-   **Runtime Persistence Scope:** In-memory WebCrypto (`extractable: false`)
+    key generation applies to browser/IndexedDB contexts and single-process
+    runtime harnesses; multi-instance or persistent server-side Node.js
+    deployments should bind DPoP private keys via KMS/HSM/TPM so bound refresh
+    tokens survive process restarts.
 -   The public key MUST remain exportable (`extractable: true`) to allow
     emitting JSON Web Keys (JWKs).
 

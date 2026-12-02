@@ -2,10 +2,10 @@
 description: Methodology for iteratively improving agent-facing instructions (skills / slash commands / CLAUDE.md / code-gen prompts) via bias-free executor + two-sided evaluation (self-report + instruction-side metrics). Meta-skill, invoke ONLY when the user explicitly asks for an "empirical" eval of a prompt or skill, or for the Iter-0 description / body consistency check. Do NOT auto-invoke after every skill edit; this loop is operator-triggered by name.
 metadata:
     github-path: empirical-prompt-tuning
-    github-pinned: main
-    github-ref: refs/heads/main
+    github-ref: refs/tags/waxa-v0.4.1
     github-repo: https://github.com/mizchi/skills
-    github-tree-sha: f77c32a428257ee43bbcdd7de08b14f57fe38bb4
+    github-repo-id: "1220092577"
+    github-tree-sha: f029452eaf067f88189db51c288cdb0258ce4e79
 name: empirical-prompt-tuning
 ---
 # Empirical Prompt Tuning

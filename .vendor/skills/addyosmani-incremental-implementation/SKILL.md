@@ -2,9 +2,10 @@
 description: Delivers changes incrementally in thin, verifiable slices. Use when implementing any feature or change that touches more than one file, or when picking up the next task from a plan. Use when rolling a change out behind a feature flag, when you're about to write a large amount of code at once, or when a task feels too big to land in one step.
 metadata:
     github-path: skills/incremental-implementation
-    github-ref: refs/tags/0.6.10
+    github-ref: refs/tags/0.6.18
     github-repo: https://github.com/addyosmani/agent-skills
-    github-tree-sha: a3e2fab3e3b97e078e2404a505c4b2fa5e123c9b
+    github-repo-id: "1158722119"
+    github-tree-sha: 14b65b99ad49530423806aaef3a18d0497a7bf5b
 name: incremental-implementation
 ---
 # Incremental Implementation
@@ -250,4 +251,4 @@ After completing all increments for a task:
 
 ## See Also
 
-Per-increment verification is the local check. Before declaring a task done, apply the project-wide Definition of Done as the final gate, the standing bar every increment clears regardless of the task. See `../../references/definition-of-done.md`.
+Per-increment verification is the local check. Before declaring a task done, apply the project-wide Definition of Done as the final gate, the standing bar every increment clears regardless of the task. See `references/shared/definition-of-done.md`.

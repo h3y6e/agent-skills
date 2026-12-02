@@ -5,6 +5,7 @@ metadata:
     github-path: skills/token-compliance
     github-ref: refs/tags/v2.0.0
     github-repo: https://github.com/murphytrueman/design-system-ops
+    github-repo-id: "1177176514"
     github-tree-sha: b0b5831e77c84f949116564d33f891ee79835fe8
 name: token-compliance
 references:

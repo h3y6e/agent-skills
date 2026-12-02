@@ -2,9 +2,9 @@
 description: Persist flaker's DuckDB storage across GitHub Actions runs and feed it from multiple sources (vitest reports, custom adapter reports, etc.). Use when wiring `@mizchi/flaker` into a new repo's CI, adding a new ingest source to an existing flaker setup, or debugging why `flaker apply` / `flaker run --gate ...` "lost its history" between runs. Encodes the cache key shape, fetch-depth requirements, `--changed` derivation, and the import-step placement that internal flaker users converged on.
 metadata:
     github-path: flaker-storage-cache-on-ci
-    github-pinned: main
-    github-ref: refs/heads/main
+    github-ref: refs/tags/waxa-v0.4.1
     github-repo: https://github.com/mizchi/skills
+    github-repo-id: "1220092577"
     github-tree-sha: 5344cf852f178bc5a71ec35605fde87664a6cd68
 name: flaker-storage-cache-on-ci
 ---

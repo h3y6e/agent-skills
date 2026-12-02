@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/principle-model-the-domain
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: 90e1d94729175ce6899cc57e5b0250dbf73de8b4
 name: principle-model-the-domain
 ---

@@ -4,6 +4,7 @@ metadata:
     github-path: startup-pitch
     github-ref: refs/tags/v1.10.0
     github-repo: https://github.com/ferdinandobons/startup-skill
+    github-repo-id: "1174682625"
     github-tree-sha: 1c51b23f6e80ee1271a46da14c08c34d5d83dfdb
 name: startup-pitch
 ---

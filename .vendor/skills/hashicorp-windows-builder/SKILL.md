@@ -2,8 +2,9 @@
 description: Build Windows images with Packer using WinRM communicator and PowerShell provisioners. Use when creating Windows AMIs, Azure images, or VMware templates.
 metadata:
     github-path: packer/builders/skills/windows-builder
-    github-ref: refs/heads/main
+    github-ref: refs/tags/v1.0.0
     github-repo: https://github.com/hashicorp/agent-skills
+    github-repo-id: "1092101865"
     github-tree-sha: 4e4f898c1ea5da004b143dbd03cab934b5162abc
 name: windows-builder
 ---

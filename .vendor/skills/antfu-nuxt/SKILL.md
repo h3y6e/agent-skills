@@ -5,14 +5,15 @@ metadata:
     github-path: skills/nuxt
     github-ref: refs/heads/main
     github-repo: https://github.com/antfu/skills
-    github-tree-sha: 2c8e2b122a4b45edbdac04a334800c1d16da5c12
+    github-repo-id: "1143952193"
+    github-tree-sha: 0a40aa880ede10a3247e432eceff383eb64cad5c
     source: Generated from https://github.com/nuxt/nuxt, scripts located at https://github.com/antfu/skills
-    version: 2026.9.25
+    version: 2026.11.5
 name: nuxt
 ---
 Nuxt is a full-stack Vue framework that provides server-side rendering, file-based routing, auto-imports, and a powerful module system. It uses Nitro as its server engine for universal deployment across Node.js, serverless, and edge platforms.
 
-> The skill is based on Nuxt 5.x (`5.0.0-0`), generated at 2026-09-25.
+> The skill is based on Nuxt 5.x (`5.0.0-0`), generated at 2026-11-05.
 
 > **Directory layout:** the default `srcDir` is `app/` — Vue app code (`app.vue`, `components/`, `composables/`, `pages/`, etc.) lives under `app/`, while `server/`, `shared/`, `public/`, `modules/`, `layers/` and `nuxt.config.ts` stay at the project root. The `~`/`@` aliases point at `app/`; use `~~`/`@@` for the root.
 

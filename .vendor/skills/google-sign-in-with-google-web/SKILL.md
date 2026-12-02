@@ -5,8 +5,9 @@ metadata:
     github-path: skills/identity/sign-in-with-google-web
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
-    github-tree-sha: 4e1c7b8b8a2f2da8d678290ab8861b679b692bf7
-    version: 1.0.0
+    github-repo-id: "1197652028"
+    github-tree-sha: c1978d75042279db889b686d55381b913b3879bc
+    version: 1.0.1
 name: sign-in-with-google-web
 ---
 # Sign In With Google (SiwG) Integration & Security Architecture

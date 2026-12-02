@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/gke-ai-troubleshooting-tpu-metrics-monitoring
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 47dcb9f74fab7501e9fcb8bbbe031f20af76780a
     version: 1.0.1
 name: gke-ai-troubleshooting-tpu-metrics-monitoring

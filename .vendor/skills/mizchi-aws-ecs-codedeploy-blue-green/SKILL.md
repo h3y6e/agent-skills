@@ -2,9 +2,9 @@
 description: ECS blue/green deployment patterns. Recommends ALB-native weighted target groups as the simpler default; covers CodeDeploy as a reference for teams that already use it or need pipeline-integrated rollback. Use when choosing or debugging ECS blue/green infrastructure.
 metadata:
     github-path: aws-ecs-codedeploy-blue-green
-    github-pinned: main
-    github-ref: refs/heads/main
+    github-ref: refs/tags/waxa-v0.4.1
     github-repo: https://github.com/mizchi/skills
+    github-repo-id: "1220092577"
     github-tree-sha: 852dff83539c8d56f567bad9cb0bba136fcf5336
 name: aws-ecs-codedeploy-blue-green
 ---

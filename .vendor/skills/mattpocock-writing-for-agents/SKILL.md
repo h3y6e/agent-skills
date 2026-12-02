@@ -2,8 +2,9 @@
 description: Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md.
 metadata:
     github-path: skills/productivity/writing-for-agents
-    github-ref: refs/tags/v1.3.1
+    github-ref: refs/tags/v1.3.2
     github-repo: https://github.com/mattpocock/skills
+    github-repo-id: "1148788086"
     github-tree-sha: ad2925850efb8973a72d2e666f7a975f9a2d4a9b
 name: writing-for-agents
 ---

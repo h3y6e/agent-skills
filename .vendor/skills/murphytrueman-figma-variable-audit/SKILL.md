@@ -5,6 +5,7 @@ metadata:
     github-path: skills/figma-variable-audit
     github-ref: refs/tags/v2.0.0
     github-repo: https://github.com/murphytrueman/design-system-ops
+    github-repo-id: "1177176514"
     github-tree-sha: ba86eada240b39f5e4dd2c79c5f3ced7ff87b8da
 name: figma-variable-audit
 references:

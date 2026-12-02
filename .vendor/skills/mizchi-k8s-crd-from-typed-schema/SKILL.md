@@ -2,9 +2,9 @@
 description: Use when generating Kubernetes CustomResourceDefinitions from a typed schema source (zod / TypeBox / Valibot / json-schema). Covers the Structural Schema dialect's restrictions, the /status subresource trap, the metadata-prohibition rule, and plural inflection — the four pitfalls that bite on first attempt.
 metadata:
     github-path: k8s-crd-from-typed-schema
-    github-pinned: main
-    github-ref: refs/heads/main
+    github-ref: refs/tags/waxa-v0.4.1
     github-repo: https://github.com/mizchi/skills
+    github-repo-id: "1220092577"
     github-tree-sha: 3ee5f2797ee71d193998903cbc2d1aa667dfdce5
 name: k8s-crd-from-typed-schema
 ---

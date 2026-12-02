@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/reframe
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: 69c91262372cacf9182c0434077c4b8c844a9ebf
 name: reframe
 ---

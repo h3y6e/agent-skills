@@ -5,6 +5,7 @@ metadata:
     github-path: skills/deprecation-process
     github-ref: refs/tags/v2.0.0
     github-repo: https://github.com/murphytrueman/design-system-ops
+    github-repo-id: "1177176514"
     github-tree-sha: a3dce88c808ca6116b934ab27119e811bbe6d551
 name: deprecation-process
 references:

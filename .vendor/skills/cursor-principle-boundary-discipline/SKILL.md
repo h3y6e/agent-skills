@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/principle-boundary-discipline
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: d7c9f885052de6177eb888c51c22285f4d225278
 name: principle-boundary-discipline
 ---

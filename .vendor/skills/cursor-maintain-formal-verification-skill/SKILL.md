@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/maintain-formal-verification-skill
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: 0b843c90b8b04a639dbd86fec9795610374715f2
 name: maintain-formal-verification-skill
 ---

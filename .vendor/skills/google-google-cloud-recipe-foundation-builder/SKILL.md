@@ -7,6 +7,7 @@ metadata:
     github-path: skills/cloud/google-cloud-recipe-foundation-builder
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: f38d60ab7f3c70796e7db0c07fb750170b906cc1
     version: 1.0.1
 name: google-cloud-recipe-foundation-builder

@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/spanner-basics
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 8e0f0cc4dd94e65f0ad7c80a1c3f857786be6ab8
     version: 1.1.2
 name: spanner-basics

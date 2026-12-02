@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/principle-minimize-reader-load
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: 83722d6d8707f842217b7e1e611b77933c1eb4a8
 name: principle-minimize-reader-load
 ---

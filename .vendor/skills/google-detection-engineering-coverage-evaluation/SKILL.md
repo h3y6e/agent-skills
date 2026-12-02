@@ -5,13 +5,15 @@ metadata:
     github-path: skills/cloud/detection-engineering-coverage-evaluation
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
-    github-tree-sha: 6ccccecaec70c19378e7d0838becdd1079b18d67
-    version: 1.0.2
+    github-repo-id: "1197652028"
+    github-tree-sha: de2d15e57e40a6c18093ed5077de892ba71e7150
+    version: 1.0.3
 name: detection-engineering-coverage-evaluation
 ---
 # SecOps Detection Coverage Skill
 
-> **Routing Note:** To author, test (Retrohunt), or tune YARA-L 2.0 detection rules directly, open `secops-detection-engineering/SKILL.md`.
+> **Routing Note:** To author, test (Retrohunt), or tune YARA-L 2.0 detection
+> rules directly, use the `secops-detection-engineering` skill.
 
 This skill guides the agent through an end-to-end detection engineering
 lifecycle using Google SecOps MCP tools. It handles multiple Threat Detection

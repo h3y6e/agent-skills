@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/blast-radius
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: 88d9b57545971959dd93878d6c6ac7f3a84737b8
 name: blast-radius
 ---

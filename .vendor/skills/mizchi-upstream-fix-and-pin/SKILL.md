@@ -2,10 +2,10 @@
 description: 自分の依存ライブラリにバグや欠けている機能があり、上流に PR を出して取り込まれるまで下流プロジェクトを動かしたいときの運用。git ref pin（branch HEAD SHA → merge SHA）、`link:` への退避判断、SHA 取り扱い、pnpm v10 の build script gating まで含む。
 metadata:
     github-path: upstream-fix-and-pin
-    github-pinned: main
-    github-ref: refs/heads/main
+    github-ref: refs/tags/waxa-v0.4.1
     github-repo: https://github.com/mizchi/skills
-    github-tree-sha: 6069b05eff99914ebccc1b0d1a799ded36a3845d
+    github-repo-id: "1220092577"
+    github-tree-sha: 3acb34404f66ad44ff050756eb8afeed5fd33da0
 name: upstream-fix-and-pin
 ---
 # Upstream Fix and Pin
@@ -111,12 +111,11 @@ The git-hosted package "<pkg>@<ver>" needs to execute build scripts but is not i
 PR が merge されたら下流の SHA を更新:
 
 ```bash
-# main の HEAD SHA を取得
-git -C ~/ghq/github.com/<owner>/<repo> fetch origin main
-git -C ~/ghq/github.com/<owner>/<repo> rev-parse origin/main
+# 対象 PR の merge commit を取得（未 merge なら null）
+gh pr view <PR-URL> --json mergeCommit --jq .mergeCommit.oid
 ```
 
-その SHA を下流の `package.json` に貼り、`pnpm install` → tests → commit。merge SHA は GitHub の PR ページにも出る (`Merged commit <sha>`)。
+返された 40 桁の commit SHA が対象 PR の merge 結果であることを確認し、下流の `package.json` に指定する。`pnpm install` → tests → commit の順で検証する。`git rev-parse origin/main` はその時点のブランチ先端であり、後続の commit を含むことがある。意図的に後続修正も取り込むなら、merge commit と区別して branch tip として記録する。
 
 ## merge が長期化したら `link:` に退避
 

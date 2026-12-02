@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/principle-build-the-lever
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: 12058cceb18fcc376d4d4769f4f6712f1ed28b62
 name: principle-build-the-lever
 ---

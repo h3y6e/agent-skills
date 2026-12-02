@@ -5,6 +5,7 @@ metadata:
     github-path: skills/design-to-code-check
     github-ref: refs/tags/v2.0.0
     github-repo: https://github.com/murphytrueman/design-system-ops
+    github-repo-id: "1177176514"
     github-tree-sha: 7716d7799bb2a83dec778181d0b7d70fdface712
 name: design-to-code-check
 references:

@@ -5,6 +5,7 @@ metadata:
     github-path: skills/release-retrospective
     github-ref: refs/tags/v2.0.0
     github-repo: https://github.com/murphytrueman/design-system-ops
+    github-repo-id: "1177176514"
     github-tree-sha: 55f35765d7628c4f049a8d0c0cbd40c54fe1c6b1
 name: release-retrospective
 references:

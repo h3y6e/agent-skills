@@ -5,8 +5,9 @@ metadata:
     github-path: skills/cloud/iam-helper-for-troubleshooting
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
-    github-tree-sha: 9196d7c731a4d34bb0f281538c5e23b043ebd7c2
-    version: 1.0.3
+    github-repo-id: "1197652028"
+    github-tree-sha: a0a3d38ac18050e5871012de9204bda14e86dcad
+    version: 1.0.4
 name: iam-helper-for-troubleshooting
 ---
 # IAM Access Troubleshooter & Remediation Orchestrator on Google Cloud

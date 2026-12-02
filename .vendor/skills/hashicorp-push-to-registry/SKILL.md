@@ -2,8 +2,9 @@
 description: Push Packer build metadata to HCP Packer registry for tracking and managing image lifecycle. Use when integrating Packer builds with HCP Packer for version control and governance.
 metadata:
     github-path: packer/hcp/skills/push-to-registry
-    github-ref: refs/heads/main
+    github-ref: refs/tags/v1.0.0
     github-repo: https://github.com/hashicorp/agent-skills
+    github-repo-id: "1092101865"
     github-tree-sha: 2fb3b434e9801b45c577dd33fb6af69f058b18b8
 name: push-to-registry
 ---

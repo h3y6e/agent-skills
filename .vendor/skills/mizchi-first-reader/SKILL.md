@@ -5,6 +5,7 @@ metadata:
     github-path: skills/first-reader
     github-ref: refs/heads/main
     github-repo: https://github.com/mizchi/explainer
+    github-repo-id: "1385775186"
     github-tree-sha: 35eb92a110c38c7be73164f629a3ad15298142c1
 name: first-reader
 ---

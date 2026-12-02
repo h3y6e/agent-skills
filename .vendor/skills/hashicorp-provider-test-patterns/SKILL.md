@@ -3,8 +3,9 @@ description: Terraform provider acceptance test patterns using terraform-plugin-
 metadata:
     copyright: Copyright IBM Corp. 2026
     github-path: terraform/provider-development/skills/provider-test-patterns
-    github-ref: refs/heads/main
+    github-ref: refs/tags/v1.0.0
     github-repo: https://github.com/hashicorp/agent-skills
+    github-repo-id: "1092101865"
     github-tree-sha: 423446393df41214a83116524f48cd83f2d70513
     version: 0.0.1
 name: provider-test-patterns

@@ -2,8 +2,9 @@
 description: Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative agreement or blind implementation
 metadata:
     github-path: skills/receiving-code-review
-    github-ref: refs/tags/v6.2.0
+    github-ref: refs/tags/v7.0.2
     github-repo: https://github.com/obra/superpowers
+    github-repo-id: "1073224795"
     github-tree-sha: b5e154fc3ec7a6a0b1e710eebacc2168620cc428
 name: receiving-code-review
 ---

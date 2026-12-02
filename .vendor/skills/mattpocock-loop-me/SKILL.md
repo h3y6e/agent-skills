@@ -4,8 +4,9 @@ description: Grill me about specs for the workflows I want to build, within this
 disable-model-invocation: true
 metadata:
     github-path: skills/in-progress/loop-me
-    github-ref: refs/tags/v1.3.1
+    github-ref: refs/tags/v1.3.2
     github-repo: https://github.com/mattpocock/skills
+    github-repo-id: "1148788086"
     github-tree-sha: a0dfdc3562686d920900973b50289b36e2f7eafe
 name: loop-me
 ---

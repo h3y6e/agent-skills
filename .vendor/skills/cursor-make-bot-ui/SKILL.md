@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/make-bot-ui
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: 1645159d827f9adea7a9270082368eb1599927b8
 name: make-bot-ui
 ---

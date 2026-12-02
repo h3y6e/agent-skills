@@ -5,6 +5,7 @@ metadata:
     github-path: skills/metadata-schema-generator
     github-ref: refs/tags/v2.0.0
     github-repo: https://github.com/murphytrueman/design-system-ops
+    github-repo-id: "1177176514"
     github-tree-sha: be93c1e6f7da7748d905a202f43f5e54c19965df
 name: metadata-schema-generator
 references:

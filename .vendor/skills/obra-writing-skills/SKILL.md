@@ -2,8 +2,9 @@
 description: Use when creating new skills, editing existing skills, or verifying skills work before deployment
 metadata:
     github-path: skills/writing-skills
-    github-ref: refs/tags/v7.0.1
+    github-ref: refs/tags/v7.0.2
     github-repo: https://github.com/obra/superpowers
+    github-repo-id: "1073224795"
     github-tree-sha: 660ede63b84ce5d07ef28cccc2973165e2ca06e2
 name: writing-skills
 ---

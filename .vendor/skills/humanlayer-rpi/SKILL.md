@@ -4,7 +4,8 @@ metadata:
     github-path: plugins/rpi/skills/rpi
     github-ref: refs/heads/main
     github-repo: https://github.com/humanlayer/skills
-    github-tree-sha: 897d25a219427d0e566413a269c436a950687569
+    github-repo-id: "1184901356"
+    github-tree-sha: 66f95187819ade74e6193bf3af7b51ae6c3d11df
 name: rpi
 ---
 # Research, Design, and Implement
@@ -55,6 +56,10 @@ The RPI framework authors recommend not committing the artifacts.
 Number new workflow documents using the next available `NN-` prefix in the task directory. Keep the existing path when updating a document. Save supporting mockups and diagrams beside the documents and link them as ordinary local files.
 
 Workflow document frontmatter includes `repos`, a list of zero or more repositories with `identifier` and `sha` for each entry. Use `repos: []` when none apply. Quote string values as needed for valid YAML.
+
+## Review the Document
+
+After writing or updating a workflow document, read `$SKILLBASE/references/prose.md` and `$SKILLBASE/references/show-me.md`, then review the document against both. Make it shorter, more visual, and easier for a person to digest: cut words and sections that do not earn their place, replace dense prose with the smallest view that makes the point, and keep each visual beside the short text it supports.
 
 ## Suggest the Next Step
 

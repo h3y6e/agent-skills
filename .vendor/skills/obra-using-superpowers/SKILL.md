@@ -2,8 +2,9 @@
 description: Use when starting any conversation - establishes how to find and use skills, requiring skill invocation before ANY response including clarifying questions
 metadata:
     github-path: skills/using-superpowers
-    github-ref: refs/tags/v6.4.1
+    github-ref: refs/tags/v7.0.2
     github-repo: https://github.com/obra/superpowers
+    github-repo-id: "1073224795"
     github-tree-sha: 4c777432715fe58984d212a36aedc6a18472e512
 name: using-superpowers
 ---

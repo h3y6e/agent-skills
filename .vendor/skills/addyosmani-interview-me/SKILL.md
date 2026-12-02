@@ -2,8 +2,9 @@
 description: Extracts what the user actually wants instead of what they think they should want. Achieves this through one-question-at-a-time interview until ~95% confidence about the underlying intent. Use when an ask is underspecified ("build me X" without "for whom" or "why now"), when the user explicitly invokes ("interview me", "grill me", "are we sure?", "stress-test my thinking"), or when you catch yourself silently filling in ambiguous requirements before any plan, spec, or code exists.
 metadata:
     github-path: skills/interview-me
-    github-ref: refs/tags/0.6.11
+    github-ref: refs/tags/0.6.18
     github-repo: https://github.com/addyosmani/agent-skills
+    github-repo-id: "1158722119"
     github-tree-sha: 2a391376521dee060881b7edc676e58a564616f2
 name: interview-me
 ---

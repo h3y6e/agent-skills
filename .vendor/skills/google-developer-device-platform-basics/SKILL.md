@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/developer-device-platform-basics
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: ff796e6f42e02439a6ec9e077db2bb01311d5d8e
     version: 0.5.1
 name: developer-device-platform-basics

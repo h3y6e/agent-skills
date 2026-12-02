@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/principle-experience-first
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: 2dbcf0d0d4473ca3a93d17e2167b587cfec7f6da
 name: principle-experience-first
 ---

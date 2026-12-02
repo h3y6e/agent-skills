@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/benchmark-checklist
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: 95621ebe5e1571f3689186adc741c2de2ab96552
 name: benchmark-checklist
 ---

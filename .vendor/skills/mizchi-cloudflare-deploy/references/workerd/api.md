@@ -1,5 +1,7 @@
 # Workerd APIs
 
+> **Legacy CLI/config examples:** Wrangler commands and JSON/TOML settings below are migration input only. Use [cf commands](../cf/api.md), [typed configuration](../cf/configuration.md) and [migration guidance](../cf/patterns.md) for current operations; do not execute or copy the legacy setup. Runtime/SDK examples remain product references.
+
 ## Worker Code (JS/TS)
 
 ### ES Modules (Recommended)
@@ -163,7 +165,13 @@ const random = randomBytes(16);
 ```
 
 **Available:** `node:buffer`, `node:crypto`, `node:stream`, `node:util`, `node:events`, `node:assert`, `node:path`, `node:querystring`, `node:url`
-**NOT available:** `node:fs`, `node:http`, `node:net`, `node:child_process`
+**Check API-specific support:** Workers supports `node:fs`, `node:http` and
+`node:net` with runtime-specific limits and compatibility-date requirements.
+`node:fs` uses an isolate virtual file system, not a durable host disk;
+network/server APIs do not imply an unrestricted Node process.
+Do not infer subprocess support from the availability of these modules.
+Use the [current Node compatibility table](https://developers.cloudflare.com/workers/runtime-apis/nodejs/)
+and each API's page before choosing a package (checked 2026-11-16).
 
 ## CLI Commands
 

@@ -5,6 +5,7 @@ metadata:
     github-path: skills/docs-coverage
     github-ref: refs/tags/v2.0.0
     github-repo: https://github.com/murphytrueman/design-system-ops
+    github-repo-id: "1177176514"
     github-tree-sha: 4b92f0600918c0483e8e67e9212af9b9f641d585
 name: docs-coverage
 references:

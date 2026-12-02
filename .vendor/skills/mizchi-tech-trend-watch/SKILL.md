@@ -2,10 +2,10 @@
 description: Long-term technology stack review using State of JS, State of CSS, and Thoughtworks Technology Radar — satisfaction×usage matrix, ADOPT/TRIAL/ASSESS/HOLD mapping, P0–P3 migration priority. Use for annual stack audits, planning major migrations (jest→vitest, webpack→Vite, etc.), or on-demand replacement decisions. Not for general architecture design.
 metadata:
     github-path: tech-trend-watch
-    github-pinned: main
-    github-ref: refs/heads/main
+    github-ref: refs/tags/waxa-v0.4.1
     github-repo: https://github.com/mizchi/skills
-    github-tree-sha: 06618b8287b5f28872a0ed52f582cb6504669aad
+    github-repo-id: "1220092577"
+    github-tree-sha: 8fe7245c76d22ee1c3f25a1250e7b5dede24360a
 name: tech-trend-watch
 ---
 # Long-Term Technology Watch
@@ -16,14 +16,13 @@ name: tech-trend-watch
 |---|---|---|---|
 | State of JS | Annual (autumn) | https://stateofjs.com | JS libraries, frameworks, tools — usage + satisfaction |
 | State of CSS | Annual (autumn) | https://stateofcss.com | CSS tools, frameworks, features — usage + satisfaction |
-| Thoughtworks Tech Radar | Quarterly | https://www.thoughtworks.com/radar | Broad tech (langs, platforms, tools, techniques) — ring assignments |
+| Thoughtworks Tech Radar | Twice yearly | https://www.thoughtworks.com/radar | Broad tech (langs, platforms, tools, techniques) — ring assignments |
 
-Fetch the latest edition of each before starting the review. State of JS/CSS also publish a public JSON API:
-
-```
-https://assets.devographics.com/surveys/js<YYYY>/en-US/results.json
-https://assets.devographics.com/surveys/css<YYYY>/en-US/results.json
-```
+Fetch the latest published edition of each before reviewing. Discover the data
+download or API from that edition's official site and validate its schema;
+do not construct an unverified JSON URL from a year template. Record the survey
+year, publication date and source URL. The Radar's [official FAQ](https://www.thoughtworks.com/radar/faq)
+describes a twice-yearly publication cadence (checked 2026-11-16).
 
 ## Step 1 — Inventory current stack
 
@@ -157,7 +156,7 @@ Write a review doc with:
 ## Cadence
 
 - **Annual**: Run full review aligned with State of JS/CSS release (typically November–January).
-- **Quarterly**: Check Tech Radar new volume for changes to existing stack items.
+- **Quarterly review**: Check whether a new Radar volume has appeared; publication is twice yearly, so a quarterly check may find no new volume.
 - **On-demand (new adoption)**: Run Step 3 (Radar only) when evaluating whether to add a new library with no existing incumbent.
 - **On-demand (replacement decision)**: Run Steps 2–5 for both the current tool and the candidate. Omit Step 1 stack inventory and Step 6 full output doc — produce a single migration evaluation instead. Use this path when the question has an incumbent ("should we switch from X to Y?" or "should we add Y or keep X?").
 

@@ -2,9 +2,10 @@
 description: Breaks work into ordered tasks. Use when you have a spec or clear requirements and need to break work into implementable tasks. Use when a task feels too large to start, when you need to estimate scope, or when parallel work is possible.
 metadata:
     github-path: skills/planning-and-task-breakdown
-    github-ref: refs/tags/0.6.8
+    github-ref: refs/tags/0.6.18
     github-repo: https://github.com/addyosmani/agent-skills
-    github-tree-sha: 3045f95a156dc71d7b5ac1e29ce795bb5cac2b71
+    github-repo-id: "1158722119"
+    github-tree-sha: 78a685ef05e26464f612b8b08415878cd086cf58
 name: planning-and-task-breakdown
 ---
 # Planning and Task Breakdown
@@ -172,6 +173,8 @@ When using an external tracker, note it in `tasks/plan.md` (e.g. "Tasks tracked 
 ```markdown
 # Implementation Plan: [Feature/Project Name]
 
+Source spec: [path to the spec this plan was generated from, e.g. SPEC.md or SPEC-<change>.md; omit if no spec]
+
 ## Overview
 [One paragraph summary of what we're building]
 
@@ -258,4 +261,4 @@ Before starting implementation, confirm:
 
 ## See Also
 
-Acceptance criteria are per-task and answer "did we build the right thing?". They sit on top of the project-wide Definition of Done, the standing bar every task clears before it counts as done. See `../../references/definition-of-done.md`.
+Acceptance criteria are per-task and answer "did we build the right thing?". They sit on top of the project-wide Definition of Done, the standing bar every task clears before it counts as done. See `references/shared/definition-of-done.md`.

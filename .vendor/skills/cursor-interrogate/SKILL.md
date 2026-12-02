@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/interrogate
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: 3a49e73a4ffd56f682288dd145be9345bfec7434
 name: interrogate
 ---

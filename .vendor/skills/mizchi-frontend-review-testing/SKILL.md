@@ -2,10 +2,10 @@
 description: Use when auditing test infrastructure — vitest coverage, playwright configuration, VRT setup, coverage merging. Produces recommendations for Week 2 testing phase. Runs `scripts/audit-coverage.sh`.
 metadata:
     github-path: frontend-review-testing
-    github-pinned: main
-    github-ref: refs/heads/main
+    github-ref: refs/tags/waxa-v0.4.1
     github-repo: https://github.com/mizchi/skills
-    github-tree-sha: a51b23251a39d16ccfd14d1fa543944b7bf40055
+    github-repo-id: "1220092577"
+    github-tree-sha: 5e25dce208b855197c42092da6ef8ef4060f08d2
 name: frontend-review-testing
 ---
 # Frontend Review — Testing
@@ -17,6 +17,8 @@ You are auditing the testing posture of a frontend project. The phase is Week 2:
 - **Coverage merge**: vitest V8 + playwright V8 combined via `monocart-coverage-reports` or `istanbul-merge`.
 
 ## Procedure
+
+Collector reports use a versioned envelope: read values under `data`, inspect `status` and `issues`, and keep missing measurements distinct from zero. See the local collection contract.
 
 1. Run `scripts/audit-coverage.sh --repo <client-repo>`.
 2. Read `coverage/coverage-summary.json` if it exists.
@@ -108,5 +110,4 @@ This avoids tests that pass even when the integration contract breaks.
 
 ## Reference
 
-- Checklist: `07-unit-test.md`, `08-e2e-playwright.md`, `15-vrt.md`, `13-kpi-tracking.md`
-- Phase: `week-2-testing.md`, `week-3-security-vrt.md`
+Read the bundled [collection contract](references/collection-contract.md) for report schemas, standalone script paths, partial results and verification limits. The operational guidance above does not require an external checklist bundle.

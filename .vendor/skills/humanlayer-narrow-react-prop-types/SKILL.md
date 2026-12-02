@@ -4,6 +4,7 @@ metadata:
     github-path: plugins/narrow-react-prop-types/skills/narrow-react-prop-types
     github-ref: refs/heads/main
     github-repo: https://github.com/humanlayer/skills
+    github-repo-id: "1184901356"
     github-tree-sha: 172dfb205f5f1419354b431cbb903e1afd55ad87
 name: narrow-react-prop-types
 ---

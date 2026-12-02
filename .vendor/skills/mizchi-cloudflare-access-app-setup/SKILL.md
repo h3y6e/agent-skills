@@ -2,10 +2,10 @@
 description: One-shot Cloudflare Access self-hosted application provisioning via the API — app + email allowlist policy + service token. Use when you want to gate a Worker behind Access without a full Pulumi stack.
 metadata:
     github-path: cloudflare-access-app-setup
-    github-pinned: main
-    github-ref: refs/heads/main
+    github-ref: refs/tags/waxa-v0.4.1
     github-repo: https://github.com/mizchi/skills
-    github-tree-sha: b28d911cec9b3c3c2896404b7f8d0dca85a291b8
+    github-repo-id: "1220092577"
+    github-tree-sha: c84921a0842b8c34e180ce548b174bd529869cf7
 name: cloudflare-access-app-setup
 ---
 # Cloudflare Access app setup (API-driven)
@@ -28,7 +28,7 @@ Use when you're:
 
 ### `assets/scripts/setup-access-app.ts`
 
-Generic script. Reads config via env vars / CLI args, calls the Cloudflare API at `https://api.cloudflare.com/client/v4/accounts/<id>/access/apps`. Outputs the app's AUD (paste into `wrangler.jsonc.vars.APP_ACCESS_AUD` or equivalent) and, if `--create-service-token`, the token client_id + client_secret (paste into `.env.cloudflare`).
+Generic script. Reads config via env vars / CLI args, calls the Cloudflare API at `https://api.cloudflare.com/client/v4/accounts/<id>/access/apps`. Outputs the app's AUD (declare as `worker.env.APP_ACCESS_AUD: bindings.text(aud)` in `cloudflare.config.ts`) and, if `--create-service-token`, the token client_id + client_secret (paste into `.env.cloudflare`).
 
 Inputs (env or CLI):
 
@@ -41,7 +41,7 @@ Inputs (env or CLI):
 | `--allow-emails` | one of allow-emails / service-token | — |
 | `--create-service-token` | optional | false |
 | `--session-duration` | optional | 24h |
-| `--api-base` | optional | https://api.cloudflare.com/client/v4 |
+| `--api-base` | optional | `https://api.cloudflare.com/client/v4` |
 
 ## When NOT to invoke
 
@@ -50,4 +50,8 @@ Inputs (env or CLI):
 
 ## Source
 
-The mnemo version (with hard-coded mnemo domain defaults) is at [`mizchi/mnemo/blob/main/mnemo-server/scripts/setup-access-app.mjs`](https://github.com/mizchi/mnemo/blob/main/mnemo-server/scripts/setup-access-app.mjs). The version shipped here is the same script with the domain defaults parameterized.
+The parameterized [helper source](assets/scripts/setup-access-app.ts) is bundled
+with this skill. It was adapted from the owner's internal `mizchi/mnemo`
+deployment helper; no access to that repository is needed to run or review it.
+
+For manual Access operations, discover the cf command with `pnpm exec cf cli search "create a self hosted Access application"`, then inspect its schema. The bundled helper calls the REST API directly and does not require Wrangler. See [cf authentication](../cloudflare-deploy/references/cf/auth.md).

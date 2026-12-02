@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/cloud-logging-cross-project-configuration
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 5d31e05818dab49cd0a636e216035cc8b11ee9b6
     version: 1.0.2
 name: cloud-logging-cross-project-configuration

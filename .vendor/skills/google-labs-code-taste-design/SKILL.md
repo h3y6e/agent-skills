@@ -8,6 +8,7 @@ metadata:
     github-path: plugins/stitch-utilities/skills/taste-design
     github-ref: refs/tags/v1.0
     github-repo: https://github.com/google-labs-code/stitch-skills
+    github-repo-id: "1135847870"
     github-tree-sha: 9b0d4827e32e8688348fa131a4aedcb9ac34ff0d
 name: taste-design
 ---

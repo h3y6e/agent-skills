@@ -5,6 +5,7 @@ metadata:
     github-path: skills/token-audit
     github-ref: refs/tags/v2.0.0
     github-repo: https://github.com/murphytrueman/design-system-ops
+    github-repo-id: "1177176514"
     github-tree-sha: 25863c93edd76a95ea425c6f097386f2448328bb
 name: token-audit
 references:

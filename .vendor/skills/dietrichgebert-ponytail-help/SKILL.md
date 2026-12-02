@@ -2,8 +2,9 @@
 description: Quick reference for ponytail levels, skills and commands. One-shot display. Use for /ponytail-help, "ponytail help", "how do I use ponytail".
 metadata:
     github-path: skills/ponytail-help
-    github-ref: refs/tags/v5.3.2
+    github-ref: refs/tags/v5.3.3
     github-repo: https://github.com/DietrichGebert/ponytail
+    github-repo-id: "1266797999"
     github-tree-sha: f293d9e0ecff5da72cb4accf8a9e4717892cf0ad
 name: ponytail-help
 ---

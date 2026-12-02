@@ -6,6 +6,7 @@ metadata:
     github-path: skills/improve
     github-ref: refs/heads/main
     github-repo: https://github.com/shadcn/improve
+    github-repo-id: "1264986626"
     github-tree-sha: 7d77d76815e6deb704427f17f6e393f55e3cb6da
     version: 1.0.0
 name: improve

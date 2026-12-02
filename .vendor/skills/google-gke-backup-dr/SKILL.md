@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/gke-backup-dr
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 003e2c47ca3e2f10e2be8f9550b681a00ade0004
     version: 1.0.1
 name: gke-backup-dr

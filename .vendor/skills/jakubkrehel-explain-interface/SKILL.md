@@ -5,7 +5,8 @@ metadata:
     github-path: skills/explain-interface
     github-ref: refs/heads/main
     github-repo: https://github.com/jakubkrehel/skills
-    github-tree-sha: 23885e8a5cf9e1a3b9b4959afaecc88f3e2b385e
+    github-repo-id: "1296300799"
+    github-tree-sha: 5cba41db62faa0bc9c334c19e7326f5f8ccdfe27
 name: explain-interface
 ---
 # Explain interface

@@ -2,9 +2,10 @@
 description: Generate an interactive bash wizard that walks a human through steps only they can perform. Use when provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off migration or cutover. Don't invoke this for steps the agent can perform itself.
 metadata:
     github-path: skills/engineering/wizard
-    github-ref: refs/tags/v1.3.1
+    github-ref: refs/tags/v1.3.2
     github-repo: https://github.com/mattpocock/skills
-    github-tree-sha: 0a163daf092c6f361158ca9627e81f2cb5230574
+    github-repo-id: "1148788086"
+    github-tree-sha: e396d3ba97c723a78ffd350fb14a3c409137b306
 name: wizard
 ---
 # Wizard

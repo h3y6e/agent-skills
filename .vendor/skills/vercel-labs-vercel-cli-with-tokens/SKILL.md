@@ -3,8 +3,9 @@ description: Deploy and manage projects on Vercel using token-based authenticati
 metadata:
     author: vercel
     github-path: skills/vercel-cli-with-tokens
-    github-ref: refs/heads/main
+    github-ref: refs/tags/agent-skills-5a37a6329fbad3666c3207392a6a7c0110e92efb
     github-repo: https://github.com/vercel-labs/agent-skills
+    github-repo-id: "1112540808"
     github-tree-sha: 279c8760375cb6a47a4a8a312b652b0745c6d776
     version: 1.0.0
 name: vercel-cli-with-tokens

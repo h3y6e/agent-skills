@@ -4,9 +4,10 @@ license: MIT
 metadata:
     author: vercel
     github-path: skills/react-view-transitions
-    github-ref: refs/tags/agent-skills-063bee94c3f4df8453406c830b0a7df0f2860278
+    github-ref: refs/tags/agent-skills-5a37a6329fbad3666c3207392a6a7c0110e92efb
     github-repo: https://github.com/vercel-labs/agent-skills
-    github-tree-sha: 13063dbbfc1b085cbc11b9bd5d4324aa2f41bb3a
+    github-repo-id: "1112540808"
+    github-tree-sha: b490379f71eee822cf207605ce4fceaff6e10330
     version: 1.0.0
 name: vercel-react-view-transitions
 ---
@@ -46,7 +47,7 @@ Reserve directional slides for hierarchical navigation (list → detail) and ord
 ## Availability
 
 - **Next.js:** Do **not** install `react@canary` — the App Router already bundles React canary internally. `ViewTransition` works out of the box. `npm ls react` may show a stable-looking version; this is expected.
-- **Without Next.js:** Install `react@canary react-dom@canary` (`ViewTransition` is not in stable React).
+- **Without Next.js:** Use stable `react` and `react-dom` 19.3 or newer (`ViewTransition` and `addTransitionType` became stable in React 19.3). Earlier stable React versions do not include these APIs.
 - Browser support: Chromium 125+ (React needs the v2 object form of `startViewTransition`), Firefox 144+, Safari 18.2+. Graceful degradation on unsupported browsers.
 
 ---

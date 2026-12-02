@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/bigquery-bigframes
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 9adc638838107b24e53a195ba75767197902b3cf
     version: 2.0.1
 name: bigquery-bigframes

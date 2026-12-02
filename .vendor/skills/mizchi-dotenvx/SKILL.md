@@ -1,16 +1,20 @@
 ---
-description: Use when working with the `dotenvx` env-var management tool — encrypting .env files, juggling multiple environments (.env.production / .env.staging / .env.ci), committing encrypted secrets to git with `.env.vault` / `.env.keys` / `.env.encrypted`, or wiring dotenvx into GitHub Actions. Trigger on `.env.vault` / `.env.keys` / `dotenvx` commands or symptoms (env-var leak risk, env per-stage management, encrypted secrets workflow) even if the user does not say "dotenvx" by name.
+description: Use when a project already uses dotenvx or the user explicitly selects it for environment-variable loading, encryption, multiple environments, or CI. Do not adopt dotenvx by default or activate this skill solely because a project has .env files, multiple environments, or secrets to manage.
 metadata:
     github-path: dotenvx
-    github-pinned: main
-    github-ref: refs/heads/main
+    github-ref: refs/tags/waxa-v0.4.1
     github-repo: https://github.com/mizchi/skills
-    github-tree-sha: 50f9676a6df5b5dacec4c089332d110edf862292
+    github-repo-id: "1220092577"
+    github-tree-sha: e1068d15b0bb1597fca2c3b11e58ef00136e8a00
 name: dotenvx
 ---
 # dotenvx Skill
 
 dotenvx is an environment variable management tool that loads and encrypts .env files. Language- and framework-agnostic.
+
+## Adoption boundary
+
+Use this reference when dotenvx is already configured in the project or the user explicitly selects it. Preserve the project's existing environment-variable and secret-management tools. Ordinary `.env` files, environment separation, or a need for encryption do not by themselves select dotenvx. Install it or copy its CI template only after that tool choice has been made.
 
 ## Installation
 
@@ -34,8 +38,8 @@ dotenvx run -- node index.js
 # Specify a particular .env file
 dotenvx run -f .env.production -- npm start
 
-# Load multiple files (later ones take precedence)
-dotenvx run -f .env -f .env.local -- npm start
+# Load multiple files (earlier files win; shell values take precedence)
+dotenvx run -f .env.local -f .env -- npm start
 
 # Get an environment variable
 dotenvx get DATABASE_URL
@@ -43,6 +47,11 @@ dotenvx get DATABASE_URL
 # Display all environment variables
 dotenvx get
 ```
+
+`--overload` lets later files replace earlier values, including existing shell
+values. The [precedence smoke test](assets/smoke/precedence.test.mjs) checks both
+modes with `@dotenvx/dotenvx@2.38.2` (2026-11-16). Run `pnpm install
+--frozen-lockfile` and `pnpm test` in its directory.
 
 ## Encryption
 

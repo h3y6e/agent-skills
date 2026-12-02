@@ -2,12 +2,13 @@
 description: Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent.
 metadata:
     github-path: skills/engineering/research
-    github-ref: refs/tags/v1.3.1
+    github-ref: refs/tags/v1.3.2
     github-repo: https://github.com/mattpocock/skills
-    github-tree-sha: 0a6796c5667e95ed2301ba7381c123b4acb2ae1a
+    github-repo-id: "1148788086"
+    github-tree-sha: 2f8f36af48796faed5c687c75bb650071631a984
 name: research
 ---
-Spin up a **background agent** to do the research, so you keep working while it reads.
+Spin up a **background agent** to do the research, so you keep working while it reads. Start it with a fresh context window.
 
 Its job:
 

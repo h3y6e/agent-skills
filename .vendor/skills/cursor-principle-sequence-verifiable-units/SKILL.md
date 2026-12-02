@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/principle-sequence-verifiable-units
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: af35037d5f04bacc0654b6e05732d7ca37ff3023
 name: principle-sequence-verifiable-units
 ---

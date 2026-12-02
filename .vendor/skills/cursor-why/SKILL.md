@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/why
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: 2608dc2d93794dd7060b826b81b6da0be6bc673c
 name: why
 ---

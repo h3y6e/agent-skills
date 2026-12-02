@@ -2,15 +2,21 @@
 description: Use when writing or reviewing Gleam code on the Erlang target — especially Wisp + Mist HTTP services, OTP-based processes (gen_server / supervisor analogues), justfile workflows, gleeunit testing, `gleam format`, GitHub Actions CI, and performance measurement. Trigger on `gleam.toml`, `.gleam` files, or Erlang/BEAM-related symptoms even if the user does not say "Gleam" by name.
 metadata:
     github-path: gleam-practice
-    github-pinned: main
-    github-ref: refs/heads/main
+    github-ref: refs/tags/waxa-v0.4.1
     github-repo: https://github.com/mizchi/skills
-    github-tree-sha: 31af21ecc602e15cf34f646aae7524277718cdfd
+    github-repo-id: "1220092577"
+    github-tree-sha: 7cddad01e864153ba0b867f7168024614bc12d3f
 name: gleam-practice
 ---
 # Gleam Practice
 
 Use this when creating a new Gleam project, improving an existing one, or implementing with a `wisp + mist + gleam_otp + just` stack.
+
+Registry baseline (2026-11-16): Gleam `v1.19.2`, Wisp `2.2.2`, Mist `6.0.3`
+and gleam_otp `1.3.0` are published upstream versions. These labels are not a
+verified compatibility cohort. Resolve the consumer's dependencies together
+with `gleam add`, check Hex retirement/security notices, then compile its
+actual examples against that lockfile.
 
 ## Default Workflow
 
@@ -645,7 +651,7 @@ Good checkpoints for calling a cut "done":
 - Gleam docs: https://gleam.run/
 - Gleam `gleam.toml`: https://gleam.run/writing-gleam/gleam-toml/
 - Gleam externals: https://gleam.run/documentation/externals/
-- Gleam CLI: https://gleam.run/reference/cli/
+- Gleam CLI: https://gleam.run/documentation/command-line-reference/
 - Wisp docs: https://hexdocs.pm/wisp/
 - Mist docs: https://hexdocs.pm/mist/
 - just manual: https://just.systems/man/en/

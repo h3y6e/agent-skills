@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/principle-type-system-discipline
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: 5847636501d4a92dc1173a30fc09475fe22fbbca
 name: principle-type-system-discipline
 ---

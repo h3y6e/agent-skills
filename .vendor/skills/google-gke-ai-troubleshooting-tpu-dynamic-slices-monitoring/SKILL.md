@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/gke-ai-troubleshooting-tpu-dynamic-slices-monitoring
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 4c2632fa65a14566da3380652c38da1c4a545e3a
     version: 1.0.1
 name: gke-ai-troubleshooting-tpu-dynamic-slices-monitoring

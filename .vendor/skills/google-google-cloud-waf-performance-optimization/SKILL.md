@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/google-cloud-waf-performance-optimization
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 8e28e9805004f46f5b486126fa127f5d0f90764e
     version: 1.0.1
 name: google-cloud-waf-performance-optimization

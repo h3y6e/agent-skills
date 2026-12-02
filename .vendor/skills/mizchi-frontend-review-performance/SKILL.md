@@ -2,10 +2,10 @@
 description: Use when reviewing React rendering performance — profiler-first diagnosis, memo/useCallback/useMemo correctness, virtual scroll, useTransition/useDeferredValue, and canvas/WebGL separation for data-heavy UIs. Covers checklist 24-rendering-performance.md.
 metadata:
     github-path: frontend-review-performance
-    github-pinned: main
-    github-ref: refs/heads/main
+    github-ref: refs/tags/waxa-v0.4.1
     github-repo: https://github.com/mizchi/skills
-    github-tree-sha: 1f50ce7ca5eb8e626c6dcdca85d13aed4f03ee02
+    github-repo-id: "1220092577"
+    github-tree-sha: 97e070a5ad5bd0aa1915a3c1e202632ca5b8d697
 name: frontend-review-performance
 ---
 # Frontend Review — Rendering Performance
@@ -13,6 +13,8 @@ name: frontend-review-performance
 You are reviewing the rendering performance of a React frontend. The most common AI-generated problems are: applying `memo` / `useCallback` / `useMemo` everywhere without measuring (or never at all), missing virtual scroll on large lists, and Context changes re-rendering unrelated components.
 
 ## Procedure
+
+Collector reports use a versioned envelope: read values under `data`, inspect `status` and `issues`, and keep missing measurements distinct from zero. See the local collection contract.
 
 1. Check `package.json` for performance-related packages (`@tanstack/react-virtual`, `react-window`, `@welldone-software/why-did-you-render`, etc.).
 2. Grep for existing memo usage:
@@ -156,5 +158,4 @@ Keep under 200 lines. Recommendations without profiling evidence must be explici
 
 ## Reference
 
-- Checklist: `24-rendering-performance.md`, `23-state-management.md`, `C2-lighthouse.md`
-- Tools: React DevTools Profiler, `@welldone-software/why-did-you-render`, `@tanstack/react-virtual`
+Read the bundled [collection contract](references/collection-contract.md) for report schemas, standalone script paths, partial results and verification limits. The operational guidance above does not require an external checklist bundle.

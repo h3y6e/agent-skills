@@ -4,6 +4,7 @@ metadata:
     github-path: skills/security-audit
     github-ref: refs/heads/main
     github-repo: https://github.com/cloudflare/security-audit-skill
+    github-repo-id: "1273427276"
     github-tree-sha: ccbc33ed119b28c3ef7b44a7e2081ab191ad63af
 name: security-audit
 ---

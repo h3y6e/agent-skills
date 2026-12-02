@@ -5,6 +5,7 @@ metadata:
     github-path: skills/cloud/gke-storage-troubleshooting
     github-ref: refs/heads/main
     github-repo: https://github.com/google/skills
+    github-repo-id: "1197652028"
     github-tree-sha: 92dee913db0afe666a73928355f3d9ba5ceb0a08
     version: 1.1.1
 name: gke-storage-troubleshooting

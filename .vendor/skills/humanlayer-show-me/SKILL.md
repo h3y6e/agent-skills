@@ -5,6 +5,7 @@ metadata:
     github-path: plugins/show-me/skills/show-me
     github-ref: refs/heads/main
     github-repo: https://github.com/humanlayer/skills
+    github-repo-id: "1184901356"
     github-tree-sha: 362200ac2fb3c17b765049444e88de73767e6d08
 name: show-me
 ---

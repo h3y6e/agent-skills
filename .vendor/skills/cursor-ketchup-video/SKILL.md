@@ -5,6 +5,7 @@ metadata:
     github-path: pstack/skills/ketchup-video
     github-ref: refs/heads/main
     github-repo: https://github.com/cursor/plugins
+    github-repo-id: "1140229822"
     github-tree-sha: 73f013af52a35306c4bb5b484dae72bf1c8f9edd
 name: ketchup-video
 ---
