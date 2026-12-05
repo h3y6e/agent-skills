@@ -5,7 +5,7 @@ compatibility: Requires git, gh, cxg, and the review, cxg-commit, no-comments, a
 license: MIT
 metadata:
   author: h3y6e
-  version: 2026.11.11
+  version: 2026.12.0
 ---
 
 # Shipping
