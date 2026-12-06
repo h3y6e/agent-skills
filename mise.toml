@@ -2,6 +2,6 @@
 deno = "2.9.8"
 hk = { version = "2.13.0", workflow = "release.yml" }
 jactionlint = "v2.6.0"
-rumdl = "v0.3.5"
+rumdl = "v0.3.8"
 shellcheck = "0.11.0"
 shfmt = "3.14.1"
