@@ -145,11 +145,10 @@ for (const repo of fetched) {
         ? updates
         : [{ dependency: pr.title, from: [], to: null }]
     ) {
-      const key = `${u.dependency}\0${u.to}`;
-      if (!groups.has(key)) {
-        groups.set(key, { dependency: u.dependency, to: u.to, prs: [] });
+      if (!groups.has(u.dependency)) {
+        groups.set(u.dependency, { dependency: u.dependency, prs: [] });
       }
-      groups.get(key).prs.push({ ...entry, from: u.from });
+      groups.get(u.dependency).prs.push({ ...entry, from: u.from, to: u.to });
     }
   }
 }
@@ -159,7 +158,12 @@ console.log(JSON.stringify(
     since,
     repos: repos.length,
     prs: prCount,
-    groups: [...groups.values()].sort((a, b) => b.prs.length - a.prs.length),
+    groups: [...groups.values()]
+      .map((g) => ({
+        ...g,
+        prs: g.prs.sort((a, b) => a.repo.localeCompare(b.repo)),
+      }))
+      .sort((a, b) => b.prs.length - a.prs.length),
     stale,
   },
   null,

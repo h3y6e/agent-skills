@@ -5,6 +5,7 @@ compatibility: Requires Node.js and an authenticated gh.
 license: MIT
 metadata:
   author: h3y6e
+  version: 2026.12.2
 ---
 
 # Triaging Dependencies
@@ -17,38 +18,40 @@ Nothing on GitHub changes until the user approves rows of the table.
 node scripts/collect.mjs [days]
 ```
 
-`days` (default 180) bounds the repositories found through pull requests involving the user, and the staleness cutoff. Search is paced to its rate limit; after a rate-limit error, wait a few minutes before rerunning. The JSON holds:
+`days` (default 180) bounds the involvement search and the staleness cutoff. Search is paced to its rate limit; after a rate-limit error, wait a few minutes before rerunning. The JSON holds:
 
-- `groups`: one per dependency and target version, listing each open bot pull request carrying it with its `from` versions, CI rollup, review decision, mergeability, and head SHA. A multi-update pull request appears in each of its groups; an unparsed one is grouped by title with a null `to`.
+- `groups`: one per dependency, largest first, listing each open bot pull request updating it with its `from` versions, `to`, CI rollup, review decision, mergeability, and head SHA. A multi-update pull request appears in each of its groups; an unparsed one is grouped by title with a null `to`.
 - `stale`: repositories whose open pull requests are all from Dependabot and whose default branch has no commit since the cutoff.
 
 Report the repository, pull request, group, and stale counts first.
 
 ## Stale repositories
 
-List them with their last commit date and propose closing their pull requests and archiving the repository. Never do either yourself, even if asked mid-run: the user carries out repository decisions.
+List them with their last commit date and propose closing their pull requests and archiving the repository. Never do either yourself, even if asked mid-run; the user carries them out.
 
-## Judge each group
+## Judge in batches
 
-Gather evidence once per group, marking each item checked, not applicable, or unavailable. An unavailable item cannot support merge.
+Take the next 10 groups in order. Finish each batch — tables, approval, actions — before starting the next, and stop when the user says so.
 
-- **Changes**: upstream release notes or changelog for every version from each `from` to `to`. Bot bodies truncate notes.
+For each group, gather evidence once, marking each item checked, not applicable, or unavailable. An unavailable item cannot support merge.
+
+- **Changes**: upstream release notes or changelog for every version from the lowest `from` to the highest `to`. Bot bodies truncate notes.
 - **Usage**: where each repository uses the dependency, including pinned versions elsewhere that must move together.
 - **Past failures**: closed-unmerged pull requests and reverts for this dependency in each repository, and whether their cause is resolved.
 - **State**: CI on the current head, reading the failing job's log; reviews; conflicts.
 
-Give one verdict per group; split a repository into its own row when its evidence differs.
+Give one verdict per group; split a pull request into its own row when its evidence differs.
 
 | Verdict | When |
 | --- | --- |
 | merge | No change in the range affects the usage found, CI passes on the head, no unresolved past failure or objection |
 | needs fix | Wanted, but code or configuration must change first; name what and where |
 | hold | Evidence unavailable or pending; name what would settle it |
-| close | Should not be taken, or a newer open pull request in the same repository supersedes it |
+| close | Should not be taken, or another open pull request in the same repository updates it to a newer `to` |
 
 Closing makes the bot ignore that version, or for a major update the whole major, so hold an update that is only blocked.
 
-Show one table per verdict: dependency, `from` → `to`, pull request links, reason, evidence. Ask which rows to act on.
+Show one table per verdict: dependency, each pull request with its `from` → `to`, reason, evidence. Ask which rows to act on.
 
 ## Act on approval
 
@@ -56,4 +59,4 @@ Act only on rows the user names. Before each action, confirm the head SHA and CI
 
 Do not write fixes: list each needs-fix row as separate later work with the repository, pull request, and change required.
 
-Finish with what was merged, closed, held, and left for fixing, and any failed action with its error.
+Finish with what was merged, closed, held, and left for fixing, failed actions with their errors, and the count of groups not yet judged, reported as unjudged, never as hold.
