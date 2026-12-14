@@ -1,6 +1,7 @@
 ---
 name: triaging-dependencies
 description: Triages open Renovate and Dependabot pull requests across every repository the user owns or recently worked in, judging each dependency update once and merging or closing only what the user approves. Use when asked to go through, clean up, or decide on pending dependency update pull requests across repositories rather than in one repository.
+compatibility: Requires Node.js and an authenticated gh.
 license: MIT
 metadata:
   author: h3y6e
