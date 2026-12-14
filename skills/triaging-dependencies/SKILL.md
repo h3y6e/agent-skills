@@ -31,16 +31,16 @@ List them with their last commit date and propose closing their pull requests an
 
 ## Judge in batches
 
-Take the next 10 groups in order. Finish each batch — tables, approval, actions — before starting the next, and stop when the user says so.
+Take the next 3 groups in order. Finish each batch — tables, approval, actions — before starting the next, and stop when the user says so.
 
-For each group, gather evidence once, marking each item checked, not applicable, or unavailable. An unavailable item cannot support merge.
+For each group, gather evidence once, marking each item checked, not applicable, or unavailable. Unavailable means a lookup was tried and failed; a skipped lookup leaves the group unjudged. An unavailable item cannot support merge.
 
 - **Changes**: upstream release notes or changelog for every version from the lowest `from` to the highest `to`. Bot bodies truncate notes.
 - **Usage**: where each repository uses the dependency, including pinned versions elsewhere that must move together.
 - **Past failures**: closed-unmerged pull requests and reverts for this dependency in each repository, and whether their cause is resolved.
 - **State**: CI on the current head, reading the failing job's log; reviews; conflicts.
 
-Give one verdict per group; split a pull request into its own row when its evidence differs.
+Give one of these four verdicts per group; split a pull request into its own row when its evidence differs.
 
 | Verdict | When |
 | --- | --- |
