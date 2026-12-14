@@ -101,25 +101,30 @@ const parse = (body) => {
   return [...updates.values()];
 };
 
-const groups = new Map();
-const stale = [];
-let prCount = 0;
+const byOwner = {};
 for (const repo of fetched) {
   if (repo.pullRequests.pageInfo.hasNextPage) {
     throw new Error(`${repo.nameWithOwner} has more than 100 open PRs`);
   }
+  const owner = (byOwner[repo.nameWithOwner.split("/")[0]] ??= {
+    repos: 0,
+    prs: 0,
+    groups: new Map(),
+    stale: [],
+  });
+  owner.repos++;
   const all = repo.pullRequests.nodes;
   const bots = all.filter((pr) => BOT.test(pr.author?.login ?? ""))
     .map((pr) => ({ ...pr, ...details.get(pr.id) }));
   if (bots.length === 0) continue;
-  prCount += bots.length;
+  owner.prs += bots.length;
   const lastCommit = repo.defaultBranchRef.target.committedDate;
   if (
     bots.length === all.length &&
     bots.every((pr) => pr.author.login.includes("dependabot")) &&
     lastCommit < since
   ) {
-    stale.push({
+    owner.stale.push({
       repo: repo.nameWithOwner,
       lastCommit,
       prs: bots.map((pr) => pr.url),
@@ -145,27 +150,32 @@ for (const repo of fetched) {
         ? updates
         : [{ dependency: pr.title, from: [], to: null }]
     ) {
-      if (!groups.has(u.dependency)) {
-        groups.set(u.dependency, { dependency: u.dependency, prs: [] });
+      if (!owner.groups.has(u.dependency)) {
+        owner.groups.set(u.dependency, { dependency: u.dependency, prs: [] });
       }
-      groups.get(u.dependency).prs.push({ ...entry, from: u.from, to: u.to });
+      owner.groups.get(u.dependency).prs.push({
+        ...entry,
+        from: u.from,
+        to: u.to,
+      });
     }
   }
 }
 
-console.log(JSON.stringify(
-  {
-    since,
-    repos: repos.length,
-    prs: prCount,
-    groups: [...groups.values()]
+const owners = Object.entries(byOwner)
+  .filter(([, o]) => o.prs > 0)
+  .map(([name, o]) => ({
+    name,
+    repos: o.repos,
+    prs: o.prs,
+    groups: [...o.groups.values()]
       .map((g) => ({
         ...g,
         prs: g.prs.sort((a, b) => a.repo.localeCompare(b.repo)),
       }))
       .sort((a, b) => b.prs.length - a.prs.length),
-    stale,
-  },
-  null,
-  2,
-));
+    stale: o.stale,
+  }))
+  .sort((a, b) => b.prs - a.prs);
+
+console.log(JSON.stringify({ since, owners }, null, 2));
