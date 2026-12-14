@@ -14,18 +14,18 @@ Each run covers one owner, a user or an organization. Owners differ in rules and
 
 ## Collect
 
+Run the collector three times, narrowing each time:
+
 ```bash
 out=$(mktemp "$TMPDIR/collect.XXXXXX")
-node scripts/collect.mjs [days] >| "$out"
+node scripts/collect.mjs [<owner> [<repo>...]] [--days 180] >| "$out"
 ```
 
-`days` (default 180) bounds the involvement search and the staleness cutoff. Search is paced to its rate limit; after a rate-limit error, wait a few minutes before rerunning. `owners` lists each owner with open bot pull requests:
+`--days` bounds the involvement search and the staleness cutoff. After a rate-limit error, wait a few minutes before rerunning.
 
-- `repos`, `prs`: target repositories and open bot pull requests.
-- `groups`: one per dependency, largest first, listing each pull request updating it with its `from` versions, `to`, CI rollup, review decision, mergeability, and head SHA. A multi-update pull request appears in each of its groups; an unparsed one is grouped by title with a null `to`.
-- `stale`: repositories whose open pull requests are all from Dependabot and whose default branch has no commit since the cutoff.
-
-Show one row per owner with the repository, pull request, group, and stale counts, and ask which owner to triage. Work only inside that owner from here on.
+1. Without arguments, `owners` gives each owner's counts of repositories with open bot pull requests, those pull requests, dependency groups, and stale repositories. Show one row per owner and ask which owner to triage; work only inside it from here on.
+2. With the owner, `repos` lists its repositories with open bot pull requests: `prs`, `lastCommit`, `stale`, and `why` it is included: owned, pull requests the user authored, commented on, or was assigned in the period, or mentioned only, as by automation. Show every row and ask which repositories to triage; offer stale ones under stale repositories instead.
+3. With the owner and the picked repository names, `groups` has one group per dependency, largest first, with each pull request's `from` versions, `to`, CI, review, mergeability, and head SHA. A multi-update pull request appears in each of its groups; an unparsed one is grouped by title with a null `to`.
 
 ## Owner rules
 
@@ -33,7 +33,7 @@ Read the owner's shared rules once: Renovate and Dependabot configuration with t
 
 ## Stale repositories
 
-List them with their last commit date and propose closing their pull requests and archiving the repository. Never do either yourself, even if asked mid-run; the user carries them out.
+A stale repository has only Dependabot pull requests open and no default-branch commit since the cutoff. List them with their last commit date and propose closing their pull requests and archiving the repository. Never do either yourself, even if asked mid-run; the user carries them out.
 
 ## Judge
 

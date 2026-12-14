@@ -1,83 +1,94 @@
 import { execFileSync } from "node:child_process";
+import { parseArgs } from "node:util";
 
-const days = Number(process.argv[2] ?? 180);
-const since = new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
+const { values, positionals: [ownerName, ...picked] } = parseArgs({
+  allowPositionals: true,
+  options: { days: { type: "string", default: "180" } },
+});
+const since = new Date(Date.now() - Number(values.days) * 86400000)
+  .toISOString().slice(0, 10);
 const BOT = /renovate|dependabot/;
 
 const gh = (...args) =>
   execFileSync("gh", args, { encoding: "utf8", maxBuffer: 1 << 30 });
-const lines = (s) => s.split("\n").filter(Boolean);
-
-const owned = lines(gh(
-  "api",
-  "--paginate",
-  "user/repos?affiliation=owner&per_page=100",
-  "--jq",
-  ".[] | select(.archived | not) | .full_name",
-));
-const login = gh("api", "user", "--jq", ".login").trim();
-const involved = [];
-for (;;) {
-  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 2100);
-  const exclude = involved.map((r) => `-repo:${r}`).join(" ");
-  const { total_count, items } = JSON.parse(gh(
-    "api",
-    "-X",
-    "GET",
-    "search/issues",
-    "-f",
-    `q=involves:${login} type:pr archived:false -user:${login} updated:>=${since} ${exclude}`,
-    "-f",
-    "per_page=100",
-  ));
-  if (total_count === 0) break;
-  involved.push(
-    ...new Set(
-      items.map((i) =>
-        i.repository_url.replace("https://api.github.com/repos/", "")
-      ),
-    ),
-  );
-}
-const repos = [...new Set([...owned, ...involved])].sort();
-
 const graphql = (query) =>
   JSON.parse(gh("api", "graphql", "-f", `query=${query}`)).data;
+const ownerOf = (repo) => repo.split("/")[0];
+const print = (value) => console.log(JSON.stringify(value, null, 2));
 
-const fetched = [];
-for (let i = 0; i < repos.length; i += 25) {
-  const data = graphql(
-    "{" + repos.slice(i, i + 25).map((r, j) => {
-      const [owner, name] = r.split("/");
-      return `r${j}: repository(owner: "${owner}", name: "${name}") {
+const login = gh("api", "user", "--jq", ".login").trim();
+
+const discover = (scope) => {
+  const owned = gh(
+    "api",
+    "--paginate",
+    "user/repos?affiliation=owner&per_page=100",
+    "--jq",
+    ".[] | select(.archived | not) | .full_name",
+  ).split("\n").filter((r) => r && (!scope || ownerOf(r) === scope));
+  const involved = [];
+  while (scope !== login) {
+    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 2100);
+    const exclude = involved.map((r) => `-repo:${r}`).join(" ");
+    const { total_count, items } = JSON.parse(gh(
+      "api",
+      "-X",
+      "GET",
+      "search/issues",
+      "-f",
+      `q=involves:${login} type:pr archived:false ${
+        scope ? `user:${scope}` : `-user:${login}`
+      } updated:>=${since} ${exclude}`,
+      "-f",
+      "per_page=100",
+    ));
+    if (total_count === 0) break;
+    involved.push(
+      ...new Set(
+        items.map((i) =>
+          i.repository_url.replace("https://api.github.com/repos/", "")
+        ),
+      ),
+    );
+  }
+  return { owned, repos: [...new Set([...owned, ...involved])].sort() };
+};
+
+const fetchRepos = (repos) => {
+  const fetched = [];
+  for (let i = 0; i < repos.length; i += 25) {
+    const data = graphql(
+      "{" + repos.slice(i, i + 25).map((r, j) => {
+        const [owner, name] = r.split("/");
+        return `r${j}: repository(owner: "${owner}", name: "${name}") {
       nameWithOwner
       defaultBranchRef { target { ... on Commit { committedDate } } }
       pullRequests(states: OPEN, first: 100) {
         pageInfo { hasNextPage } nodes { id author { login } }
       }
     }`;
-    }).join("\n") + "}",
-  );
-  fetched.push(...Object.values(data));
-}
-
-const ids = fetched.flatMap((r) =>
-  r.pullRequests.nodes.filter((pr) => BOT.test(pr.author?.login ?? "")).map((
-    pr,
-  ) => pr.id)
-);
-const details = new Map();
-for (let i = 0; i < ids.length; i += 20) {
-  const { nodes } = graphql(
-    `{ nodes(ids: ${JSON.stringify(ids.slice(i, i + 20))}) {
-    ... on PullRequest {
-      id number title url body updatedAt mergeable reviewDecision headRefOid
-      commits(last: 1) { nodes { commit { statusCheckRollup { state } } } }
+      }).join("\n") + "}",
+    );
+    fetched.push(...Object.values(data));
+  }
+  return fetched.flatMap((repo) => {
+    if (repo.pullRequests.pageInfo.hasNextPage) {
+      throw new Error(`${repo.nameWithOwner} has more than 100 open PRs`);
     }
-  } }`,
-  );
-  for (const pr of nodes) details.set(pr.id, pr);
-}
+    const all = repo.pullRequests.nodes;
+    const bots = all.filter((pr) => BOT.test(pr.author?.login ?? ""));
+    if (bots.length === 0) return [];
+    const lastCommit = repo.defaultBranchRef.target.committedDate;
+    return [{
+      repo: repo.nameWithOwner,
+      lastCommit,
+      bots,
+      stale: bots.length === all.length &&
+        bots.every((pr) => pr.author.login.includes("dependabot")) &&
+        lastCommit < since,
+    }];
+  });
+};
 
 const UPDATE_PATTERNS = [
   /^\|[^\S\n]*\[?([^\]|(\n]*[^\]|(\s])\]?(?:\([^)\n]*\))?[^|\n]*\|(?:[^|\n]*\|)*?[^|`\n]*(?:`([^`\n]+)`)?[^\S\n]*→[^\S\n]*`([^`\n]+)`/gm,
@@ -101,81 +112,123 @@ const parse = (body) => {
   return [...updates.values()];
 };
 
-const byOwner = {};
-for (const repo of fetched) {
-  if (repo.pullRequests.pageInfo.hasNextPage) {
-    throw new Error(`${repo.nameWithOwner} has more than 100 open PRs`);
-  }
-  const owner = (byOwner[repo.nameWithOwner.split("/")[0]] ??= {
-    repos: 0,
-    prs: 0,
-    groups: new Map(),
-    stale: [],
-  });
-  owner.repos++;
-  const all = repo.pullRequests.nodes;
-  const bots = all.filter((pr) => BOT.test(pr.author?.login ?? ""))
-    .map((pr) => ({ ...pr, ...details.get(pr.id) }));
-  if (bots.length === 0) continue;
-  owner.prs += bots.length;
-  const lastCommit = repo.defaultBranchRef.target.committedDate;
-  if (
-    bots.length === all.length &&
-    bots.every((pr) => pr.author.login.includes("dependabot")) &&
-    lastCommit < since
-  ) {
-    owner.stale.push({
-      repo: repo.nameWithOwner,
-      lastCommit,
-      prs: bots.map((pr) => pr.url),
-    });
-    continue;
-  }
-  for (const pr of bots) {
-    const updates = parse(pr.body);
-    const entry = {
-      repo: repo.nameWithOwner,
-      number: pr.number,
-      url: pr.url,
-      title: pr.title,
-      author: pr.author.login,
-      updatedAt: pr.updatedAt,
-      head: pr.headRefOid,
-      ci: pr.commits.nodes[0].commit.statusCheckRollup?.state ?? "NONE",
-      review: pr.reviewDecision ?? "NONE",
-      mergeable: pr.mergeable,
-    };
-    for (
-      const u of updates.length
-        ? updates
-        : [{ dependency: pr.title, from: [], to: null }]
-    ) {
-      if (!owner.groups.has(u.dependency)) {
-        owner.groups.set(u.dependency, { dependency: u.dependency, prs: [] });
+const group = (repos) => {
+  const ids = repos.flatMap((r) => r.bots.map((pr) => pr.id));
+  const details = new Map();
+  for (let i = 0; i < ids.length; i += 20) {
+    const { nodes } = graphql(
+      `{ nodes(ids: ${JSON.stringify(ids.slice(i, i + 20))}) {
+      ... on PullRequest {
+        id number title url body updatedAt mergeable reviewDecision headRefOid
+        commits(last: 1) { nodes { commit { statusCheckRollup { state } } } }
       }
-      owner.groups.get(u.dependency).prs.push({
-        ...entry,
-        from: u.from,
-        to: u.to,
-      });
+    } }`,
+    );
+    for (const pr of nodes) details.set(pr.id, pr);
+  }
+  const groups = new Map();
+  for (const { repo, bots } of repos) {
+    for (const bot of bots) {
+      const pr = details.get(bot.id);
+      const updates = parse(pr.body);
+      const entry = {
+        repo,
+        number: pr.number,
+        url: pr.url,
+        title: pr.title,
+        author: bot.author.login,
+        updatedAt: pr.updatedAt,
+        head: pr.headRefOid,
+        ci: pr.commits.nodes[0].commit.statusCheckRollup?.state ?? "NONE",
+        review: pr.reviewDecision ?? "NONE",
+        mergeable: pr.mergeable,
+      };
+      for (
+        const u of updates.length
+          ? updates
+          : [{ dependency: pr.title, from: [], to: null }]
+      ) {
+        if (!groups.has(u.dependency)) {
+          groups.set(u.dependency, { dependency: u.dependency, prs: [] });
+        }
+        groups.get(u.dependency).prs.push({ ...entry, from: u.from, to: u.to });
+      }
     }
   }
+  return [...groups.values()]
+    .map((g) => ({
+      ...g,
+      prs: g.prs.sort((a, b) => a.repo.localeCompare(b.repo)),
+    }))
+    .sort((a, b) => b.prs.length - a.prs.length);
+};
+
+const ROLES = ["author", "commenter", "assignee"];
+
+const involvement = (repos) => {
+  const counts = new Map();
+  for (let i = 0; i < repos.length; i += 10) {
+    const chunk = repos.slice(i, i + 10);
+    const data = graphql(
+      "{" + chunk.flatMap((r, j) =>
+        ROLES.map((role) =>
+          `${role}${j}: search(query: "repo:${r} type:pr ${role}:${login} updated:>=${since}", type: ISSUE, first: 0) { issueCount }`
+        )
+      ).join("\n") + "}",
+    );
+    chunk.forEach((r, j) =>
+      counts.set(
+        r,
+        ROLES.map((role) =>
+          data[`${role}${j}`].issueCount
+        ),
+      )
+    );
+  }
+  return counts;
+};
+
+const why = (counts) =>
+  ["authored", "commented", "assigned"]
+    .map((label, i) => [label, counts[i]])
+    .filter(([, n]) => n > 0)
+    .map(([label, n]) => `${label} ${n} PRs`)
+    .join(", ") || "mentioned only";
+
+if (!ownerName) {
+  const byOwner = Map.groupBy(
+    fetchRepos(discover().repos),
+    (r) => ownerOf(r.repo),
+  );
+  print({
+    since,
+    owners: [...byOwner].map(([name, repos]) => ({
+      name,
+      repos: repos.length,
+      prs: repos.reduce((n, r) => n + r.bots.length, 0),
+      groups: group(repos.filter((r) => !r.stale)).length,
+      stale: repos.filter((r) => r.stale).length,
+    })).sort((a, b) => b.prs - a.prs),
+  });
+} else if (picked.length === 0) {
+  const { owned, repos } = discover(ownerName);
+  const fetched = fetchRepos(repos);
+  const counts = involvement(
+    fetched.map((r) => r.repo).filter((r) => !owned.includes(r)),
+  );
+  print({
+    since,
+    repos: fetched.map((r) => ({
+      repo: r.repo,
+      prs: r.bots.length,
+      lastCommit: r.lastCommit,
+      stale: r.stale,
+      why: owned.includes(r.repo) ? "owned" : why(counts.get(r.repo)),
+    })).sort((a, b) => b.prs - a.prs),
+  });
+} else {
+  print({
+    since,
+    groups: group(fetchRepos(picked.map((name) => `${ownerName}/${name}`))),
+  });
 }
-
-const owners = Object.entries(byOwner)
-  .filter(([, o]) => o.prs > 0)
-  .map(([name, o]) => ({
-    name,
-    repos: o.repos,
-    prs: o.prs,
-    groups: [...o.groups.values()]
-      .map((g) => ({
-        ...g,
-        prs: g.prs.sort((a, b) => a.repo.localeCompare(b.repo)),
-      }))
-      .sort((a, b) => b.prs.length - a.prs.length),
-    stale: o.stale,
-  }))
-  .sort((a, b) => b.prs - a.prs);
-
-console.log(JSON.stringify({ since, owners }, null, 2));
