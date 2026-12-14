@@ -12,11 +12,11 @@ metadata:
 
 ## Contracts
 
-Before writing, define observable **process invariants**: under identical conditions, required research, branches, artifacts, and verification meet consistent standards. Classify research as checked, not applicable, or unavailable; evaluate branches; require artifact fields; and stop when work or verification is incomplete. State how far work extends — whether a first working result ends it, or iteration continues.
+Before writing, define observable **process invariants**: under identical conditions, required research, branches, artifacts, and verification meet consistent standards. Classify research as checked, inapplicable, or unavailable; evaluate branches; require artifact fields; and report incomplete work or verification with reasons. State whether a first working result ends work or iteration continues; unattended runs finish around partial blockers and ask before substituting results.
 
 Follow the [Agent Skills specification](https://agentskills.io/specification).
 
-- Keep the body as short as possible, since compact skills beat comprehensive ones; aim for fewer than 500 words without dropping required instructions or references.
+- Keep the body minimal, since compact skills beat comprehensive ones; aim for under 500 words without dropping required instructions or references.
 - Keep eval cases in `<skill>/evals/`; run results go in `<skill-name>-workspace/` beside the skill, kept out of git.
 
 ## Design
@@ -39,7 +39,7 @@ Treat loading tier and information role independently. Keep required procedures,
 2. Use consulted skills only as authoring evidence: the result stands alone and names no consulted skill or path.
 3. Run the target tasks without the skill; write only what the agent lacks — gotchas, conventions, and corrections for failures this baseline shows. One occurrence is an anecdote: add a skill or rule once the same failure recurs.
 4. Write the minimum skill. Format a model-invoked `description` as "capability. `Use when` triggers.", key use case first; an explicitly invoked skill states capability alone. Name triggers as the occasions calling for the skill, not the domains it touches: "adding or changing a migration", not "working with databases". Give important steps input, decisions, evidence, completion criteria, and incomplete transitions as needed.
-5. Prune statements that do not change the current model's default behavior; those defaults move, so re-check surviving rules on every revision. Keep each rule once per loading tier. Prefer established terms over invented shorthand. Explain why a rule matters instead of stacking `MUST`, `ALWAYS`, or `NEVER`. Pick the form by the baseline failure: a contract or template for wrong shape, a required slot for omissions, a prohibition with its rationalizations only for rules skipped under pressure. Over-constraint costs as much as under-constraint: a prohibition aimed at one model's overreach reads to a stronger one as license to stop early.
+5. Prune, one at a time, statements that do not change the current model's default behavior at in-use reasoning settings; defaults move, so re-check survivors each revision. Keep each rule once per loading tier. Prefer established terms over invented shorthand. Explain why a rule matters instead of stacking `MUST`, `ALWAYS`, or `NEVER`. Pick the form by the baseline failure: a contract or template for wrong shape, a required slot for omissions, a prohibition with its rationalizations only for rules skipped under pressure. Over-constraint costs as much as under-constraint: a prohibition aimed at one model's overreach makes a stronger one stop early.
 
 ## Evidence
 
@@ -60,4 +60,4 @@ Record model/version, environment/tools, skill commit/hash, and prompts. For rep
 
 When codifying experience, record the initial failure, final solution, and connecting insight; then use [retrospective-codify](https://github.com/mizchi/skills/blob/HEAD/retrospective-codify/SKILL.md) to choose between automation, project instructions, extending a skill, creating a skill, or no persistence.
 
-Before completion, confirm evidence for every process invariant and no claim beyond the evidence produced.
+Before completion, confirm evidence for every process invariant and no claim beyond it.

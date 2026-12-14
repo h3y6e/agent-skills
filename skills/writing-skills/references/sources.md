@@ -1,6 +1,6 @@
 # Sources
 
-Where each rule in `SKILL.md` comes from. Quotes are verbatim apart from ASCII quote marks; retrieved 2026-11-26.
+Where each rule in `SKILL.md` comes from. Quotes are verbatim apart from ASCII quote marks; retrieved 2026-11-26; astra-prompt retrieved 2026-12-14.
 
 ## Sources
 
@@ -14,6 +14,7 @@ Where each rule in `SKILL.md` comes from. Quotes are verbatim apart from ASCII q
 | cc-subagents | official | <https://code.claude.com/docs/en/sub-agents> |
 | codex | official | <https://learn.chatgpt.com/docs/build-skills> |
 | astra | official | <https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra> |
+| astra-prompt | official | <https://developers.openai.com/api/docs/guides/latest-model.md?model=gpt-6.3-astra> (Prompting best practices) |
 | skillsbench | paper | <https://arxiv.org/abs/2602.12670> (v4) |
 | regression | paper | <https://arxiv.org/abs/2607.22520> |
 | reducer | paper | <https://arxiv.org/abs/2603.29919> |
@@ -37,6 +38,8 @@ Where each rule in `SKILL.md` comes from. Quotes are verbatim apart from ASCII q
 | Key use case first in the description | cc-skills | "Put the key use case first" (listing truncates at 1,536 characters) |
 | Short descriptions with concrete triggers | astra | "skill descriptions should be as short as possible while making it clear when the model should use them" |
 | Over-constraint stops stronger models early | astra | "overly specific guidance can now hinder results where it previously helped" |
+| Prune one at a time at in-use reasoning settings | astra-prompt | "Try removing broad instructions about formatting, coding style, and frontend design one at a time."; "Compare each change on the same tasks with the reasoning settings you use in production." |
+| Report incomplete work with reasons; unattended runs finish around partial blockers and ask before substituting | astra-prompt | "For tasks that run without supervision"; "explain what it couldn't complete and why"; "Ask it to check with the user before substituting a different result."; "If a blocker affects only part of the task, have the model finish the rest" |
 | References one level deep | spec | "Keep file references one level deep from SKILL.md." |
 | Invoke bundled scripts through their interpreter | obra | "Invoke bundled scripts through their interpreter in the prose … never by bare path" |
 | Explain why instead of stacking `MUST` | must-vs-why | fabricated cells "23 / 45 = 51%" with MUST-style rules vs "0 / 45 = 0%" with reasons |
