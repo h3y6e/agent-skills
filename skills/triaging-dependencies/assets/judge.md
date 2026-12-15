@@ -6,12 +6,12 @@ The owner's rules above this brief come first; where they set how updates are ta
 
 ## Evidence
 
-Gather each item once per dependency in the group, then judge every pull request in it.
+Gather every item yourself for every pull request in the group, however large the group. Other pull requests and their bodies are never evidence: a person's pull request only sets `settledBy`. Nor is a merge of the same update elsewhere, which may have been this skill's, not the user's judgement.
 
 - **changes**: upstream release notes or changelog for every version from the lowest `from` to the highest `to`. Bot bodies truncate notes.
 - **usage**: where each repository uses the dependency, including pinned versions elsewhere that must move together. Read files with the contents API or a shallow clone into a fresh temporary directory; code search hits rate limits when many judges run at once.
 - **provenance**: the tag's commit SHA matches upstream (`git ls-remote`), the release author and immutability (`gh release view <tag> -R <repo> --json author,isImmutable`), and attestation (`gh release verify <tag> -R <repo>`). Attempt every part: it is checked only when all were, and unavailable when a lookup failed. A missing attestation or mutable release is a finding for the note, not a failed lookup.
-- **resolution**: diff the lockfile, or an action's bundled lockfile, from head to base; list newly resolved or changed packages, new direct dependencies, and module path changes; query OSV (`api.osv.dev`) for advisories on them. Only advisories the update introduces block merge; note those the base already has.
+- **resolution**: diff the lockfile, or an action's bundled lockfile, from head to base; list newly resolved or changed packages, new direct dependencies, and module path changes; query OSV (`api.osv.dev`) for advisories on them. For a bundled lockfile, count only what ships in the action's runtime (dist or production closure), not dev-only packages. Only advisories the update introduces block merge; note those the base already has.
 - **pastFailures**: closed-unmerged pull requests and reverts for this dependency in each repository, and whether their cause is resolved.
 - **state**: CI on the current head, reading the failing job's log; reviews; conflicts; what merging triggers that CI did not exercise, such as a deploy or `terraform apply` on push, stated in the reason; and `otherOpenPRs`. Read each one that may touch the same dependencies, such as a person's own update pull request: it may carry the same update or deliberately leave it out.
 
@@ -35,7 +35,7 @@ Closing makes the bot ignore that version, or for a major update the whole major
 Every hold sets `settledBy` to one kind; other verdicts set it to null.
 
 - `carries`: a person's open pull request carries the same update, so merging it clears the row. Target: that pull request.
-- `skips`: a person's pull request deliberately leaves the update out, so the user must decide. Target: that pull request.
+- `skips`: a person's pull request deliberately leaves the update out, so the user must decide. Use it only when your own verdict would otherwise be merge. Target: that pull request.
 - `upstream`: an upstream release must fix a blocker. Target: the blocker, and the fixed version if one exists.
 - `evidence`: a lookup failed. Target: the lookup, so the next run retries it.
 
