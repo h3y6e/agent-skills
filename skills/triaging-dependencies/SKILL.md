@@ -29,7 +29,7 @@ node scripts/collect.mjs [<owner> [<repo>...]] [--days 180] >| "$out"
 
 ## Owner rules
 
-Read the owner's shared rules once (Renovate and Dependabot configuration with presets, the `.github` repository, `AGENTS.md` or `CONTRIBUTING`) and summarize them with sources. Add acceptance criteria the user's own open update pull requests state, such as verifiable release provenance or no new advisories, so they apply everywhere.
+Read the owner's shared rules once (Renovate and Dependabot configuration with presets, the `.github` repository, `AGENTS.md` or `CONTRIBUTING`) and summarize them with sources.
 
 ## Stale repositories
 
