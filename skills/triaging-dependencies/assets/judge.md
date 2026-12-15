@@ -11,7 +11,7 @@ Gather each item once per dependency in the group, then judge every pull request
 - **changes**: upstream release notes or changelog for every version from the lowest `from` to the highest `to`. Bot bodies truncate notes.
 - **usage**: where each repository uses the dependency, including pinned versions elsewhere that must move together. Read files with the contents API or a shallow clone into a fresh temporary directory; code search hits rate limits when many judges run at once.
 - **pastFailures**: closed-unmerged pull requests and reverts for this dependency in each repository, and whether their cause is resolved.
-- **state**: CI on the current head, reading the failing job's log; reviews; conflicts; and every other open pull request in each repository, including people's own dependency pull requests that may carry the same update.
+- **state**: CI on the current head, reading the failing job's log; reviews; conflicts; and `otherOpenPRs`. Read each one that may touch the same dependencies, such as a person's own update pull request: it may carry the same update or deliberately leave it out.
 
 Mark each item `checked`, `not applicable`, or `unavailable`. Unavailable means you tried a lookup and it failed; never use it for a lookup you skipped. An unavailable item cannot support merge.
 
@@ -42,6 +42,7 @@ Return this JSON as your final message and nothing else, one row per pull reques
       "updates": [{ "dependency": "<name>", "from": ["<version>"], "to": "<version>" }],
       "verdict": "merge | needs fix | hold | close",
       "reason": "<one sentence; for needs fix, what and where; for hold, what would settle it>",
+      "waitsOn": "<for hold, the URL of the pull request it waits on, else null>",
       "evidence": {
         "changes": { "status": "checked | not applicable | unavailable", "note": "<source URL or what failed>" },
         "usage": { "status": "...", "note": "<files read>" },

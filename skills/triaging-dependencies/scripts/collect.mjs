@@ -64,7 +64,8 @@ const fetchRepos = (repos) => {
       nameWithOwner
       defaultBranchRef { target { ... on Commit { committedDate } } }
       pullRequests(states: OPEN, first: 100) {
-        pageInfo { hasNextPage } nodes { id author { login } }
+        pageInfo { hasNextPage }
+        nodes { id number title headRefName author { login } }
       }
     }`;
       }).join("\n") + "}",
@@ -83,6 +84,12 @@ const fetchRepos = (repos) => {
       repo: repo.nameWithOwner,
       lastCommit,
       bots,
+      others: all.filter((pr) => !bots.includes(pr)).map((pr) => ({
+        number: pr.number,
+        title: pr.title,
+        author: pr.author?.login,
+        head: pr.headRefName,
+      })),
       stale: bots.length === all.length &&
         bots.every((pr) => pr.author.login.includes("dependabot")) &&
         lastCommit < since,
@@ -165,10 +172,15 @@ const group = (repos) => {
     for (const u of pr.updates) g.dependencies.add(u.dependency);
     g.prs.push(pr);
   }
+  const others = new Map(repos.map((r) => [r.repo, r.others]));
   return [...groups.values()]
     .map((g) => ({
       dependencies: [...g.dependencies].sort(),
       prs: g.prs.sort((a, b) => a.repo.localeCompare(b.repo)),
+      otherOpenPRs: Object.fromEntries(
+        [...new Set(g.prs.map((pr) => pr.repo))].sort()
+          .map((repo) => [repo, others.get(repo)]),
+      ),
     }))
     .sort((a, b) => b.prs.length - a.prs.length);
 };
