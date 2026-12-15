@@ -24,8 +24,8 @@ node scripts/collect.mjs [<owner> [<repo>...]] [--days 180] >| "$out"
 `--days` bounds involvement and staleness. After a rate-limit error, wait a few minutes.
 
 1. Without arguments, `owners` counts each owner's repositories, bot pull requests, groups, and stale repositories. Ask which owner to triage; stay inside it from here on.
-2. With the owner, `repos` lists repositories with bot pull requests and `why` each is included: owned, pull requests the user authored, commented on, or was assigned, or mentioned only, as by automation. Show every row and ask which to triage; stale ones go to stale repositories.
-3. With the owner and picked repository names, `groups` joins dependencies that share any open pull request, so each pull request sits in one group with its `updates` (an unparsed one has its title and a null `to`), CI, `reviewDecision`, mergeability, and head SHA, plus `otherOpenPRs`, the other open pull requests in those repositories.
+2. With the owner, `repos` lists repositories with bot pull requests and `why` each is included: owned, authored, commented, assigned, or mentioned only, as by automation. Show every row and ask which to triage; stale ones go to stale repositories.
+3. With the owner and picked repository names, `groups` joins dependencies that share any open pull request, so each pull request sits in one group with its `updates` (unparsed: title and null `to`), CI, `reviewDecision`, mergeability, and head SHA, plus `otherOpenPRs` in those repositories.
 
 ## Owner rules
 
@@ -47,7 +47,7 @@ Show a table per verdict and for unjudged: pull request, updates, reason, eviden
 
 Act only on rows the user names, after confirming the pull request is still open and its head SHA and CI still match the row. Never approve or enable auto-merge. Close with a one-line reason.
 
-Merge with `--match-head-commit`, using the allowed method recently merged pull requests used: two parents on their merge commit mean merge commit, one means squash. Default-branch history misleads: merged-in commits have one parent. Merge one pull request per repository at a time; after a merge, wait until the others' mergeable leaves `UNKNOWN`, then recheck.
+Merge with `--match-head-commit`, using the allowed method recently merged bot pull requests used, since people may merge theirs differently: a merge commit has two parents, a squash one. When they are mixed or absent, ask the user for that repository. Default-branch history misleads: merged-in commits have one parent. Merge one pull request per repository at a time; after a merge, wait until the others' mergeable leaves `UNKNOWN`, then recheck.
 
 Do not write fixes: list needs-fix rows as later work with the change required.
 
