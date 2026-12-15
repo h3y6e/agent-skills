@@ -33,7 +33,7 @@ Read the owner's shared rules once (Renovate and Dependabot configuration with i
 
 ## Stale repositories
 
-For repositories with only Dependabot pull requests and no recent commit, propose closing their pull requests and archiving the repository. Never do either, even if asked mid-run.
+For repositories with only Dependabot pull requests and no recent commit, propose closing their pull requests and archiving the repository. Never do either, even if asked.
 
 ## Judge
 
@@ -41,7 +41,7 @@ Run one subagent per group, up to the harness's concurrency limit, starting more
 
 Build tables from returns without re-investigating. A row missing the format or an evidence status, or from a failed subagent, is unjudged, never hold.
 
-Show a table per verdict and for unjudged: pull request, updates, reason, evidence statuses. Put merge rows with `reviewDecision` `REVIEW_REQUIRED` in their own table: they need an approval this skill never gives. Group hold rows by the pull request they wait on, showing which merge clears them. Ask which rows to act on.
+Show a table per verdict and for unjudged: pull request, updates, reason, evidence statuses. Put merge rows with `reviewDecision` `REVIEW_REQUIRED` in their own table: they need an approval this skill never gives. Group hold rows by `waitsOn`: under `carries`, "merging X clears these"; under `skips`, "decide whether to accept". Ask which rows to act on.
 
 ## Act on approval
 
