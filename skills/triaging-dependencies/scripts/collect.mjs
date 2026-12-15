@@ -126,12 +126,11 @@ const group = (repos) => {
     );
     for (const pr of nodes) details.set(pr.id, pr);
   }
-  const groups = new Map();
-  for (const { repo, bots } of repos) {
-    for (const bot of bots) {
+  const prs = repos.flatMap(({ repo, bots }) =>
+    bots.map((bot) => {
       const pr = details.get(bot.id);
       const updates = parse(pr.body);
-      const entry = {
+      return {
         repo,
         number: pr.number,
         url: pr.url,
@@ -140,24 +139,35 @@ const group = (repos) => {
         updatedAt: pr.updatedAt,
         head: pr.headRefOid,
         ci: pr.commits.nodes[0].commit.statusCheckRollup?.state ?? "NONE",
-        review: pr.reviewDecision ?? "NONE",
+        reviewDecision: pr.reviewDecision ?? "NONE",
         mergeable: pr.mergeable,
-      };
-      for (
-        const u of updates.length
+        updates: updates.length
           ? updates
-          : [{ dependency: pr.title, from: [], to: null }]
-      ) {
-        if (!groups.has(u.dependency)) {
-          groups.set(u.dependency, { dependency: u.dependency, prs: [] });
-        }
-        groups.get(u.dependency).prs.push({ ...entry, from: u.from, to: u.to });
-      }
+          : [{ dependency: pr.title, from: [], to: null }],
+      };
+    })
+  );
+  const parent = new Map();
+  const root = (d) => {
+    if (!parent.has(d)) parent.set(d, d);
+    return parent.get(d) === d ? d : root(parent.get(d));
+  };
+  for (const { updates: [first, ...rest] } of prs) {
+    for (const u of rest) {
+      parent.set(root(u.dependency), root(first.dependency));
     }
+  }
+  const groups = new Map();
+  for (const pr of prs) {
+    const key = root(pr.updates[0].dependency);
+    if (!groups.has(key)) groups.set(key, { dependencies: new Set(), prs: [] });
+    const g = groups.get(key);
+    for (const u of pr.updates) g.dependencies.add(u.dependency);
+    g.prs.push(pr);
   }
   return [...groups.values()]
     .map((g) => ({
-      ...g,
+      dependencies: [...g.dependencies].sort(),
       prs: g.prs.sort((a, b) => a.repo.localeCompare(b.repo)),
     }))
     .sort((a, b) => b.prs.length - a.prs.length);
