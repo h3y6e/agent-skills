@@ -10,10 +10,10 @@ Gather each item once per dependency in the group, then judge every pull request
 
 - **changes**: upstream release notes or changelog for every version from the lowest `from` to the highest `to`. Bot bodies truncate notes.
 - **usage**: where each repository uses the dependency, including pinned versions elsewhere that must move together. Read files with the contents API or a shallow clone into a fresh temporary directory; code search hits rate limits when many judges run at once.
-- **provenance**: the tag's commit SHA matches upstream, and the release author, immutable release, and attestation, as far as the API exposes them.
-- **resolution**: diff the lockfile, or an action's bundled lockfile, from head to base; list newly resolved or changed packages, new direct dependencies, and module path changes; query OSV (`api.osv.dev`) for advisories on them.
+- **provenance**: the tag's commit SHA matches upstream (`git ls-remote`), the release author and immutability (`gh release view <tag> -R <repo> --json author,isImmutable`), and attestation (`gh release verify <tag> -R <repo>`). Attempt every part: it is checked only when all were, and unavailable when a lookup failed.
+- **resolution**: diff the lockfile, or an action's bundled lockfile, from head to base; list newly resolved or changed packages, new direct dependencies, and module path changes; query OSV (`api.osv.dev`) for advisories on them. Only advisories the update introduces block merge; note those the base already has.
 - **pastFailures**: closed-unmerged pull requests and reverts for this dependency in each repository, and whether their cause is resolved.
-- **state**: CI on the current head, reading the failing job's log; reviews; conflicts; and `otherOpenPRs`. Read each one that may touch the same dependencies, such as a person's own update pull request: it may carry the same update or deliberately leave it out.
+- **state**: CI on the current head, reading the failing job's log; reviews; conflicts; what merging triggers that CI did not exercise, such as a deploy or `terraform apply` on push, stated in the reason; and `otherOpenPRs`. Read each one that may touch the same dependencies, such as a person's own update pull request: it may carry the same update or deliberately leave it out.
 
 Mark each item `checked`, `not applicable`, or `unavailable`. Unavailable means you tried a lookup and it failed; never use it for a lookup you skipped. An unavailable item cannot support merge.
 
@@ -23,7 +23,7 @@ Use only these four.
 
 | Verdict | When |
 | --- | --- |
-| merge | No change in any update's range affects the usage found, provenance holds, no newly resolved package has an open advisory, CI passes on the head, no unresolved past failure or objection |
+| merge | No change in any update's range affects the usage found, provenance holds, the update introduces no advisory, CI passes on the head, no unresolved past failure or objection |
 | needs fix | Wanted, but code or configuration must change first; name what and where |
 | hold | Evidence unavailable or pending; an open pull request by a person carries the same updates; or a person's pull request deliberately leaves the update out, so the user must decide. Name what would settle it |
 | close | Should not be taken, or another open pull request in the same repository, by a bot or a person, carries newer versions of all its updates |
