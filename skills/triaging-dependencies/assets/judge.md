@@ -13,7 +13,7 @@ Gather every item yourself for every pull request in the group, however large th
 - **provenance**: the tag's commit SHA matches upstream (`git ls-remote`), the release author and immutability (`gh release view <tag> -R <repo> --json author,isImmutable`), and attestation (`gh release verify <tag> -R <repo>`). Attempt every part: it is checked only when all were, and unavailable when a lookup failed. A missing attestation or mutable release is a finding for the note, not a failed lookup.
 - **resolution**: diff the lockfile, or an action's bundled lockfile, from head to base; list newly resolved or changed packages, new direct dependencies, and module path changes; query OSV (`api.osv.dev`) for advisories on them. For a bundled lockfile, count only what ships in the action's runtime (dist or production closure), not dev-only packages. Only advisories the update introduces block merge; note those the base already has.
 - **pastFailures**: closed-unmerged pull requests and reverts for this dependency in each repository, and whether their cause is resolved.
-- **state**: CI on the current head, reading the failing job's log; reviews; conflicts; what merging triggers that CI did not exercise, such as a deploy or `terraform apply` on push, stated in the reason; and `otherOpenPRs`. Read each one that may touch the same dependencies, such as a person's own update pull request: it may carry the same update or deliberately leave it out.
+- **state**: CI on the current head, reading the failing job's log. It passes only if every workflow that triggers on `pull_request` for the changed paths ran on the head and passed; a run older than base changes it depends on is stale and needs a rebase. Also reviews, conflicts, what merging triggers that CI did not exercise, such as a deploy or `terraform apply` on push, stated in the reason, and `otherOpenPRs`. Read each one that may touch the same dependencies, such as a person's own update pull request: it may carry the same update or deliberately leave it out.
 
 Mark each item `checked`, `not applicable`, or `unavailable`. Unavailable means you tried a lookup and it failed; never use it for a lookup you skipped. An unavailable item cannot support merge.
 
@@ -34,8 +34,8 @@ Closing makes the bot ignore that version, or for a major update the whole major
 
 Every hold sets `settledBy` to one kind; other verdicts set it to null.
 
-- `carries`: a person's open pull request carries the same update, so merging it clears the row. Target: that pull request.
-- `skips`: a person's pull request deliberately leaves the update out, so the user must decide. Use it only when your own verdict would otherwise be merge. Target: that pull request.
+- `carries`: a person's open pull request carries the same update, so merging it clears the row; say in the reason whether it can merge now (CI, conflicts) and, if not, what blocks it. Target: that pull request.
+- `skips`: a person's pull request deliberately leaves the update out, so the user must decide. Use it only when your own verdict would otherwise be merge, and say in the reason whether the person's stated reason holds, such as whether an advisory they cite is already in base. Target: that pull request.
 - `upstream`: an upstream release must fix a blocker. Target: the blocker, and the fixed version if one exists.
 - `evidence`: a lookup failed. Target: the lookup, so the next run retries it.
 
