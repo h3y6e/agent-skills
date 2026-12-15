@@ -25,14 +25,19 @@ Use only these four.
 | --- | --- |
 | merge | No change in any update's range affects the usage found, provenance holds, the update introduces no advisory, CI passes on the head, no unresolved past failure or objection |
 | needs fix | Wanted, but code or configuration must change first; name what and where |
-| hold | Evidence unavailable or pending; an open pull request by a person carries the same updates; or a person's pull request deliberately leaves the update out, so the user must decide. Name what would settle it |
+| hold | Something named in `settledBy` must happen first |
 | close | Should not be taken, or another open pull request in the same repository, by a bot or a person, carries newer versions of all its updates |
 
 Closing makes the bot ignore that version, or for a major update the whole major, so hold an update that is only blocked.
 
 ## Return
 
-For a hold tied to another pull request, `waitsOn` names it: `carries` when it includes the same update, so merging it clears the row; `skips` when a person deliberately left the update out, so only the user accepting the update clears it. Otherwise `waitsOn` is null.
+Every hold sets `settledBy` to one kind; other verdicts set it to null.
+
+- `carries`: a person's open pull request carries the same update, so merging it clears the row. Target: that pull request.
+- `skips`: a person's pull request deliberately leaves the update out, so the user must decide. Target: that pull request.
+- `upstream`: an upstream release must fix a blocker. Target: the blocker, and the fixed version if one exists.
+- `evidence`: a lookup failed. Target: the lookup, so the next run retries it.
 
 Return this JSON as your final message and nothing else, one row per pull request in the group:
 
@@ -45,8 +50,8 @@ Return this JSON as your final message and nothing else, one row per pull reques
       "head": "<SHA you judged>",
       "updates": [{ "dependency": "<name>", "from": ["<version>"], "to": "<version>" }],
       "verdict": "merge | needs fix | hold | close",
-      "reason": "<one sentence; for needs fix, what and where; for hold, what would settle it>",
-      "waitsOn": { "kind": "carries | skips", "pr": "<url>" },
+      "reason": "<one sentence; for needs fix, what and where>",
+      "settledBy": { "kind": "carries | skips | upstream | evidence", "target": "<see above>" },
       "evidence": {
         "changes": { "status": "checked | not applicable | unavailable", "note": "<source URL or what failed>" },
         "usage": { "status": "...", "note": "<files read>" },

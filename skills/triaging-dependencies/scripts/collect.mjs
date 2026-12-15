@@ -126,7 +126,7 @@ const group = (repos) => {
     const { nodes } = graphql(
       `{ nodes(ids: ${JSON.stringify(ids.slice(i, i + 20))}) {
       ... on PullRequest {
-        id number title url body updatedAt mergeable reviewDecision headRefOid
+        id number title url body createdAt updatedAt mergeable reviewDecision headRefOid
         commits(last: 1) { nodes { commit { statusCheckRollup { state } } } }
       }
     } }`,
@@ -143,6 +143,7 @@ const group = (repos) => {
         url: pr.url,
         title: pr.title,
         author: bot.author.login,
+        createdAt: pr.createdAt,
         updatedAt: pr.updatedAt,
         head: pr.headRefOid,
         ci: pr.commits.nodes[0].commit.statusCheckRollup?.state ?? "NONE",

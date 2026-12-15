@@ -25,7 +25,7 @@ node scripts/collect.mjs [<owner> [<repo>...]] [--days 180] >| "$out"
 
 1. Without arguments, `owners` gives per-owner counts. Ask which owner to triage; stay inside it.
 2. With the owner, `repos` lists repositories with `why` each is included; mentioned only often means automation. Show every row and ask which to triage; stale ones go to stale repositories.
-3. With the owner and picked repository names, `groups` joins dependencies that share any open pull request, so each pull request sits in exactly one group, with `otherOpenPRs` from those repositories.
+3. With the owner and picked repository names, `groups` joins dependencies that share any open pull request, so each pull request sits in one group, with `otherOpenPRs`.
 
 ## Owner rules
 
@@ -41,13 +41,13 @@ Run one subagent per group up to the harness's concurrency limit, starting more 
 
 Build tables from returns without re-investigating. A malformed row, one missing an evidence status, or one from a failed subagent is unjudged, never hold.
 
-Show a table per verdict and for unjudged: pull request, updates, reason, evidence. Put merge rows needing review (`REVIEW_REQUIRED`) apart: this skill never approves. Group hold rows by `waitsOn`: under `carries`, "merging X clears these"; under `skips`, "decide whether to accept". Ask which rows to act on.
+Show a table per verdict and for unjudged: pull request, updates, reason, evidence. Put merge rows needing review (`REVIEW_REQUIRED`) apart: this skill never approves. Show holds by `settledBy` kind and target, with each pull request's age: first those needing the user (`skips`, and `evidence` open over 30 days), then `carries` as "merging X clears these", then `upstream`. For each hold open over 30 days, propose one next step: accept, needs fix, or close, which makes the bot ignore that version. Ask which rows to act on.
 
 ## Act on approval
 
 Act only on rows the user names, after confirming the pull request is open and its head SHA and CI match the row. Right before each merge, read the repository's open pull requests by people: if one lists this pull request as skipped, stop and report it instead, even for an approved row. Never approve or enable auto-merge. Close with a one-line reason.
 
-Merge with `--match-head-commit`, using the allowed method recently merged bot pull requests used (people may merge differently): a merge commit has two parents, a squash one. When mixed or absent, ask the user for that repository. Default-branch history misleads: merged-in commits have one parent. Merge one pull request per repository at a time; after a merge, wait until the others' mergeable leaves `UNKNOWN`, then recheck.
+Merge with `--match-head-commit`, using the allowed method recently merged bot pull requests used (people may merge differently): a merge commit has two parents, a squash one. When mixed or absent, ask the user for that repository. Merge one pull request per repository at a time; after a merge, wait until the others' mergeable leaves `UNKNOWN`, then recheck.
 
 List needs-fix rows as later work; write no fixes.
 
