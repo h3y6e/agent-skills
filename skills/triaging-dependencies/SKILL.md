@@ -37,7 +37,7 @@ Propose archiving `stale` repositories and closing their pull requests; never do
 
 ## Judge
 
-Run one subagent per group, as many concurrently as the harness allows, giving each the owner rules, the group's JSON, and [the judge brief](assets/judge.md) verbatim. Subagents only read, write no files, and end with their JSON.
+Run one subagent per group, as many concurrently as the harness allows, giving each the owner rules, the group's JSON, and [the judge brief](assets/judge.md) verbatim.
 
 Tabulate returns without re-investigating; rows malformed, missing an evidence status, or from a failed subagent are unjudged, never hold.
 
@@ -47,7 +47,7 @@ Table each verdict and unjudged: pull request, updates, reason, evidence. Separa
 
 Act only on rows the user names, once the pull request is open and its head SHA and CI match the row. Right before each merge, if a person's open pull request there lists this one as skipped, stop and report, even if approved. Never approve or enable auto-merge. Close with a one-line reason.
 
-Merge with `--match-head-commit` by the allowed method recently merged bot pull requests used (people may differ): merge commits have two parents, squashes one. If mixed or absent, ask per repository. Merge one pull request per repository at a time, rechecking others once their mergeable leaves `UNKNOWN`.
+Merge with `--match-head-commit` by the allowed method recently merged bot pull requests used (people may differ): merge commits have two parents, squashes one. If mixed or absent, ask per repository. Merge one pull request per repository at a time; afterwards merge others there only once main is brought in and CI passes again.
 
 Rows a bot command unblocks (e.g. Dependabot stops rebasing after 30 days) are not needs fix: propose its rebase or recreate command, posted bare; backticked, it is ignored. If that changes an approved row's head, merge only once it carries the same updates and passed CI. List needs-fix rows as later work; write no fixes.
 
