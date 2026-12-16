@@ -45,7 +45,7 @@ Table each verdict and unjudged: pull request, updates, reason, evidence. Separa
 
 ## Act on approval
 
-Act only on rows the user names, once the pull request is open and its head SHA and CI match the row. Right before each merge, if a person's open pull request there lists this one as skipped, stop and report, even if approved. Never approve or enable auto-merge. Close with a one-line reason.
+Act only on rows the user names, once the pull request is open and its head SHA and CI match the row. Right before each merge, if a person's open pull request there lists this one as skipped, stop and report, even if approved. Before merging, find the workflows the merge triggers on the default branch; if any deploy, release, or use secrets, name each and what it touches and ask to proceed, even if approved, since a rarely touched repository may deploy with stale credentials. Never approve or enable auto-merge. Close with a one-line reason.
 
 Merge with `--match-head-commit` by the allowed method recently merged bot pull requests used (people may differ): merge commits have two parents, squashes one. If mixed or absent, ask per repository. Merge one pull request per repository at a time; afterwards merge others there only once main is brought in and CI passes again.
 
