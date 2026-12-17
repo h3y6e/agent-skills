@@ -5,8 +5,6 @@ trap 'trap - EXIT HUP INT TERM; rm -r "$seen"; kill 0' EXIT HUP INT TERM
 
 workers() { rex window list --json | jq -r --arg b "${1-}" '.windows[] | .label as $w | .layers[].blocks[] | select(.label == $w and .block_id != env.REX_BLOCK and ($b == "" or .block_id == $b)) | "\(.block_id) \($w)"'; }
 
-me=$(gh api user --jq .login)
-
 status() { gh pr view "$1" --json number,state,mergeable --jq '"#\(.number) \(if .state != "OPEN" then .state elif .mergeable == "CONFLICTING" then "CONFLICTING" else "OPEN" end)"' 2>/dev/null; }
 
 listen() (
@@ -23,7 +21,7 @@ listen() (
             return
           }
           case $line in
-            *review.submitted*) [ "$(gh pr view "$2" --json reviews --jq '.reviews[-1].author.login')" = "$me" ] || echo "$1 review $pr" ;;
+            *review.submitted*) [ "$(gh pr view "$2" --json reviews --jq '.reviews[-1].author.login')" = "$(gh api user --jq .login)" ] || echo "$1 review $pr" ;;
             *merge_conflict*) pr="${pr%% *} CONFLICTING" ;;
           esac
           case $pr in *" OPEN" | "${last-}") ;; *) echo "$1 pr $pr" ;; esac
@@ -53,7 +51,7 @@ current() { rex block call -b "$1" program_status | jq -r '.records[] | select(.
 pr() {
   cwd=$(rex block call -b "$1" process 2>/dev/null | jq -r '.child.cwd // empty')
   [ -n "$cwd" ] || return 0
-  url=$(cd "$cwd" && gh pr view "${2#*/}" --json url --jq .url 2>/dev/null) || return 0
+  url=$(cd "$cwd" && gh pr view --json url --jq .url 2>/dev/null) || return 0
   fifo="$seen/$(echo "$url" | tr / _)"
   [ -p "$fifo" ] && return 0
   mkfifo "$fifo"
