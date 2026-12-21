@@ -1,6 +1,6 @@
 ---
 name: orchestrating
-description: Runs and tracks one worker per worktree in Rex. Use when started in the default branch's worktree of a bare repository.
+description: Runs and tracks one worker per worktree in Rex. Use before any action when started in the default branch's worktree of a bare repository.
 compatibility: Requires git, git-wt, gh, jq, and rex.
 license: MIT
 metadata:
