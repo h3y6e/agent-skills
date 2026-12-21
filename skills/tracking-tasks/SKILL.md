@@ -23,7 +23,7 @@ Path: `task/YYYY-MM-DD-<slug>.md`. Frontmatter: `title`, `status` (`backlog`→`
 - On session start: search with `anna recall "<text>"`, then read the matching file directly.
 - Fill Goal and DoD before substantial work, then set status to `in-progress`.
 - The note is the source of truth. Sync after initial plan, each work batch, direction changes, and before final response.
-- Evidence before claims — don't mark done until verification is recorded.
+- Evidence before claims: record verification before done; cite each fact's primary source (file:line, output, UI), not a doc or note.
 
 ## Findings
 
@@ -45,7 +45,7 @@ The CLI is unstable. If any command errors, **immediately fall back to direct fi
 
 ## Workflow
 
-The sections above say what to write and when; these are the exact commands.
+Exact commands:
 
 1. `date +%F` → today's date
 2. `anna recall "<query>"` for an existing task; if none, `obsidian create path="task/YYYY-MM-DD-slug.md" template=task`
