@@ -5,7 +5,7 @@ compatibility: Requires Node.js, an authenticated gh, and a harness that runs su
 license: MIT
 metadata:
   author: h3y6e
-  version: 2026.12.5
+  version: 2026.12.6
 ---
 
 # Triaging Dependencies

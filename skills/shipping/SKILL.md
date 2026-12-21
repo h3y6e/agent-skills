@@ -5,7 +5,7 @@ compatibility: Requires git, gh 2.107+ with the github/gh-pr-artifact extension,
 license: MIT
 metadata:
   author: h3y6e
-  version: 2026.12.5
+  version: 2026.12.6
 ---
 
 # Shipping
