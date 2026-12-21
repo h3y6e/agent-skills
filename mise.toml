@@ -1,5 +1,5 @@
 [tools]
-deno = "2.9.8"
+deno = "2.9.9"
 hk = { version = "2.16.0", workflow = "release.yml" }
 jactionlint = "v2.7.0"
 rumdl = "v0.4.2"
