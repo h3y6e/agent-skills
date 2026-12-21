@@ -1,5 +1,5 @@
-amends "package://github.com/jdx/hk/releases/download/v2.8.0/hk@2.8.0#/Config.pkl"
-import "package://github.com/jdx/hk/releases/download/v2.8.0/hk@2.8.0#/Builtins.pkl"
+amends "package://github.com/jdx/hk/releases/download/v2.18.0/hk@2.18.0#/Config.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.18.0/hk@2.18.0#/Builtins.pkl"
 
 local nonVendor = new Mapping<String, Step> {
     ["rumdl"] = Builtins.rumdl
@@ -21,7 +21,7 @@ local nonVendor = new Mapping<String, Step> {
 
 steps {
     ["mise"] = Builtins.mise
-    ["jactionlint"] = Builtins.jactionlint
+    ["arbitre"] = Builtins.arbitre
     ["detect_private_key"] = Builtins.detect_private_key
     ["check_merge_conflict"] = Builtins.check_merge_conflict
     ["check_symlinks"] = Builtins.check_symlinks
