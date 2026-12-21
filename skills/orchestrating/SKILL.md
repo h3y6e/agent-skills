@@ -19,7 +19,7 @@ Start a worker per branch, for anything the user wants to watch or steer, and fo
 Give a PR stack to one worker and worktree; `gh stack rebase` stops on another worktree's uncommitted changes.
 
 1. Write the brief: open with the goal, then the acceptance criteria, not how to meet them or what evidence to show, and the approved scope. Point to files and docs instead of pasting them, and never mention the manager or workers. Before starting, and again for any scope added later, list the outward actions it needs (target, impact, what runs, including deploy or secret-using workflows a merge triggers) and get the user's approval once.
-2. `sh scripts/start.sh <branch> <harness...> < brief` starts a worker labelled `<repo>/<branch>`, unique across repos, the `<worker>` the scripts and `rex -b` take; `assets/rules.md` is added to every brief, so don't repeat it. Run the harness on the terminal's main screen, not the alternate screen, so `rex capture` returns its full scrollback; for Claude Code, pass `env CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN=1 claude` as the harness.
+2. `sh scripts/start.sh <branch> <harness...> < brief` starts a worker on a new branch from `origin/HEAD` or on an existing local or remote one, labelled `<repo>/<branch>`, unique across repos, the `<worker>` the scripts and `rex -b` take; `assets/rules.md` is added to every brief, so don't repeat it. Run the harness on the terminal's main screen, not the alternate screen, so `rex capture` returns its full scrollback; for Claude Code, pass `env CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN=1 claude` as the harness.
 3. Capture it once: startup dialogs like folder trust show no state; have the user answer.
 
 ## Track
