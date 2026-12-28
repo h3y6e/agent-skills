@@ -6,7 +6,7 @@ disable-model-invocation: true
 license: MIT
 metadata:
   author: h3y6e
-  version: 2026.12.9
+  version: 2026.12.10
 ---
 
 # fuck
